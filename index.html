@@ -344,7 +344,7 @@
       const email = document.getElementById('email').value;
       const msg = document.getElementById('message').value;
       const whatsappMsg = `*New Private Inquiry*%0A*Name:* ${name}%0A*Email:* ${email}%0A*Message:* ${msg}`;
-      window.open(`https://wa.me/919035619018?text=${whatsappMsg}`, '_blank');
+      window.location.href = `mailto:info@ayushnexus.com?subject=${subject}&body=${body}`;
     }
   </script>
 
