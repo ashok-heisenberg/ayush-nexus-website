@@ -338,7 +338,7 @@
       document.getElementById("lightbox").style.display = "flex";
     }
 
-    function sendForm(event) {
+  /*  function sendForm(event) {
       event.preventDefault();
       const name = document.getElementById('name').value;
       const email = document.getElementById('email').value;
@@ -346,6 +346,25 @@
       const whatsappMsg = `*New Private Inquiry*%0A*Name:* ${name}%0A*Email:* ${email}%0A*Message:* ${msg}`;
       window.location.href = `mailto:ashok.v.24@gmail.com?subject=${subject}&body=${body}`;
 
+      alert("Submitted successfully! AyushNexus will get in touch with you soon.");
+    }*/
+
+    function sendForm(event) {
+      event.preventDefault();
+      
+      // 1. Gather form input values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const msg = document.getElementById('message').value;
+      
+      // 2. Safely encode the subject and body to handle spaces and special characters
+      const subject = encodeURIComponent(`AyushNexus Private Inquiry from ${name}`);
+      const body = encodeURIComponent(`New Private Inquiry\n\nName: ${name}\nEmail: ${email}\nRequirement: ${msg}`);
+      
+      // 3. Trigger the default mail application to the correct destination email
+      window.location.href = `mailto:info@ayushnexus.com?subject=${subject}&body=${body}`;
+    
+      // 4. Alert the user of completion
       alert("Submitted successfully! AyushNexus will get in touch with you soon.");
     }
   </script>
