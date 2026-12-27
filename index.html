@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AyushNexus Private Limited – Biodegradable Areca palm leaf tableware lifecycle & B2B export showcase." />
-  <title>AyushNexus | Earth-First Biodegradable Tableware</title>
+  <meta name="description" content="AyushNexus Private Limited – Premium Exporters of biodegradable areca palm leaf tableware." />
+  <title>AyushNexus | The Gold Standard of Eco-Luxury</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
@@ -27,7 +27,7 @@
       --border-subtle: rgba(59, 30, 72, 0.14);
       --border-gold: rgba(158, 121, 52, 0.42);
       --shadow-surface: 0 20px 55px rgba(38, 18, 48, 0.08);
-      --glow-gold: rgba(197, 160, 89, 0.24);
+      --glow-gold: rgba(197, 160, 89, 0.25);
     }
 
     :root[data-theme="dark"] {
@@ -47,7 +47,7 @@
       --border-subtle: rgba(212, 178, 110, 0.22);
       --border-gold: rgba(212, 178, 110, 0.45);
       --shadow-surface: 0 24px 60px rgba(0, 0, 0, 0.5);
-      --glow-gold: rgba(212, 178, 110, 0.26);
+      --glow-gold: rgba(212, 178, 110, 0.28);
     }
 
     * { box-sizing: border-box; }
@@ -55,16 +55,18 @@
 
     body {
       margin: 0;
+      padding: 0;
       font-family: 'Montserrat', sans-serif;
       background:
-        radial-gradient(circle at 12% 12%, var(--glow-gold), transparent 36%),
-        radial-gradient(circle at 88% 82%, rgba(59, 30, 72, 0.14), transparent 42%),
+        radial-gradient(circle at 10% 10%, var(--glow-gold), transparent 36%),
+        radial-gradient(circle at 90% 80%, rgba(59, 30, 72, 0.14), transparent 40%),
         var(--bg-page);
       color: var(--text-body);
       line-height: 1.7;
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
+    /* --- HEADER --- */
     .header-container {
       display: flex;
       align-items: center;
@@ -80,23 +82,37 @@
     }
 
     .brand-cluster { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-    .header-logo { height: 60px; width: auto; object-fit: contain; border-radius: 6px; cursor: pointer; }
-    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.95rem; font-weight: 700; color: var(--text-primary); line-height: 1; }
-    .brand-sub { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-gold); font-weight: 700; }
+    .header-logo { height: 64px; width: auto; object-fit: contain; border-radius: 6px; cursor: pointer; }
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .brand-sub {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
 
-    .nav-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
     .nav-links a {
       color: var(--text-primary);
       text-decoration: none;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
+      transition: color 0.25s ease;
     }
     .nav-links a:hover { color: var(--accent-gold-bright); }
 
-    .header-controls { display: flex; gap: 8px; align-items: center; }
-    .control-btn, .currency-select {
+    .header-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .control-btn,
+    .currency-select {
       padding: 8px 12px;
       border: 1px solid var(--border-gold);
       background: var(--bg-subtle);
@@ -106,189 +122,188 @@
       font-weight: 700;
       cursor: pointer;
       border-radius: 999px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .control-btn:hover,
+    .currency-select:hover { transform: translateY(-1px); border-color: var(--accent-gold-bright); }
+
+    /* --- MARQUEE TICKER --- */
+    .ticker-wrap {
+      background: var(--nav-bg);
+      color: #F7F0FA;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border-gold);
+      padding: 10px 0;
+    }
+    .ticker {
+      display: inline-block;
+      animation: ticker-scroll 26s linear infinite;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .ticker span { margin: 0 28px; color: var(--accent-gold-bright); }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
-    /* --- PURPOSE HERO --- */
-    .purpose-hero {
+    /* --- BENTO HERO --- */
+    .hero-wrap {
       max-width: 1180px;
-      margin: 30px auto;
+      margin: 34px auto;
       padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
     }
-    .purpose-card {
-      background: linear-gradient(135deg, #271131 0%, #462256 100%);
+    .hero-main {
+      background: linear-gradient(135deg, #2D1438 0%, #4A255A 100%);
       color: #FFFFFF;
-      border-radius: 20px;
       padding: 52px;
+      border-radius: 18px;
       border: 1px solid var(--border-gold);
       box-shadow: var(--shadow-surface);
-      display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 32px;
-      align-items: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .purpose-eyebrow {
+    .hero-badge {
       display: inline-block;
+      width: fit-content;
       padding: 6px 14px;
       border-radius: 999px;
       background: rgba(212, 178, 110, 0.2);
-      border: 1px solid rgba(212, 178, 110, 0.55);
-      color: #F4DEAE;
+      border: 1px solid rgba(212, 178, 110, 0.5);
+      color: #F1D8A1;
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
     }
-    .purpose-card h1 {
+    .hero-main h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 4.4vw, 3.85rem);
-      line-height: 1.04;
-      margin: 18px 0 14px;
+      font-size: clamp(2.5rem, 4.5vw, 4rem);
+      line-height: 1.02;
+      margin: 20px 0 16px;
     }
-    .purpose-card p { color: #EAE0F2; margin: 0 0 24px; font-size: 0.98rem; }
+    .hero-main p { font-size: 0.96rem; color: #E8DFEE; max-width: 540px; margin: 0 0 28px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .btn-gold {
-      padding: 13px 26px;
+      padding: 14px 28px;
       border-radius: 999px;
       background: var(--accent-gold-bright);
       color: #160C1C;
       text-decoration: none;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      border: none;
-      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-outline {
-      padding: 13px 26px;
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(197, 160, 89, 0.35); }
+
+    .btn-outline-light {
+      padding: 14px 28px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.45);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      background: transparent;
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .hero-side {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 20px;
+    }
+    .hero-photo {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-surface);
+      min-height: 240px;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
       cursor: pointer;
     }
+    .hero-photo:hover img { transform: scale(1.06); }
+    .hero-photo-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(22, 12, 28, 0.82);
+      color: #F1D8A1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
 
-    .vs-plastic {
-      background: rgba(15, 8, 20, 0.42);
-      border: 1px solid rgba(212, 178, 110, 0.35);
-      border-radius: 16px;
-      padding: 24px;
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow-surface);
     }
-    .vs-plastic h2 {
+    .stat-card strong {
+      display: block;
       font-family: 'Cormorant Garamond', serif;
-      color: #F4DEAE;
-      font-size: 1.8rem;
-      margin: 0 0 14px;
-      text-align: left;
+      font-size: 2rem;
+      color: var(--accent-gold);
+      line-height: 1;
     }
-    .vs-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      font-size: 0.8rem;
-    }
-    .vs-col {
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .vs-col strong { display: block; color: #F4DEAE; margin-bottom: 6px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1px; }
+    .stat-card span { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-muted); font-weight: 700; }
 
     /* --- SECTIONS --- */
     section {
       max-width: 1180px;
-      margin: 30px auto;
-      padding: 52px;
+      margin: 34px auto;
+      padding: 56px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-surface);
       border-radius: 18px;
     }
-    h2.section-title {
+
+    h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.1rem, 3.2vw, 2.95rem);
+      font-size: clamp(2.1rem, 3.2vw, 3rem);
       color: var(--text-primary);
-      margin: 0 0 10px;
+      margin: 0 0 12px 0;
       text-align: center;
       font-weight: 700;
     }
     .section-subtitle {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 28px;
+      max-width: 680px;
+      margin: 0 auto 32px auto;
       font-size: 0.92rem;
       color: var(--text-muted);
     }
 
-    /* --- ANIMATED LIFECYCLE FILM --- */
-    .film-stage {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border-gold);
-      background: #140B1A;
-      position: relative;
-    }
-    .film-svg { width: 100%; height: auto; display: block; }
-
-    .film-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 16px;
-    }
-    .stage-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .stage-tab {
-      padding: 9px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .stage-tab.active {
-      background: var(--accent-purple);
-      color: var(--accent-purple-contrast);
-      border-color: var(--accent-purple);
-    }
-    .stage-caption {
-      margin-top: 14px;
-      padding: 18px 22px;
-      border-radius: 12px;
-      background: var(--bg-subtle);
-      border-left: 4px solid var(--accent-gold-bright);
-    }
-    .stage-caption strong { color: var(--text-primary); font-size: 0.95rem; display: block; }
-    .stage-caption p { margin: 4px 0 0; font-size: 0.88rem; color: var(--text-muted); }
-
-    /* SVG ANIMATIONS */
-    .leaf-float { animation: leafDrop 4.5s ease-in-out infinite; }
-    @keyframes leafDrop {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(10px) rotate(4deg); }
-    }
-    .ship-cruise { animation: shipMove 6s ease-in-out infinite; }
-    @keyframes shipMove {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(18px); }
-    }
-    .soil-pulse { animation: soilFade 3.5s ease-in-out infinite; }
-    @keyframes soilFade {
-      0%, 100% { opacity: 0.55; transform: translateY(0px); }
-      50% { opacity: 1; transform: translateY(6px); }
-    }
+    /* --- SCROLL REVEAL --- */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* --- FILTER PILLS & SKU CARDS --- */
-    .filter-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+    .filter-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 28px; }
     .pill {
       padding: 8px 18px;
       border-radius: 999px;
@@ -297,97 +312,205 @@
       color: var(--text-primary);
       font-size: 0.72rem;
       font-weight: 700;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .pill.active, .pill:hover {
+    .pill.active,
+    .pill:hover {
       background: var(--accent-purple);
       color: var(--accent-purple-contrast);
       border-color: var(--accent-purple);
     }
-    .sku-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; }
+
+    .sku-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
     .sku-card {
       border: 1px solid var(--border-gold);
       border-radius: 14px;
       background: var(--bg-subtle);
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
-    .sku-card:hover { transform: translateY(-5px); background: var(--bg-card-hover); }
-    .sku-meta { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.3px; color: var(--accent-gold); font-weight: 800; }
-    .sku-card h3 { margin: 6px 0 4px; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--text-primary); }
+    .sku-card:hover {
+      transform: translateY(-6px);
+      background: var(--bg-card-hover);
+      box-shadow: 0 16px 32px rgba(26, 15, 33, 0.14);
+    }
+    .sku-meta { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--accent-gold); font-weight: 800; }
+    .sku-card h3 { margin: 8px 0 4px; font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; color: var(--text-primary); }
     .sku-specs { font-size: 0.78rem; color: var(--text-muted); }
-    .sku-price { margin: 12px 0 2px; font-size: 1.15rem; font-weight: 800; color: var(--text-primary); }
+    .sku-price { margin: 14px 0 2px; font-size: 1.2rem; font-weight: 800; color: var(--text-primary); }
     .sku-btn {
-      margin-top: 12px;
-      padding: 10px 14px;
+      margin-top: 14px;
+      padding: 11px 14px;
       border-radius: 999px;
       background: var(--accent-purple);
       color: var(--accent-purple-contrast);
       border: 1px solid var(--accent-purple);
       font-size: 0.72rem;
       font-weight: 700;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       cursor: pointer;
     }
+    .sku-btn:hover { opacity: 0.9; }
 
-    .product-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
+    /* --- GALLERY --- */
+    .product-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 36px; }
     .product-images img {
-      width: 100%; height: 240px; object-fit: cover; border-radius: 12px;
-      cursor: pointer; border: 1px solid var(--border-gold); transition: transform 0.35s ease;
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid var(--border-gold);
+      transition: transform 0.35s ease;
     }
-    .product-images img:hover { transform: scale(1.03); }
+    .product-images img:hover { transform: scale(1.04); }
 
-    /* --- CALCULATOR --- */
-    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .calc-field label { display: block; font-size: 0.68rem; letter-spacing: 1.6px; font-weight: 800; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 6px; }
-    .calc-field select, .calc-field input {
-      width: 100%; padding: 12px 14px; border-radius: 10px;
-      border: 1px solid var(--border-gold); background: var(--bg-subtle);
-      font-family: inherit; font-size: 0.92rem; color: var(--text-primary);
+    /* --- CALCULATOR + CONTAINER METER --- */
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .calc-field label { display: block; font-size: 0.68rem; letter-spacing: 1.8px; font-weight: 800; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 6px; }
+    .calc-field select,
+    .calc-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-subtle);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-primary);
     }
-    .meter-box { background: var(--bg-subtle); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; }
-    .meter-header { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; margin-bottom: 8px; }
+
+    .meter-box {
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-subtle);
+    }
+    .meter-header { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
     .meter-track { height: 12px; border-radius: 999px; background: rgba(59, 30, 72, 0.14); overflow: hidden; }
-    .meter-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-purple), var(--accent-gold-bright)); transition: width 0.4s ease; }
-    .calc-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; background: var(--bg-subtle); padding: 18px; border-radius: 12px; border-left: 4px solid var(--accent-gold-bright); }
-    .calc-metrics span { display: block; font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); }
-    .calc-metrics strong { font-size: 1.12rem; color: var(--text-primary); }
-    .calc-totals {
-      margin-top: 16px; padding: 22px 26px; border-radius: 14px;
-      background: linear-gradient(135deg, #2B1336 0%, #422052 100%);
-      border: 1px solid var(--border-gold); color: #F7F0FA;
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+    .meter-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-purple), var(--accent-gold-bright)); transition: width 0.45s ease; }
+
+    .calc-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      background: var(--bg-subtle);
+      padding: 18px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent-gold-bright);
     }
-    .calc-totals small { color: #F1D8A1; text-transform: uppercase; letter-spacing: 1.3px; font-weight: 700; }
-    .calc-totals strong { display: block; font-size: 1.6rem; font-family: 'Cormorant Garamond', serif; }
+    .calc-metrics span { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+    .calc-metrics strong { font-size: 1.15rem; color: var(--text-primary); }
+
+    .calc-totals {
+      margin-top: 16px;
+      padding: 22px 26px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2B1336 0%, #422052 100%);
+      border: 1px solid var(--border-gold);
+      color: #F7F0FA;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .calc-totals small { color: #F1D8A1; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700; }
+    .calc-totals strong { display: block; font-size: 1.65rem; font-family: 'Cormorant Garamond', serif; }
+
+    /* --- STORY CARDS --- */
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .story-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .story-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; color: var(--accent-gold); margin: 0 0 8px; }
+    .story-card p { margin: 0; font-size: 0.9rem; }
 
     /* --- FORM --- */
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .form-field { margin-bottom: 18px; }
-    .form-field label { display: block; font-size: 0.7rem; letter-spacing: 1.6px; font-weight: 800; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 6px; }
-    .form-field input, .form-field select, .form-field textarea {
-      width: 100%; padding: 12px 14px; border-radius: 10px;
-      border: 1px solid var(--border-gold); background: var(--bg-subtle);
-      font-family: inherit; font-size: 0.94rem; color: var(--text-primary);
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .form-field { margin-bottom: 20px; }
+    .form-field label { display: block; font-size: 0.7rem; letter-spacing: 1.8px; font-weight: 800; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 6px; }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-subtle);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-primary);
     }
     .form-submit {
-      background: var(--accent-gold-bright); color: #160C1C; padding: 16px;
-      border: none; border-radius: 999px; width: 100%; font-weight: 800;
-      font-size: 0.82rem; cursor: pointer; letter-spacing: 2px; text-transform: uppercase;
+      background: var(--accent-gold-bright);
+      color: #160C1C;
+      padding: 16px;
+      border: none;
+      border-radius: 999px;
+      width: 100%;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
-    footer { background: var(--footer-bg); color: #F7F0FA; padding: 48px 5%; text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
-    #lightbox { display: none; position: fixed; inset: 0; background: rgba(10, 5, 14, 0.95); z-index: 2000; justify-content: center; align-items: center; padding: 24px; }
+    /* --- FLOATING CTA --- */
+    .floating-cta {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 900;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--accent-gold-bright);
+      color: #160C1C;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    footer {
+      background: var(--footer-bg);
+      color: #F7F0FA;
+      padding: 50px 5%;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+    }
+
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 14, 0.95);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
     #lightbox img { max-width: 85%; max-height: 85vh; border-radius: 10px; border: 1px solid var(--accent-gold-bright); }
 
     @media (max-width: 960px) {
-      .purpose-card, .form-row, .vs-row { grid-template-columns: 1fr; }
-      .purpose-card { padding: 32px 22px; }
-      section { padding: 32px 20px; margin: 20px 12px; }
+      .header-container { flex-wrap: wrap; justify-content: center; text-align: center; }
+      .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; gap: 14px; }
+      .hero-wrap, .form-row { grid-template-columns: 1fr; }
+      .hero-main { padding: 34px 24px; }
+      section { padding: 32px 20px; margin: 22px 12px; }
     }
   </style>
 </head>
@@ -398,14 +521,14 @@
       <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" onclick="event.preventDefault(); showLightbox(this.src);" />
       <div>
         <div class="brand-title">AyushNexus</div>
-        <div class="brand-sub">Earth-First Exports</div>
+        <div class="brand-sub">Eco-Luxury Exports</div>
       </div>
     </a>
 
     <nav class="nav-links">
-      <a href="#lifecycle">Lifecycle Film</a>
-      <a href="#products">Catalogue</a>
+      <a href="#products">Collections</a>
       <a href="#calculator">Freight & CBM</a>
+      <a href="#about">Heritage</a>
       <a href="#contact">RFQ</a>
     </nav>
 
@@ -419,132 +542,53 @@
     </div>
   </header>
 
-  <div class="purpose-hero">
-    <div class="purpose-card">
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>100% Biodegradable Areca Palm Leaf</span>•
+      <span>London UK & New York US Export Lanes</span>•
+      <span>ISO 9001:2015</span>•
+      <span>FDA Compliant</span>•
+      <span>SGS Certified</span>•
+      <span>info@ayushnexus.com</span>•
+      <span>+91 90356 19018</span>•
+      <span>100% Biodegradable Areca Palm Leaf</span>•
+      <span>London UK & New York US Export Lanes</span>•
+      <span>ISO 9001:2015</span>•
+      <span>FDA Compliant</span>•
+      <span>SGS Certified</span>•
+      <span>info@ayushnexus.com</span>•
+      <span>+91 90356 19018</span>
+    </div>
+  </div>
+
+  <div class="hero-wrap">
+    <div class="hero-main">
       <div>
-        <span class="purpose-eyebrow">Why Are You Here? To Leave Plastic Behind.</span>
-        <h1>Choose Tableware That Returns to the Earth Instead of Landfills.</h1>
-        <p>Every plate you switch from plastic to fallen Areca palm sheaths protects forest canopies, elevates dining tables, and finishes its life as natural compost.</p>
+        <span class="hero-badge">Purely Indian • Truly Global</span>
+        <h1>Tableware That Leaves Zero Trace — Except an Impression.</h1>
+        <p>AyushNexus Private Limited crafts chemical-free, fallen-leaf Areca palm tableware engineered for high-volume hospitality distributors in London, New York, and beyond.</p>
         <div class="hero-actions">
-          <a href="#lifecycle" class="btn-gold">Watch Lifecycle Animation</a>
-          <a href="#calculator" class="btn-outline">Calculate Export Order</a>
+          <a href="#products" class="btn-gold">Explore 8 Export SKUs</a>
+          <a href="#calculator" class="btn-outline-light">Try Container Calculator</a>
         </div>
       </div>
+    </div>
 
-      <div class="vs-plastic">
-        <h2>The Swaps That Matter</h2>
-        <div class="vs-row">
-          <div class="vs-col">
-            <strong>Conventional Plastic</strong>
-            <div>• Petrochemical resin</div>
-            <div>• Centuries in dumps</div>
-            <div>• Microplastic residue</div>
-          </div>
-          <div class="vs-col">
-            <strong>AyushNexus Areca</strong>
-            <div>• Fallen palm sheaths</div>
-            <div>• Steam & heat pressed</div>
-            <div>• Compostable return</div>
-          </div>
-        </div>
+    <div class="hero-side">
+      <div class="hero-photo">
+        <img src="Biodegradable-Palm-Leaf-Plate.jpeg" alt="AyushNexus Areca Palm Plate" onclick="showLightbox(this.src)" />
+        <span class="hero-photo-tag">Steam-Cleaned • Heat-Pressed</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><strong>0%</strong><span>Chemicals or Glues</span></div>
+        <div class="stat-card"><strong>6+</strong><span>Export Markets</span></div>
       </div>
     </div>
   </div>
 
-  <!-- ANIMATED LIFECYCLE VIDEO / STAGE -->
-  <section id="lifecycle">
-    <h2 class="section-title">From Forest Floor to Soil: The Animated Journey</h2>
-    <p class="section-subtitle">Play the auto-story or scrub through all 5 stages—procurement, molding, export transit, dinner service, and end-of-life breakdown.</p>
-
-    <div class="film-stage">
-      <svg id="lifecycleSvg" class="film-svg" viewBox="0 0 1120 360" role="img" aria-label="Animated lifecycle of biodegradable Areca palm leaf tableware">
-        <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#271233" />
-            <stop offset="100%" stop-color="#4A255A" />
-          </linearGradient>
-        </defs>
-        <rect width="1120" height="360" fill="url(#skyGrad)" />
-        <rect y="285" width="1120" height="75" fill="#180B20" />
-
-        <!-- Stage 1: Fallen Leaf -->
-        <g id="scene-1" opacity="1">
-          <circle cx="140" cy="145" r="78" fill="rgba(212,178,110,0.14)" />
-          <g class="leaf-float">
-            <ellipse cx="140" cy="145" rx="46" ry="20" transform="rotate(-24 140 145)" fill="#C5A059" />
-            <path d="M98 164 Q140 145 182 126" stroke="#4E2B14" stroke-width="3" fill="none" />
-          </g>
-          <text x="140" y="255" text-anchor="middle" fill="#F7F0FA" font-size="16" font-weight="700">1. Fallen Leaf</text>
-          <text x="140" y="324" text-anchor="middle" fill="#D4B26E" font-size="13">South India Groves</text>
-        </g>
-
-        <!-- Stage 2: Steam Press -->
-        <g id="scene-2" opacity="0.55">
-          <circle cx="348" cy="145" r="78" fill="rgba(212,178,110,0.12)" />
-          <rect x="306" y="102" width="84" height="26" rx="6" fill="#D4B26E" />
-          <ellipse cx="348" cy="176" rx="48" ry="16" fill="#9E7934" />
-          <path d="M326 92 Q330 74 326 60 M348 92 Q352 70 348 54 M370 92 Q374 74 370 60" stroke="#F7F0FA" stroke-width="3" fill="none" opacity="0.7" />
-          <text x="348" y="255" text-anchor="middle" fill="#F7F0FA" font-size="16" font-weight="700">2. Heat Pressed</text>
-          <text x="348" y="324" text-anchor="middle" fill="#D4B26E" font-size="13">Water & Pressure Only</text>
-        </g>
-
-        <!-- Stage 3: Doorstep Transit -->
-        <g id="scene-3" opacity="0.55">
-          <circle cx="560" cy="145" r="78" fill="rgba(212,178,110,0.12)" />
-          <g class="ship-cruise">
-            <polygon points="512,168 608,168 594,194 526,194" fill="#C5A059" />
-            <rect x="532" y="142" width="24" height="24" fill="#F7F0FA" />
-            <rect x="560" y="148" width="22" height="18" fill="#D4B26E" />
-          </g>
-          <text x="560" y="255" text-anchor="middle" fill="#F7F0FA" font-size="16" font-weight="700">3. Export Transit</text>
-          <text x="560" y="324" text-anchor="middle" fill="#D4B26E" font-size="13">London UK & New York US</text>
-        </g>
-
-        <!-- Stage 4: Dinnerware -->
-        <g id="scene-4" opacity="0.55">
-          <circle cx="772" cy="145" r="78" fill="rgba(212,178,110,0.12)" />
-          <circle cx="772" cy="152" r="46" fill="none" stroke="#E2C587" stroke-width="7" />
-          <circle cx="772" cy="152" r="28" fill="none" stroke="#9E7934" stroke-width="3" />
-          <text x="772" y="255" text-anchor="middle" fill="#F7F0FA" font-size="16" font-weight="700">4. Dinner Service</text>
-          <text x="772" y="324" text-anchor="middle" fill="#D4B26E" font-size="13">Hot, Cold & Catering Ready</text>
-        </g>
-
-        <!-- Stage 5: Soil Return -->
-        <g id="scene-5" opacity="0.55">
-          <circle cx="980" cy="145" r="78" fill="rgba(212,178,110,0.12)" />
-          <g class="soil-pulse">
-            <circle cx="964" cy="138" r="7" fill="#D4B26E" />
-            <circle cx="992" cy="156" r="6" fill="#9E7934" />
-            <circle cx="976" cy="176" r="5" fill="#C5A059" />
-          </g>
-          <path d="M980 218 L980 192 M980 202 Q964 190 960 176 M980 204 Q996 192 1002 178" stroke="#8FD19E" stroke-width="4" fill="none" />
-          <text x="980" y="255" text-anchor="middle" fill="#F7F0FA" font-size="16" font-weight="700">5. Soil Return</text>
-          <text x="980" y="324" text-anchor="middle" fill="#8FD19E" font-size="13">No Plastic Residue</text>
-        </g>
-      </svg>
-    </div>
-
-    <div class="film-controls">
-      <div class="stage-tabs" id="stageTabs">
-        <button class="stage-tab active" data-stage="1">1. Procurement</button>
-        <button class="stage-tab" data-stage="2">2. Molding</button>
-        <button class="stage-tab" data-stage="3">3. Doorstep</button>
-        <button class="stage-tab" data-stage="4">4. Dining</button>
-        <button class="stage-tab" data-stage="5">5. Compost</button>
-      </div>
-      <button id="playToggle" type="button" class="btn-gold">Pause Auto-Play</button>
-    </div>
-
-    <div class="stage-caption" id="stageCaption">
-      <strong>Stage 1 — Fallen Leaf Procurement</strong>
-      <p>Naturally shed Areca palm sheaths are gathered from South Indian groves—zero tree felling.</p>
-    </div>
-  </section>
-
-  <!-- CATALOGUE -->
-  <section id="products">
-    <h2 class="section-title">Biodegradable Export Collection</h2>
-    <p class="section-subtitle">8 wholesale SKUs configured for carton-based B2B ordering.</p>
+  <section id="products" class="reveal">
+    <h2>The Master Collection</h2>
+    <p class="section-subtitle">Filter by category and tap any SKU to load instant carton, gross weight, CBM, and landed freight estimates.</p>
 
     <div class="filter-pills" id="filterPills">
       <button class="pill active" data-cat="All">All (8)</button>
@@ -564,10 +608,9 @@
     </div>
   </section>
 
-  <!-- CALCULATOR -->
-  <section id="calculator">
-    <h2 class="section-title">Carton, CBM & Incoterm Calculator</h2>
-    <p class="section-subtitle">Both goods value and indicative freight convert dynamically across USD, GBP, and INR.</p>
+  <section id="calculator" class="reveal">
+    <h2>Live Carton, Container & Freight Estimator</h2>
+    <p class="section-subtitle">Watch your 20ft container fill up in real time. Both Goods Value and Indicative Freight automatically convert to your chosen currency (USD / GBP / INR).</p>
 
     <div class="calc-grid">
       <div class="calc-field">
@@ -608,10 +651,32 @@
     <div id="calcTotals" class="calc-totals"></div>
   </section>
 
-  <!-- RFQ -->
-  <section id="contact">
-    <h2 class="section-title">Request a B2B Quotation</h2>
-    <p class="section-subtitle"><b>info@ayushnexus.com</b> • <b>+91 90356 19018</b></p>
+  <section id="about" class="reveal">
+    <h2>From Litter to Luxury</h2>
+    <p class="section-subtitle">Four pillars behind every carton shipped by AyushNexus Private Limited.</p>
+    <div class="story-grid">
+      <div class="story-card">
+        <h3>Fallen Leaves Only</h3>
+        <p>Sourced directly from South Indian palm groves without cutting a single tree or branch.</p>
+      </div>
+      <div class="story-card">
+        <h3>Steam & Heat</h3>
+        <p>High-pressure steam-cleaned and molded using only temperature and water—zero plastic, glue, or wax.</p>
+      </div>
+      <div class="story-card">
+        <h3>Closed-Loop Waste</h3>
+        <p>Every trim goes back into organic compost or animal fodder for a true zero-waste footprint.</p>
+      </div>
+      <div class="story-card">
+        <h3>Rural Empowerment</h3>
+        <p>Our collection centers create steady livelihoods for local women and artisans across India.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>Request an Export Quote</h2>
+    <p class="section-subtitle">Reach our desk at <b>info@ayushnexus.com</b> or <b>+91 90356 19018</b>, or submit your container requirements below.</p>
     <form name="ayushnexus-rfq" method="POST" data-netlify="true" onsubmit="handleRfqSubmit(event)">
       <input type="hidden" name="form-name" value="ayushnexus-rfq" />
       <div class="form-row">
@@ -644,7 +709,7 @@
         </div>
       </div>
       <div class="form-field">
-        <label for="message">Your Requirement</label>
+        <label for="message">Your Requirement (SKUs, Cartons, Delivery Window)</label>
         <textarea id="message" name="message" rows="4" required></textarea>
       </div>
       <button type="submit" class="form-submit">SEND B2B INQUIRY</button>
@@ -653,8 +718,10 @@
 
   <footer>
     <p>AYUSHNEXUS PRIVATE LIMITED</p>
-    <p style="font-size: 0.9rem; opacity: 0.75; margin-top: 6px;">&copy; 2026 | Purely Indian. Truly Global.</p>
+    <p style="font-size: 0.9rem; opacity: 0.75; margin-top: 6px;">&copy; 2026 | info@ayushnexus.com • +91 90356 19018</p>
   </footer>
+
+  <a href="#contact" class="floating-cta">Get Quote</a>
 
   <div id="lightbox" onclick="this.style.display='none'">
     <img id="lightbox-img" src="" alt="Preview" />
@@ -664,6 +731,7 @@
     const THEME_KEY = "ayushnexus_theme";
     const rootEl = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
+
     function applyTheme(theme) {
       rootEl.setAttribute("data-theme", theme);
       localStorage.setItem(THEME_KEY, theme);
@@ -671,41 +739,6 @@
     }
     applyTheme(localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
     themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-
-    const STAGES = [
-      { title: "Stage 1 — Fallen Leaf Procurement", desc: "Naturally shed Areca palm sheaths are gathered from South Indian groves—zero tree felling." },
-      { title: "Stage 2 — Steam-Cleaned Heat Molding", desc: "Sheaths are washed, heat-pressed, and UV-sanitized using only water and temperature." },
-      { title: "Stage 3 — Export to Your Doorstep", desc: "Packed in moisture-controlled cartons for sea lanes to London (UK) and New York (US)." },
-      { title: "Stage 4 — Rigid Dinnerware Service", desc: "Handles hot mains, curries, banquets, and catering without warping or plastic coating." },
-      { title: "Stage 5 — Compostable End-of-Life", desc: "Breaks down naturally in composting environments without leaving synthetic microplastic fragments." }
-    ];
-
-    let currentStage = 1;
-    let playing = true;
-
-    function setStage(num) {
-      currentStage = num;
-      for (let i = 1; i <= 5; i++) {
-        document.getElementById(`scene-${i}`).setAttribute("opacity", i === num ? "1" : "0.42");
-      }
-      document.querySelectorAll("#stageTabs .stage-tab").forEach((btn) => {
-        btn.classList.toggle("active", Number(btn.dataset.stage) === num);
-      });
-      const info = STAGES[num - 1];
-      document.getElementById("stageCaption").innerHTML = `<strong>${info.title}</strong><p>${info.desc}</p>`;
-    }
-
-    document.querySelectorAll("#stageTabs .stage-tab").forEach((btn) => {
-      btn.addEventListener("click", () => setStage(Number(btn.dataset.stage)));
-    });
-    const playToggle = document.getElementById("playToggle");
-    playToggle.addEventListener("click", () => {
-      playing = !playing;
-      playToggle.textContent = playing ? "Pause Auto-Play" : "Play Auto-Play";
-    });
-    setInterval(() => {
-      if (playing) setStage((currentStage % 5) + 1);
-    }, 3200);
 
     const USD_TO_CURRENCY = { USD: 1, GBP: 0.79, INR: 84 };
     const SYM = { INR: "₹", USD: "$", GBP: "£" };
@@ -727,14 +760,19 @@
     };
 
     let activeCat = "All";
-    const fmtFromInr = (inr, cur) => SYM[cur] + ((inr / USD_TO_CURRENCY.INR) * USD_TO_CURRENCY[cur]).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const fmtFromUsd = (usd, cur) => SYM[cur] + (usd * USD_TO_CURRENCY[cur]).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ` ${cur}`;
+
+    const fmtFromInr = (inr, cur) =>
+      SYM[cur] + ((inr / USD_TO_CURRENCY.INR) * USD_TO_CURRENCY[cur]).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const fmtFromUsd = (usd, cur) =>
+      SYM[cur] + (usd * USD_TO_CURRENCY[cur]).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ` ${cur}`;
 
     function renderSkus() {
       const cur = document.getElementById("currencySelect").value;
       const grid = document.getElementById("skuGrid");
       const sel = document.getElementById("calcSku");
       const visible = activeCat === "All" ? SKUS : SKUS.filter((s) => s.cat === activeCat);
+
       grid.innerHTML = visible.map((s) => {
         const realIdx = SKUS.indexOf(s);
         return `
@@ -749,7 +787,10 @@
           </div>
         `;
       }).join("");
-      if (!sel.options.length) sel.innerHTML = SKUS.map((s, i) => `<option value="${i}">${s.name} (${s.pcs} pcs/ctn)</option>`).join("");
+
+      if (!sel.options.length) {
+        sel.innerHTML = SKUS.map((s, i) => `<option value="${i}">${s.name} (${s.pcs} pcs/ctn)</option>`).join("");
+      }
     }
 
     function selectSku(index) {
@@ -785,6 +826,7 @@
         <div><span>Volume (CBM)</span><strong>${cbm} m³</strong></div>
         <div><span>Vol. Discount</span><strong>${disc}%</strong></div>
       `;
+
       document.getElementById("calcTotals").innerHTML = `
         <div><small>Estimated Goods Value</small><strong>${fmtFromInr(goodsInr, cur)}</strong></div>
         <div style="text-align:right;"><small>Indicative ${inc} Freight (${transit})</small><strong>${fmtFromUsd(freightUsd, cur)}</strong></div>
@@ -799,7 +841,12 @@
     function handleRfqSubmit(event) {
       event.preventDefault();
       const form = event.target;
-      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() }).catch(() => {});
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).catch(() => {});
+
       const name = document.getElementById("name").value;
       const email = document.getElementById("email").value;
       const lane = document.getElementById("rfqLane").value;
@@ -817,12 +864,17 @@
         renderSkus();
       });
     });
+
     ["currencySelect", "calcSku", "calcCartons", "calcDest", "calcIncoterm"].forEach((id) => {
       document.getElementById(id).addEventListener("change", () => { renderSkus(); updateCalc(); });
       document.getElementById(id).addEventListener("input", updateCalc);
     });
 
-    setStage(1);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
     renderSkus();
     updateCalc();
   </script>
