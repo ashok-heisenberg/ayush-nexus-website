@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,14 +9,45 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --primary-purple: #3B1E48;
-      --accent-gold: #C5A059;
-      --light-purple: #F8F4F9;
-      --deep-plum: #1A0F21;
-      --text-main: #333333;
-      --white: #ffffff;
-      --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    :root,
+    :root[data-theme="light"] {
+      --bg-page: #F8F4F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3ECF6;
+      --bg-card-hover: #FFFDF9;
+      --nav-bg: #3B1E48;
+      --footer-bg: #1A0F21;
+      --text-primary: #2A1633;
+      --text-body: #3A3340;
+      --text-muted: #665B70;
+      --accent-purple: #3B1E48;
+      --accent-purple-contrast: #FFFFFF;
+      --accent-gold: #9E7934;
+      --accent-gold-bright: #C5A059;
+      --border-subtle: rgba(59, 30, 72, 0.16);
+      --border-gold: rgba(158, 121, 52, 0.38);
+      --shadow-surface: 0 20px 50px rgba(26, 15, 33, 0.06);
+      --img-filter: grayscale(15%);
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #120A17;
+      --bg-surface: #1D1124;
+      --bg-subtle: #271731;
+      --bg-card-hover: #2E1B3A;
+      --nav-bg: #160C1C;
+      --footer-bg: #0C0610;
+      --text-primary: #F6EFF9;
+      --text-body: #DFD5E6;
+      --text-muted: #B2A2BE;
+      --accent-purple: #C5A059;
+      --accent-purple-contrast: #160C1C;
+      --accent-gold: #D4B26E;
+      --accent-gold-bright: #D4B26E;
+      --border-subtle: rgba(212, 178, 110, 0.22);
+      --border-gold: rgba(212, 178, 110, 0.42);
+      --shadow-surface: 0 20px 50px rgba(0, 0, 0, 0.42);
+      --img-filter: grayscale(8%) contrast(1.03);
     }
 
     * { box-sizing: border-box; }
@@ -25,19 +56,19 @@
       margin: 0;
       padding: 0;
       font-family: 'Montserrat', sans-serif;
-      background: var(--light-purple);
-      color: var(--text-main);
+      background: var(--bg-page);
+      color: var(--text-body);
       line-height: 1.8;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* --- EXPANDED SOLID HEADER --- */
     .header-container {
       display: grid;
       grid-template-columns: 1fr 2fr 1fr;
       align-items: center;
-      padding: 24px 5%;
-      background: var(--white);
-      border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+      padding: 22px 5%;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-gold);
       position: sticky;
       top: 0;
       z-index: 1000;
@@ -45,90 +76,99 @@
     }
 
     .header-logo-wrapper { display: flex; justify-content: flex-start; }
-    .header-logo { height: 110px; width: auto; object-fit: contain; }
+    .header-logo { height: 104px; width: auto; object-fit: contain; cursor: pointer; }
 
     .header-text { text-align: center; }
     .header-text h1 {
       margin: 0;
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
-      font-size: 4rem;
-      color: var(--primary-purple);
-      line-height: 0.85;
+      font-size: 3.9rem;
+      color: var(--text-primary);
+      line-height: 0.88;
       letter-spacing: -1px;
     }
     .header-text p {
       margin: 12px 0 0 0;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 5px;
       color: var(--accent-gold);
-      font-weight: 400;
+      font-weight: 600;
     }
 
     .header-contact {
       text-align: right;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.9rem;
-      color: var(--primary-purple);
+      font-size: 0.88rem;
+      color: var(--text-primary);
     }
-    .header-contact b { font-weight: 800; letter-spacing: 0.5px; }
+    .header-contact b { font-weight: 800; letter-spacing: 0.4px; }
 
-    .currency-select {
+    .header-controls {
       margin-top: 10px;
-      padding: 6px 10px;
-      border: 1px solid var(--accent-gold);
-      background: var(--light-purple);
-      color: var(--primary-purple);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
+      display: inline-flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
     }
 
-    /* --- NAVIGATION --- */
+    .control-btn,
+    .currency-select {
+      padding: 6px 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
     nav {
-      background: var(--primary-purple);
-      padding: 18px 16px;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px;
       text-align: center;
       letter-spacing: 2px;
     }
     nav a {
-      color: var(--white);
-      margin: 0 22px;
+      color: #F6EFF9;
+      margin: 0 20px;
       text-decoration: none;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       text-transform: uppercase;
-      transition: var(--transition);
+      transition: color 0.25s ease;
     }
-    nav a:hover { color: var(--accent-gold); }
+    nav a:hover { color: var(--accent-gold-bright); }
 
-    /* --- CONTENT SECTIONS --- */
     section {
       max-width: 1140px;
-      margin: 50px auto;
+      margin: 46px auto;
       padding: 64px;
-      background: var(--white);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-surface);
       border-radius: 2px;
     }
 
     h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 3.2rem;
-      color: var(--primary-purple);
-      margin: 0 0 36px 0;
+      font-size: 3.1rem;
+      color: var(--text-primary);
+      margin: 0 0 34px 0;
       text-align: center;
       font-weight: 500;
     }
 
     .section-subtitle {
       text-align: center;
-      max-width: 720px;
-      margin: -18px auto 36px auto;
+      max-width: 740px;
+      margin: -16px auto 34px auto;
       font-size: 0.92rem;
-      color: #555;
+      color: var(--text-muted);
     }
 
     .story-grid {
@@ -144,32 +184,31 @@
       margin: 0 0 8px 0;
     }
     .story-content p {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 300;
-      margin: 0 0 26px 0;
+      margin: 0 0 24px 0;
     }
 
-    /* --- SKU GRID --- */
     .sku-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 18px;
     }
     .sku-card {
-      border: 1px solid rgba(197, 160, 89, 0.35);
-      background: var(--light-purple);
+      border: 1px solid var(--border-gold);
+      background: var(--bg-subtle);
       padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: var(--transition);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
     .sku-card:hover {
-      border-color: var(--accent-gold);
-      background: #fffdf9;
+      border-color: var(--accent-gold-bright);
+      background: var(--bg-card-hover);
     }
     .sku-meta {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 1.5px;
       color: var(--accent-gold);
@@ -179,60 +218,54 @@
       margin: 6px 0 4px 0;
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.5rem;
-      color: var(--primary-purple);
+      color: var(--text-primary);
     }
-    .sku-specs { font-size: 0.8rem; color: #555; }
+    .sku-specs { font-size: 0.8rem; color: var(--text-muted); }
     .sku-price {
       margin: 14px 0 4px 0;
       font-size: 1.15rem;
       font-weight: 700;
-      color: var(--primary-purple);
+      color: var(--text-primary);
     }
     .sku-btn {
       margin-top: 14px;
       padding: 10px 14px;
-      background: var(--primary-purple);
-      color: var(--white);
-      border: 1px solid var(--primary-purple);
+      background: var(--accent-purple);
+      color: var(--accent-purple-contrast);
+      border: 1px solid var(--accent-purple);
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: var(--transition);
     }
-    .sku-btn:hover {
-      background: transparent;
-      color: var(--primary-purple);
-    }
+    .sku-btn:hover { background: transparent; color: var(--text-primary); }
 
-    /* --- PRODUCT IMAGES --- */
     .product-images {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 20px;
-      margin-top: 42px;
+      margin-top: 40px;
     }
     .product-images img {
       width: 100%;
       height: 300px;
       object-fit: cover;
       cursor: pointer;
-      border: 1px solid rgba(197, 160, 89, 0.35);
-      filter: grayscale(20%);
-      transition: var(--transition);
+      border: 1px solid var(--border-gold);
+      filter: var(--img-filter);
+      transition: transform 0.3s ease, filter 0.3s ease;
     }
     .product-images img:hover {
-      filter: grayscale(0%);
+      filter: none;
       transform: scale(1.02);
     }
 
-    /* --- CALCULATOR --- */
     .calc-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 20px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
     .calc-field label {
       display: block;
@@ -247,64 +280,63 @@
     .calc-field input {
       width: 100%;
       padding: 12px;
-      border: 1px solid rgba(59, 30, 72, 0.25);
-      background: var(--light-purple);
+      border: 1px solid var(--border-gold);
+      background: var(--bg-subtle);
       font-family: inherit;
       font-size: 0.92rem;
-      color: var(--primary-purple);
+      color: var(--text-primary);
     }
     .calc-metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 14px;
-      background: var(--light-purple);
+      background: var(--bg-subtle);
       padding: 20px;
-      border-left: 3px solid var(--accent-gold);
+      border-left: 3px solid var(--accent-gold-bright);
     }
     .calc-metrics span {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: #666;
+      color: var(--text-muted);
     }
-    .calc-metrics strong { font-size: 1.15rem; color: var(--primary-purple); }
+    .calc-metrics strong { font-size: 1.15rem; color: var(--text-primary); }
     .calc-totals {
       margin-top: 18px;
       padding: 22px;
-      background: var(--primary-purple);
-      color: var(--white);
+      background: var(--nav-bg);
+      border: 1px solid var(--border-gold);
+      color: #F6EFF9;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 16px;
     }
-    .calc-totals small { color: var(--accent-gold); text-transform: uppercase; letter-spacing: 1.5px; }
+    .calc-totals small { color: var(--accent-gold-bright); text-transform: uppercase; letter-spacing: 1.5px; }
     .calc-totals strong { display: block; font-size: 1.5rem; font-family: 'Cormorant Garamond', serif; }
 
-    /* --- BUTTONS & FORM --- */
-    .btn-container { text-align: center; margin-top: 40px; }
+    .btn-container { text-align: center; margin-top: 38px; }
     .btn-primary {
       display: inline-block;
       padding: 16px 42px;
-      background: var(--primary-purple);
-      color: var(--white);
+      background: var(--accent-purple);
+      color: var(--accent-purple-contrast);
       text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       letter-spacing: 2px;
-      transition: var(--transition);
-      border: 1px solid var(--primary-purple);
+      border: 1px solid var(--accent-purple);
     }
-    .btn-primary:hover { background: transparent; color: var(--primary-purple); }
+    .btn-primary:hover { background: transparent; color: var(--text-primary); }
 
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .form-field { margin-bottom: 26px; }
+    .form-field { margin-bottom: 24px; }
     .form-field label {
       display: block;
       font-size: 0.7rem;
       letter-spacing: 2px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       color: var(--accent-gold);
     }
@@ -314,61 +346,60 @@
       width: 100%;
       padding: 12px 0;
       border: none;
-      border-bottom: 1px solid #ccc;
+      border-bottom: 1px solid var(--border-gold);
       background: transparent;
       font-family: inherit;
       font-size: 0.96rem;
-      color: var(--primary-purple);
+      color: var(--text-primary);
     }
     .form-field input:focus,
     .form-field select:focus,
     .form-field textarea:focus {
       outline: none;
-      border-bottom-color: var(--primary-purple);
+      border-bottom-color: var(--accent-gold-bright);
     }
 
     .form-submit {
-      background: var(--accent-gold);
-      color: var(--white);
+      background: var(--accent-gold-bright);
+      color: #160C1C;
       padding: 18px;
       border: none;
       width: 100%;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       letter-spacing: 3px;
       text-transform: uppercase;
     }
-    .form-submit:hover { background: var(--primary-purple); }
 
     footer {
-      background: var(--deep-plum);
-      color: var(--white);
-      padding: 64px 5%;
+      background: var(--footer-bg);
+      color: #F6EFF9;
+      border-top: 1px solid var(--border-subtle);
+      padding: 60px 5%;
       text-align: center;
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.2rem;
     }
 
-    /* LIGHTBOX */
     #lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(26, 15, 33, 0.96);
+      background: rgba(12, 6, 16, 0.96);
       z-index: 2000;
       justify-content: center;
       align-items: center;
       padding: 24px;
     }
-    #lightbox img { max-width: 85%; max-height: 85vh; border: 1px solid var(--accent-gold); }
+    #lightbox img { max-width: 85%; max-height: 85vh; border: 1px solid var(--accent-gold-bright); }
 
     @media (max-width: 900px) {
       .header-container { grid-template-columns: 1fr; text-align: center; }
-      .header-logo-wrapper, .header-contact { justify-content: center; text-align: center; }
+      .header-logo-wrapper, .header-contact, .header-controls { justify-content: center; text-align: center; }
       .story-grid, .form-row { grid-template-columns: 1fr; }
       .header-text h1 { font-size: 3rem; }
       nav a { display: inline-block; margin: 6px 12px; }
-      section { padding: 36px 22px; margin: 28px 12px; }
+      section { padding: 34px 20px; margin: 26px 12px; }
     }
   </style>
 </head>
@@ -387,11 +418,14 @@
     <div class="header-contact">
       <div><b>info@ayushnexus.com</b></div>
       <div style="margin-top: 4px;"><b>+91 90356 19018</b></div>
-      <select id="currencySelect" class="currency-select" aria-label="Display Currency">
-        <option value="USD" selected>USD ($)</option>
-        <option value="GBP">GBP (£)</option>
-        <option value="INR">INR (₹)</option>
-      </select>
+      <div class="header-controls">
+        <button id="themeToggle" type="button" class="control-btn" aria-label="Toggle dark or light theme">Dark Mode</button>
+        <select id="currencySelect" class="currency-select" aria-label="Display Currency">
+          <option value="USD" selected>USD ($)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="INR">INR (₹)</option>
+        </select>
+      </div>
     </div>
   </header>
 
@@ -541,7 +575,27 @@
   </div>
 
   <script>
-    const FX = { INR: 1, USD: 0.0119, GBP: 0.0094 };
+    const THEME_KEY = "ayushnexus_theme";
+    const rootEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applyTheme(theme) {
+      rootEl.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    const savedTheme =
+      localStorage.getItem(THEME_KEY) ||
+      (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    const USD_TO_CURRENCY = { USD: 1, GBP: 0.79, INR: 84 };
     const SYM = { INR: "₹", USD: "$", GBP: "£" };
 
     const SKUS = [
@@ -560,7 +614,11 @@
       US: { FOB: [0, 180, "Indian Port"], CIF: [185, 290, "32–40 days"], DAP: [240, 480, "36–44 days"], DDP: [295, 790, "38–46 days"] }
     };
 
-    const fmt = (inr, cur) => SYM[cur] + (inr * FX[cur]).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtFromInr = (inr, cur) =>
+      SYM[cur] + ((inr / USD_TO_CURRENCY.INR) * USD_TO_CURRENCY[cur]).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const fmtFromUsd = (usd, cur) =>
+      SYM[cur] + (usd * USD_TO_CURRENCY[cur]).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ` ${cur}`;
 
     function renderSkus() {
       const cur = document.getElementById("currencySelect").value;
@@ -573,7 +631,7 @@
             <div class="sku-meta">${s.code} • MOQ ${s.moq} ctns</div>
             <h3>${s.name}</h3>
             <div class="sku-specs">${s.dim} • ${s.pcs} pcs/ctn • ${s.wt} kg/ctn</div>
-            <div class="sku-price">${fmt(s.priceInr, cur)} <span style="font-size:0.75rem;font-weight:400;">/ pc</span></div>
+            <div class="sku-price">${fmtFromInr(s.priceInr, cur)} <span style="font-size:0.75rem;font-weight:400;">/ pc</span></div>
           </div>
           <button class="sku-btn" onclick="selectSku(${i})">Calculate Order</button>
         </div>
@@ -615,8 +673,8 @@
       `;
 
       document.getElementById("calcTotals").innerHTML = `
-        <div><small>Estimated Goods Value</small><strong>${fmt(goodsInr, cur)}</strong></div>
-        <div style="text-align:right;"><small>Indicative ${inc} Freight (${transit})</small><strong>$${freightUsd.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</strong></div>
+        <div><small>Estimated Goods Value</small><strong>${fmtFromInr(goodsInr, cur)}</strong></div>
+        <div style="text-align:right;"><small>Indicative ${inc} Freight (${transit})</small><strong>${fmtFromUsd(freightUsd, cur)}</strong></div>
       `;
     }
 
