@@ -108,6 +108,29 @@
       border-radius: 999px;
     }
 
+    /* --- MARQUEE RIBBON --- */
+    .ticker-wrap {
+      background: var(--nav-bg);
+      color: #F7F0FA;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border-gold);
+      padding: 10px 0;
+    }
+    .ticker {
+      display: inline-block;
+      animation: ticker-scroll 26s linear infinite;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .ticker span { margin: 0 28px; color: var(--accent-gold-bright); }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     .purpose-hero { max-width: 1180px; margin: 30px auto; padding: 0 20px; }
     .purpose-card {
       background: linear-gradient(135deg, #271131 0%, #462256 100%);
@@ -138,27 +161,27 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .btn-gold {
-      padding: 13px 26px;
+      padding: 11px 22px;
       border-radius: 999px;
       background: var(--accent-gold-bright);
       color: #160C1C;
       text-decoration: none;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       border: none;
       cursor: pointer;
     }
     .btn-outline {
-      padding: 13px 26px;
+      padding: 11px 22px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.45);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       background: transparent;
       cursor: pointer;
@@ -196,14 +219,36 @@
       display: grid;
       gap: 14px;
     }
+    .reel-canvas, .reel-video {
+      width: 100%;
+      max-height: 440px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #190D22;
+      display: block;
+    }
+    .reel-video { display: none; }
+    .reel-video.active { display: block; }
+    .reel-canvas.hidden { display: none; }
+
+    .reel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .reel-transport { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .scrubber { flex: 1; min-width: 180px; accent-color: var(--accent-gold-bright); cursor: pointer; }
     .stage-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .stage-tab {
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
       border: 1px solid var(--border-gold);
       background: var(--bg-subtle);
       color: var(--text-primary);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -330,9 +375,9 @@
     </a>
 
     <nav class="nav-links">
-      <a href="#lifecycle">Lifecycle Video</a>
+      <a href="#lifecycle">Lifecycle Reel</a>
       <a href="#products">Catalogue</a>
-      <a href="#calculator">Freight & CBM</a>
+      <a href="#calculator">Freight &amp; CBM</a>
       <a href="#contact">RFQ</a>
     </nav>
 
@@ -345,6 +390,25 @@
       </select>
     </div>
   </header>
+
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>100% Biodegradable Areca Palm Leaf</span>•
+      <span>London UK &amp; New York US Export Lanes</span>•
+      <span>ISO 9001:2015</span>•
+      <span>FDA Compliant</span>•
+      <span>SGS Certified</span>•
+      <span>info@ayushnexus.com</span>•
+      <span>+91 90356 19018</span>•
+      <span>100% Biodegradable Areca Palm Leaf</span>•
+      <span>London UK &amp; New York US Export Lanes</span>•
+      <span>ISO 9001:2015</span>•
+      <span>FDA Compliant</span>•
+      <span>SGS Certified</span>•
+      <span>info@ayushnexus.com</span>•
+      <span>+91 90356 19018</span>
+    </div>
+  </div>
 
   <div class="purpose-hero">
     <div class="purpose-card">
@@ -370,7 +434,7 @@
           <div class="vs-col">
             <strong>AyushNexus Areca</strong>
             <div>• Fallen palm sheaths</div>
-            <div>• Steam & heat pressed</div>
+            <div>• Steam &amp; heat pressed</div>
             <div>• Compostable return</div>
           </div>
         </div>
@@ -385,32 +449,35 @@
     </p>
 
     <div class="film-stage">
-      <video
-        id="lifecycleVideo"
-        controls
-        autoplay
-        muted
-        loop
-        playsinline
-        poster="arecaplates.jpg"
-        style="width: 100%; max-height: 440px; object-fit: cover; border-radius: 12px; background: #140B1A;"
-      >
-        <source src="assets/areca-lifecycle.mp4" type="video/mp4" />
-      </video>
+      <canvas id="reelCanvas" class="reel-canvas" width="1280" height="720" aria-label="Animated 7-stage Areca palm lifecycle reel"></canvas>
+      <video id="customVideo" class="reel-video" controls playsinline></video>
 
-      <div class="stage-tabs" id="clipCues">
-        <button type="button" class="stage-tab active" data-time="0" data-title="1. Areca Tree & Fallen Leaf" data-desc="Naturally shed sheaths drop onto South Indian groves with zero tree felling.">1. Tree &amp; Leaf</button>
-        <button type="button" class="stage-tab" data-time="3" data-title="2. Worker Gathering" data-desc="Local crews collect dried sheaths for clean, traceable sourcing.">2. Gathering</button>
-        <button type="button" class="stage-tab" data-time="6" data-title="3. Press Machine" data-desc="Steam-cleaned sheaths are heat-pressed into rigid dinnerware using water and pressure.">3. Press Machine</button>
-        <button type="button" class="stage-tab" data-time="9" data-title="4. Carton Packing" data-desc="Inspected pieces are stacked into moisture-controlled export cartons.">4. Cartons</button>
-        <button type="button" class="stage-tab" data-time="12" data-title="5. Container Truck" data-desc="Cartons move by container truck from facility to Indian export port.">5. Port Truck</button>
-        <button type="button" class="stage-tab" data-time="16" data-title="6. Container Ship" data-desc="Ocean freight carries shipments along London (UK) and New York (US) lanes.">6. Ocean Ship</button>
-        <button type="button" class="stage-tab" data-time="20" data-title="7. Doorstep Delivery" data-desc="Final truck delivery brings compostable tableware to catering hubs and kitchens.">7. Doorstep</button>
+      <div class="reel-bar">
+        <div class="reel-transport">
+          <button type="button" id="reelPlayBtn" class="btn-gold">Pause</button>
+          <button type="button" id="reelRestartBtn" class="btn-outline">Restart</button>
+          <label class="btn-outline" style="cursor:pointer;">
+            Load MP4
+            <input type="file" id="mp4Input" accept="video/mp4,video/webm" hidden />
+          </label>
+          <button type="button" id="useCanvasBtn" class="stage-tab" style="display:none;">Back to Animation</button>
+        </div>
+        <input type="range" id="reelScrubber" class="scrubber" min="0" max="2800" value="0" aria-label="Timeline scrubber" />
       </div>
 
-      <div class="stage-caption" id="videoCaption">
+      <div class="stage-tabs" id="clipCues">
+        <button type="button" class="stage-tab active" data-stage="0">1. Tree &amp; Leaf</button>
+        <button type="button" class="stage-tab" data-stage="1">2. Gathering</button>
+        <button type="button" class="stage-tab" data-stage="2">3. Press Machine</button>
+        <button type="button" class="stage-tab" data-stage="3">4. Cartons</button>
+        <button type="button" class="stage-tab" data-stage="4">5. Port Truck</button>
+        <button type="button" class="stage-tab" data-stage="5">6. Ocean Ship</button>
+        <button type="button" class="stage-tab" data-stage="6">7. Doorstep</button>
+      </div>
+
+      <div class="stage-caption" id="reelCaption">
         <strong>1. Areca Tree &amp; Fallen Leaf</strong>
-        <p>Naturally shed sheaths drop onto South Indian groves with zero tree felling. Drop your short MP4 at <code>assets/areca-lifecycle.mp4</code> before publishing on Netlify.</p>
+        <p>Naturally shed sheaths drop onto South Indian groves without felling a single tree.</p>
       </div>
     </div>
   </section>
@@ -543,21 +610,201 @@
     applyTheme(localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
     themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
-    const vid = document.getElementById("lifecycleVideo");
-    const vidCaption = document.getElementById("videoCaption");
+    /* --- SELF-CONTAINED 7-STAGE CANVAS LIFECYCLE REEL --- */
+    const STAGES = [
+      { title: "1. Areca Tree & Fallen Leaf", desc: "Naturally shed sheaths drop onto South Indian groves without felling a single tree." },
+      { title: "2. Worker Gathering", desc: "Local crews gather dried sheaths by hand for clean, traceable sourcing." },
+      { title: "3. Press Machine", desc: "Steam-cleaned sheaths are heat-pressed into rigid plates using water and pressure." },
+      { title: "4. Carton Packing", desc: "Inspected tableware is stacked into moisture-controlled export cartons." },
+      { title: "5. Port Container Truck", desc: "Cartons roll by container truck from the facility to the Indian export port." },
+      { title: "6. Ocean Container Ship", desc: "Cargo vessels cross maritime lanes toward London (UK) and New York (US)." },
+      { title: "7. Doorstep Delivery & Compost", desc: "Final truck delivery reaches kitchens, then returns naturally to soil without plastic." }
+    ];
+
+    const canvas = document.getElementById("reelCanvas");
+    const ctx = canvas.getContext("2d");
+    const scrubber = document.getElementById("reelScrubber");
+    const playBtn = document.getElementById("reelPlayBtn");
+    const restartBtn = document.getElementById("reelRestartBtn");
+    const captionEl = document.getElementById("reelCaption");
+    const customVideo = document.getElementById("customVideo");
+    const mp4Input = document.getElementById("mp4Input");
+    const useCanvasBtn = document.getElementById("useCanvasBtn");
+
+    const TOTAL_FRAMES = 2800;
+    const STAGE_LEN = TOTAL_FRAMES / STAGES.length;
+    let frame = 0;
+    let playing = true;
+    let lastTs = 0;
+
+    function syncStageUi(stageIdx) {
+      document.querySelectorAll("#clipCues .stage-tab").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.stage) === stageIdx);
+      });
+      const st = STAGES[stageIdx];
+      captionEl.innerHTML = `<strong>${st.title}</strong><p>${st.desc}</p>`;
+    }
+
+    function drawReel(f) {
+      const w = canvas.width, h = canvas.height;
+      const stageIdx = Math.min(6, Math.floor(f / STAGE_LEN));
+      const localT = (f % STAGE_LEN) / STAGE_LEN;
+
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, "#1E0E29");
+      bg.addColorStop(1, "#452156");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "#120819";
+      ctx.fillRect(0, h - 130, w, 130);
+
+      // Progress nodes along bottom
+      for (let i = 0; i < 7; i++) {
+        const x = 140 + i * 166;
+        ctx.beginPath();
+        ctx.arc(x, h - 65, i === stageIdx ? 14 : 8, 0, Math.PI * 2);
+        ctx.fillStyle = i <= stageIdx ? "#E2C587" : "rgba(247,240,250,0.28)";
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "#F4DEAE";
+      ctx.font = "700 26px Montserrat, sans-serif";
+      ctx.fillText(STAGES[stageIdx].title.toUpperCase(), 80, 82);
+      ctx.fillStyle = "#E8DFEE";
+      ctx.font = "400 24px Montserrat, sans-serif";
+      ctx.fillText(STAGES[stageIdx].desc, 80, 124);
+
+      const cx = w / 2, cy = 365;
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      if (stageIdx === 0) {
+        ctx.strokeStyle = "#9E7934"; ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.moveTo(-240, 180); ctx.quadraticCurveTo(-200, -40, -160, -160); ctx.stroke();
+        for (let a = -2.6; a <= -0.5; a += 0.35) {
+          ctx.beginPath(); ctx.moveTo(-160, -155); ctx.lineTo(-160 + Math.cos(a) * 150, -155 + Math.sin(a) * 90);
+          ctx.strokeStyle = "#69A372"; ctx.lineWidth = 8; ctx.stroke();
+        }
+        const dropY = -120 + localT * 270;
+        ctx.rotate(Math.sin(localT * Math.PI * 2) * 0.25);
+        ctx.fillStyle = "#C5A059";
+        ctx.beginPath(); ctx.ellipse(90, dropY, 72, 26, -0.35, 0, Math.PI * 2); ctx.fill();
+      } else if (stageIdx === 1) {
+        ctx.fillStyle = "#C5A059";
+        for (let i = 0; i < 4; i++) {
+          const lx = -220 + i * 75 + localT * 90;
+          ctx.beginPath(); ctx.ellipse(lx, 120, 44, 16, 0.2, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#E2C587";
+        ctx.beginPath(); ctx.arc(150, 30, 36, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(114, 72, 72, 110);
+      } else if (stageIdx === 2) {
+        const pressOffset = Math.sin(localT * Math.PI) * 58;
+        ctx.fillStyle = "#D4B26E";
+        ctx.fillRect(-150, -150 + pressOffset, 300, 66);
+        ctx.fillStyle = "#9E7934";
+        ctx.beginPath(); ctx.ellipse(0, 88, 175, 42, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 5;
+        [-80, 0, 80].forEach((sx) => {
+          ctx.beginPath(); ctx.moveTo(sx, -65); ctx.quadraticCurveTo(sx + 16, -105, sx - 6, -140); ctx.stroke();
+        });
+      } else if (stageIdx === 3) {
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 3; c++) {
+            const bx = -220 + c * 155 + (r === 1 ? localT * 45 : 0);
+            const by = 40 + r * 105;
+            ctx.fillStyle = "#C5A059"; ctx.fillRect(bx, by, 130, 82);
+            ctx.strokeStyle = "#3B1E48"; ctx.lineWidth = 4; ctx.strokeRect(bx, by, 130, 82);
+          }
+        }
+      } else if (stageIdx === 4) {
+        const tx = -420 + localT * 840;
+        ctx.fillStyle = "#C5A059"; ctx.fillRect(tx - 180, 20, 270, 110);
+        ctx.fillStyle = "#F7F0FA"; ctx.fillRect(tx + 96, 56, 86, 74);
+        ctx.fillStyle = "#120819";
+        [-110, 40, 145].forEach((wx) => { ctx.beginPath(); ctx.arc(tx + wx, 142, 26, 0, Math.PI * 2); ctx.fill(); });
+      } else if (stageIdx === 5) {
+        const sx = -260 + localT * 520;
+        ctx.fillStyle = "#D4B26E";
+        ctx.beginPath(); ctx.moveTo(sx - 210, 75); ctx.lineTo(sx + 210, 75); ctx.lineTo(sx + 165, 145); ctx.lineTo(sx - 175, 145); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#F7F0FA"; ctx.fillRect(sx - 110, 15, 95, 60); ctx.fillRect(sx - 5, 30, 85, 45);
+        ctx.strokeStyle = "rgba(143,209,158,0.45)"; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(-460, 158); ctx.quadraticCurveTo(0, 136, 460, 158); ctx.stroke();
+      } else {
+        const alpha = 1 - localT * 0.65;
+        ctx.globalAlpha = Math.max(0.25, alpha);
+        ctx.strokeStyle = "#E2C587"; ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.ellipse(0, 60, 160, 44, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = "#8FD19E"; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(0, 165); ctx.lineTo(0, 50); ctx.quadraticCurveTo(-50, 10, -85, -20); ctx.moveTo(0, 75); ctx.quadraticCurveTo(55, 25, 88, -10); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function tick(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = ts - lastTs;
+      lastTs = ts;
+      if (playing && customVideo.classList.contains("active") === false) {
+        frame = (frame + dt * 0.45) % TOTAL_FRAMES;
+        scrubber.value = Math.floor(frame);
+      }
+      drawReel(frame);
+      syncStageUi(Math.min(6, Math.floor(frame / STAGE_LEN)));
+      requestAnimationFrame(tick);
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (customVideo.classList.contains("active")) {
+        if (customVideo.paused) { customVideo.play(); playBtn.textContent = "Pause"; }
+        else { customVideo.pause(); playBtn.textContent = "Play"; }
+        return;
+      }
+      playing = !playing;
+      playBtn.textContent = playing ? "Pause" : "Play";
+    });
+    restartBtn.addEventListener("click", () => {
+      if (customVideo.classList.contains("active")) { customVideo.currentTime = 0; customVideo.play(); return; }
+      frame = 0; scrubber.value = 0; playing = true; playBtn.textContent = "Pause";
+    });
+    scrubber.addEventListener("input", () => { frame = Number(scrubber.value); });
     document.querySelectorAll("#clipCues .stage-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#clipCues .stage-tab").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        vidCaption.innerHTML = `<strong>${btn.dataset.title}</strong><p>${btn.dataset.desc}</p>`;
-        const targetTime = Number(btn.dataset.time);
-        if (Number.isFinite(vid.duration) && vid.duration > targetTime) {
-          vid.currentTime = targetTime;
+        const sIdx = Number(btn.dataset.stage);
+        if (customVideo.classList.contains("active") && Number.isFinite(customVideo.duration)) {
+          customVideo.currentTime = (sIdx / 7) * customVideo.duration;
+          customVideo.play().catch(() => {});
+        } else {
+          frame = sIdx * STAGE_LEN;
+          scrubber.value = Math.floor(frame);
         }
-        vid.play().catch(() => {});
+        syncStageUi(sIdx);
       });
     });
 
+    mp4Input.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      customVideo.src = URL.createObjectURL(file);
+      canvas.classList.add("hidden");
+      customVideo.classList.add("active");
+      useCanvasBtn.style.display = "inline-block";
+      playBtn.textContent = "Pause";
+      customVideo.play().catch(() => {});
+    });
+    useCanvasBtn.addEventListener("click", () => {
+      customVideo.pause();
+      customVideo.classList.remove("active");
+      canvas.classList.remove("hidden");
+      useCanvasBtn.style.display = "none";
+      playing = true;
+      playBtn.textContent = "Pause";
+    });
+    requestAnimationFrame(tick);
+
+    /* --- CURRENCY, SKUS & CALCULATOR --- */
     const USD_TO_CURRENCY = { USD: 1, GBP: 0.79, INR: 84 };
     const SYM = { INR: "₹", USD: "$", GBP: "£" };
 
