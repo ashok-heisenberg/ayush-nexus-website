@@ -337,15 +337,29 @@
     .meter-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-purple), var(--accent-gold-bright)); transition: width 0.4s ease; }
     .calc-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; background: var(--bg-subtle); padding: 18px; border-radius: 12px; border-left: 4px solid var(--accent-gold-bright); }
     .calc-metrics span { display: block; font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); }
-    .calc-metrics strong { font-size: 1.12rem; color: var(--text-primary); }
+    .calc-metrics strong { font-size: 1.12rem; color: var(--text-primary); font-variant-numeric: tabular-nums; }
     .calc-totals {
       margin-top: 16px; padding: 22px 26px; border-radius: 14px;
       background: linear-gradient(135deg, #2B1336 0%, #422052 100%);
       border: 1px solid var(--border-gold); color: #F7F0FA;
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
     }
-    .calc-totals small { color: #F1D8A1; text-transform: uppercase; letter-spacing: 1.3px; font-weight: 700; }
-    .calc-totals strong { display: block; font-size: 1.6rem; font-family: 'Cormorant Garamond', serif; }
+    .calc-totals small {
+      color: #F1D8A1;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .calc-totals strong {
+      display: block;
+      margin-top: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-variant-numeric: tabular-nums;
+    }
 
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .form-field { margin-bottom: 18px; }
@@ -423,7 +437,7 @@
     <div class="purpose-card">
       <div>
         <span class="purpose-eyebrow">Why Are You Here? To Leave Plastic Behind.</span>
-        <h1>Choose Tableware That Returns to the Earth Instead of Landfills.</h1>
+        <h1>Choose tableware that returns to the earth instead of landfills.</h1>
         <p>Every plate you switch from plastic to fallen Areca palm sheaths protects forest canopies, elevates dining tables, and finishes its life as natural compost.</p>
         <div class="hero-actions">
           <a href="#lifecycle" class="btn-gold">Watch Supply-Chain Reel</a>
@@ -494,7 +508,7 @@
   <section id="products">
     <h2 class="section-title">Biodegradable Export Collection</h2>
     <p class="section-subtitle">8 wholesale SKUs configured for carton-based B2B ordering.</p>
-    <div id="rateStatus" class="rate-status">Syncing live Google Sheet prices &amp; FX rates...</div>
+    <div id="rateStatus" class="rate-status">Syncing live Google Sheet prices, freight &amp; FX rates...</div>
 
     <div class="filter-pills" id="filterPills">
       <button type="button" class="pill active" data-cat="All">All (8)</button>
@@ -679,7 +693,7 @@
 
       ctx.fillStyle = "#F4DEAE";
       ctx.font = "700 26px Montserrat, sans-serif";
-      ctx.fillText(STAGES[stageIdx].title.toUpperCase(), 80, 82);
+      ctx.fillText(STAGES[stageIdx].title, 80, 82);
       ctx.fillStyle = "#E8DFEE";
       ctx.font = "400 24px Montserrat, sans-serif";
       ctx.fillText(STAGES[stageIdx].desc, 80, 124);
@@ -813,7 +827,7 @@
     });
     requestAnimationFrame(tick);
 
-    /* --- LIVE GOOGLE SHEET PRICES + LIVE FX RATES --- */
+    /* --- LIVE GOOGLE SHEET PRICES + FREIGHT/CIF + LIVE FX RATES --- */
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0h85OvvTKU71PAB33Zj9q0ZJVR6SbC77dGEUzFKGifC587KjY-yqcTFpsvMEdHS4zMbq5YXxUrKYI/pub?output=csv";
     const USD_TO_CURRENCY = { USD: 1, GBP: 0.79, INR: 84 };
     const SYM = { INR: "₹", USD: "$", GBP: "£" };
@@ -829,40 +843,63 @@
       { code: "AN-CP-12-4", cat: "Compartment", name: "12-Inch 4-Compartment Plates", dim: "30×30 cm", priceInr: 18.5, pcs: 150, wt: 13.0, l: 63, w: 33, h: 45, moq: 20 }
     ];
 
+    // Fallback freight rates (overridden by Google Sheet rows like UK-CIF, US-CIF, etc.)
     const FREIGHT = {
       UK: { FOB: [0, 180, "Indian Port"], CIF: [145, 250, "28–34 days"], DAP: [195, 420, "32–38 days"], DDP: [235, 680, "34–40 days"] },
       US: { FOB: [0, 180, "Indian Port"], CIF: [185, 290, "32–40 days"], DAP: [240, 480, "36–44 days"], DDP: [295, 790, "38–46 days"] }
     };
 
     let priceSourceLabel = "Default catalogue prices";
+    let freightSourceLabel = "Fallback freight";
     let fxSourceLabel = "Fallback FX rates";
     function updateRateStatus() {
-      document.getElementById("rateStatus").textContent = `${priceSourceLabel} • ${fxSourceLabel} (1 USD = ₹${USD_TO_CURRENCY.INR} | £${USD_TO_CURRENCY.GBP})`;
+      document.getElementById("rateStatus").textContent = `${priceSourceLabel} • ${freightSourceLabel} • ${fxSourceLabel} (1 USD = ₹${USD_TO_CURRENCY.INR} | £${USD_TO_CURRENCY.GBP})`;
     }
 
-    async function loadPricesFromSheet() {
+    async function loadDataFromSheet() {
       try {
         const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
         if (!res.ok) throw new Error("Sheet fetch failed");
         const text = await res.text();
         const rows = text.trim().split(/\r?\n/).slice(1);
-        let updated = 0;
+        let skuUpdated = 0;
+        let freightUpdated = 0;
+
         rows.forEach((row) => {
-          const cols = row.split(",");
-          const code = (cols[0] || "").trim();
-          const priceInr = Number((cols[4] || "").trim());
+          const cols = row.split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
+          const code = cols[0] || "";
+
+          // Match freight rows such as UK-CIF, US-CIF, UK-FOB, etc.
+          const freightMatch = code.match(/^(UK|US)-(FOB|CIF|DAP|DDP)$/i);
+          if (freightMatch) {
+            const lane = freightMatch[1].toUpperCase();
+            const inc = freightMatch[2].toUpperCase();
+            const rateCbm = Number(cols[1]);
+            const fixedUsd = Number(cols[2]);
+            const transit = cols[3] || FREIGHT[lane][inc][2];
+            if (Number.isFinite(rateCbm) && Number.isFinite(fixedUsd)) {
+              FREIGHT[lane][inc] = [rateCbm, fixedUsd, transit];
+              freightUpdated++;
+            }
+            return;
+          }
+
+          // Match SKU price rows (column A = code, column E = priceInr)
+          const priceInr = Number(cols[4]);
           const sku = SKUS.find((s) => s.code === code);
           if (sku && Number.isFinite(priceInr) && priceInr > 0) {
             sku.priceInr = priceInr;
-            updated++;
+            skuUpdated++;
           }
         });
-        if (updated > 0) priceSourceLabel = `Live Google Sheet prices (${updated} SKUs synced)`;
+
+        if (skuUpdated > 0) priceSourceLabel = `Live Sheet prices (${skuUpdated} SKUs synced)`;
+        if (freightUpdated > 0) freightSourceLabel = `Live Sheet freight (${freightUpdated} lanes synced)`;
         renderSkus();
         updateCalc();
         updateRateStatus();
       } catch (err) {
-        console.warn("Using default hardcoded prices:", err);
+        console.warn("Using default hardcoded prices/freight:", err);
       }
     }
 
@@ -984,7 +1021,7 @@
     updateCalc();
     updateRateStatus();
     loadLiveFxRates();
-    loadPricesFromSheet();
+    loadDataFromSheet();
   </script>
 </body>
 </html>
