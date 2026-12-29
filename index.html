@@ -210,6 +210,15 @@
     h2.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.1rem, 3.2vw, 2.95rem); color: var(--text-primary); margin: 0 0 10px; text-align: center; font-weight: 700; }
     .section-subtitle { text-align: center; max-width: 720px; margin: 0 auto 28px; font-size: 0.92rem; color: var(--text-muted); }
 
+    .rate-status {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin: -18px auto 22px;
+      letter-spacing: 0.6px;
+    }
+
     .film-stage {
       border-radius: 16px;
       overflow: hidden;
@@ -485,6 +494,7 @@
   <section id="products">
     <h2 class="section-title">Biodegradable Export Collection</h2>
     <p class="section-subtitle">8 wholesale SKUs configured for carton-based B2B ordering.</p>
+    <div id="rateStatus" class="rate-status">Prices synced with default catalogue • Loading live FX rates...</div>
 
     <div class="filter-pills" id="filterPills">
       <button type="button" class="pill active" data-cat="All">All (8)</button>
@@ -659,7 +669,6 @@
       ctx.fillStyle = "#120819";
       ctx.fillRect(0, h - 130, w, 130);
 
-      // Progress nodes along bottom
       for (let i = 0; i < 7; i++) {
         const x = 140 + i * 166;
         ctx.beginPath();
@@ -747,7 +756,7 @@
       if (!lastTs) lastTs = ts;
       const dt = ts - lastTs;
       lastTs = ts;
-      if (playing && customVideo.classList.contains("active") === false) {
+      if (playing && !customVideo.classList.contains("active")) {
         frame = (frame + dt * 0.45) % TOTAL_FRAMES;
         scrubber.value = Math.floor(frame);
       }
@@ -804,7 +813,8 @@
     });
     requestAnimationFrame(tick);
 
-    /* --- CURRENCY, SKUS & CALCULATOR --- */
+    /* --- LIVE GOOGLE SHEET PRICES + LIVE FX RATES --- */
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0h85OvvTKU71PAB33Zj9q0ZJVR6SbC77dGEUzFKGifC587KjY-yqcTFpsvMEdHS4zMbq5YXxUrKYI/pubhtml";
     const USD_TO_CURRENCY = { USD: 1, GBP: 0.79, INR: 84 };
     const SYM = { INR: "₹", USD: "$", GBP: "£" };
 
@@ -823,6 +833,57 @@
       UK: { FOB: [0, 180, "Indian Port"], CIF: [145, 250, "28–34 days"], DAP: [195, 420, "32–38 days"], DDP: [235, 680, "34–40 days"] },
       US: { FOB: [0, 180, "Indian Port"], CIF: [185, 290, "32–40 days"], DAP: [240, 480, "36–44 days"], DDP: [295, 790, "38–46 days"] }
     };
+
+    let priceSourceLabel = "Default catalogue prices";
+    let fxSourceLabel = "Fallback FX rates";
+    function updateRateStatus() {
+      document.getElementById("rateStatus").textContent = `${priceSourceLabel} • ${fxSourceLabel} (1 USD = ₹${USD_TO_CURRENCY.INR} | £${USD_TO_CURRENCY.GBP})`;
+    }
+
+    async function loadPricesFromSheet() {
+      if (!SHEET_CSV_URL || SHEET_CSV_URL.startsWith("PASTE_")) return;
+      try {
+        const res = await fetch(SHEET_CSV_URL);
+        if (!res.ok) throw new Error("Sheet fetch failed");
+        const text = await res.text();
+        const rows = text.trim().split(/\r?\n/).slice(1);
+        let updated = 0;
+        rows.forEach((row) => {
+          const cols = row.split(",");
+          const code = (cols[0] || "").trim();
+          const priceInr = Number((cols[4] || "").trim());
+          const sku = SKUS.find((s) => s.code === code);
+          if (sku && Number.isFinite(priceInr) && priceInr > 0) {
+            sku.priceInr = priceInr;
+            updated++;
+          }
+        });
+        if (updated > 0) priceSourceLabel = `Live Google Sheet prices (${updated} SKUs synced)`;
+        renderSkus();
+        updateCalc();
+        updateRateStatus();
+      } catch (err) {
+        console.warn("Using default hardcoded prices:", err);
+      }
+    }
+
+    async function loadLiveFxRates() {
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/USD");
+        const data = await res.json();
+        if (data && data.rates && data.rates.GBP && data.rates.INR) {
+          USD_TO_CURRENCY.USD = 1;
+          USD_TO_CURRENCY.GBP = Number(data.rates.GBP.toFixed(4));
+          USD_TO_CURRENCY.INR = Number(data.rates.INR.toFixed(2));
+          fxSourceLabel = "Live FX rates";
+          renderSkus();
+          updateCalc();
+          updateRateStatus();
+        }
+      } catch (err) {
+        console.warn("Using fallback FX rates:", err);
+      }
+    }
 
     let activeCat = "All";
     const fmtFromInr = (inr, cur) => SYM[cur] + ((inr / USD_TO_CURRENCY.INR) * USD_TO_CURRENCY[cur]).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -922,6 +983,9 @@
 
     renderSkus();
     updateCalc();
+    updateRateStatus();
+    loadLiveFxRates();
+    loadPricesFromSheet();
   </script>
 </body>
 </html>
