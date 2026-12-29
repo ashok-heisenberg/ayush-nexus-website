@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AyushNexus | Product Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F0F8;
+      --surface: #FFFFFF;
+      --subtle: #EFE7F3;
+      --text: #261230;
+      --muted: #655970;
+      --purple: #3B1E48;
+      --gold: #9E7934;
+      --gold-bright: #C5A059;
+      --border: rgba(158, 121, 52, 0.38);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 16px 5%; display: flex; justify-content: space-between; align-items: center;
+    }
+    header a { text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; }
+    .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; }
+    .wrap { max-width: 1120px; margin: 32px auto; padding: 0 20px; }
+    .hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 28px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center;
+    }
+    .hero img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+    .eyebrow { color: var(--gold); font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; margin: 6px 0 10px; line-height: 1.08; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .variants { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin: 0; }
+    .spec-line { font-size: 0.8rem; color: var(--muted); }
+    .price { font-size: 1.05rem; font-weight: 800; color: var(--purple); }
+    .qty-row { display: flex; gap: 8px; align-items: center; }
+    .qty-row input {
+      width: 90px; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border);
+      font-family: inherit; font-weight: 700;
+    }
+    .btn {
+      padding: 10px 16px; border-radius: 999px; border: none; background: var(--purple);
+      color: #FFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; cursor: pointer; text-decoration: none;
+    }
+    .btn-gold { background: var(--gold-bright); color: #160C1C; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand">AyushNexus</a>
+    <a href="index.html#products">← Back to Categories</a>
+  </header>
+
+  <main class="wrap">
+    <div class="hero" id="hero"></div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;margin:32px 0 8px;">Available Shapes, Sizes &amp; Quantities</h2>
+    <div class="variants" id="variants"></div>
+  </main>
+
+  <script>
+    const CATALOG = {
+      areca: {
+        title: "Areca Palm Leaf Tableware",
+        img: "arecaplate.png",
+        leadTime: "12–18 days",
+        desc: "100% natural fallen palm sheath plates, bowls, and compartment trays.",
+        items: [
+          { code: "AN-RP-10", name: "10-Inch Round Plates", size: "25 cm dia", pcs: "200 pcs/ctn", moq: 25, price: "₹11.50 / pc" },
+          { code: "AN-SP-10", name: "10-Inch Square Plates", size: "25×25 cm", pcs: "200 pcs/ctn", moq: 25, price: "₹13.00 / pc" },
+          { code: "AN-RP-12", name: "12-Inch Round Plates", size: "30 cm dia", pcs: "150 pcs/ctn", moq: 20, price: "₹15.50 / pc" },
+          { code: "AN-SP-12", name: "12-Inch Square Plates", size: "30×30 cm", pcs: "150 pcs/ctn", moq: 20, price: "₹17.00 / pc" },
+          { code: "AN-BW-06", name: "6-Inch Bowls", size: "15 cm (~400ml)", pcs: "400 pcs/ctn", moq: 25, price: "₹7.20 / pc" },
+          { code: "AN-BW-04", name: "4-Inch Bowls", size: "10 cm (~150ml)", pcs: "600 pcs/ctn", moq: 30, price: "₹4.50 / pc" },
+          { code: "AN-CP-12-4", name: "12-Inch 4-Compartment Plates", size: "30×30 cm", pcs: "150 pcs/ctn", moq: 20, price: "₹18.50 / pc" }
+        ]
+      },
+      bagasse: {
+        title: "Bagasse Sugarcane Tableware",
+        img: "bagasseplate.png",
+        leadTime: "7–12 days",
+        desc: "Compostable sugarcane pulp plates and foodservice containers.",
+        items: [
+          { code: "BG-RP-09", name: "9-Inch Round Plate", size: "23 cm dia", pcs: "500 pcs/ctn", moq: 20, price: "Quote on RFQ" },
+          { code: "BG-RP-10", name: "10-Inch 3-Compartment Plate", size: "25 cm dia", pcs: "500 pcs/ctn", moq: 20, price: "Quote on RFQ" }
+        ]
+      },
+      birchwood: {
+        title: "Birchwood Cutlery",
+        img: "birchwood.png",
+        leadTime: "10–14 days",
+        desc: "Smooth, splinter-free wooden spoons, forks, knives, and sporks.",
+        items: [
+          { code: "BW-SPN-16", name: "Wooden Spoon", size: "16 cm", pcs: "1000 pcs/ctn", moq: 20, price: "Quote on RFQ" },
+          { code: "BW-FRK-16", name: "Wooden Fork", size: "16 cm", pcs: "1000 pcs/ctn", moq: 20, price: "Quote on RFQ" },
+          { code: "BW-KNF-16", name: "Wooden Knife", size: "16 cm", pcs: "1000 pcs/ctn", moq: 20, price: "Quote on RFQ" }
+        ]
+      },
+      coconutshell: {
+        title: "Coconut Shell Bowls",
+        img: "coconutshell.png",
+        leadTime: "18–25 days",
+        desc: "Handcrafted reusable coconut shell bowls in full polish and matt finishes.",
+        items: [
+          { code: "CS-150", name: "150 ml Ice Cream / Dessert Cup", size: "150 ml", pcs: "50 pcs/ctn", moq: 10, price: "Quote on RFQ" },
+          { code: "CS-350", name: "300–350 ml Soup Bowl", size: "350 ml", pcs: "40 pcs/ctn", moq: 10, price: "Quote on RFQ" },
+          { code: "CS-500", name: "450–500 ml Serving Bowl", size: "500 ml", pcs: "30 pcs/ctn", moq: 10, price: "Quote on RFQ" }
+        ]
+      },
+      cups: {
+        title: "Compostable Bio Cups",
+        img: "cups.png",
+        leadTime: "12–16 days",
+        desc: "Ripple-wall and single-wall coffee cups with compostable lining.",
+        items: [
+          { code: "CP-08OZ", name: "8 oz Coffee Cup", size: "240 ml", pcs: "500 pcs/ctn", moq: 20, price: "Quote on RFQ" },
+          { code: "CP-12OZ", name: "12 oz Ripple Cup", size: "350 ml", pcs: "500 pcs/ctn", moq: 20, price: "Quote on RFQ" }
+        ]
+      },
+      salleaf: {
+        title: "Sal Leaf Tableware",
+        img: "salleaf.png",
+        leadTime: "20–25 days",
+        desc: "Traditional hand-stitched Sal leaf plates and bowls.",
+        items: [
+          { code: "SL-RP-10", name: "10-Inch Round Sal Plate", size: "25 cm dia", pcs: "500 pcs/ctn", moq: 20, price: "Quote on RFQ" },
+          { code: "SL-RP-12", name: "12-Inch Round Sal Plate", size: "30 cm dia", pcs: "400 pcs/ctn", moq: 20, price: "Quote on RFQ" }
+        ]
+      },
+      toothbrush: {
+        title: "Bamboo Toothbrushes",
+        img: "toothbrush.png",
+        leadTime: "15–20 days",
+        desc: "Ergonomic bamboo handle toothbrushes with soft / charcoal bristles.",
+        items: [
+          { code: "BT-ADULT", name: "Adult Flat / C-Curve Brush", size: "19 cm", pcs: "500 pcs/ctn", moq: 5, price: "Quote on RFQ" },
+          { code: "BT-KIDS", name: "Kids Soft Bristle Brush", size: "14.5 cm", pcs: "500 pcs/ctn", moq: 5, price: "Quote on RFQ" }
+        ]
+      }
+    };
+
+    const catKey = new URLSearchParams(location.search).get("cat") || "areca";
+    const cat = CATALOG[catKey] || CATALOG.areca;
+    document.title = `AyushNexus | ${cat.title}`;
+
+    document.getElementById("hero").innerHTML = `
+      <img src="${cat.img}" alt="${cat.title}" />
+      <div>
+        <div class="eyebrow">Wholesale Export Category</div>
+        <h1>${cat.title}</h1>
+        <p class="meta">${cat.desc}</p>
+        <p class="meta"><strong>Mfg. Lead Time:</strong> ${cat.leadTime} &nbsp;|&nbsp; <strong>Incoterms:</strong> FOB, CIF, DAP, DDP</p>
+        <a class="btn btn-gold" href="index.html#calculator">Open CBM &amp; Freight Calculator</a>
+      </div>
+    `;
+
+    document.getElementById("variants").innerHTML = cat.items.map((item, i) => `
+      <div class="card">
+        <div>
+          <div class="eyebrow">${item.code}</div>
+          <h3>${item.name}</h3>
+          <div class="spec-line">Size / Shape: <strong>${item.size}</strong></div>
+          <div class="spec-line">Pack Qty: <strong>${item.pcs}</strong></div>
+          <div class="spec-line">MOQ: <strong>${item.moq} cartons</strong></div>
+          <div class="price" style="margin-top:8px;">${item.price}</div>
+        </div>
+        <div class="qty-row">
+          <input type="number" id="qty-${i}" min="${item.moq}" value="${item.moq}" aria-label="Cartons" />
+          <a class="btn" href="mailto:info@ayushnexus.com?subject=${encodeURIComponent('RFQ: ' + item.name + ' (' + item.code + ')')}"
+             onclick="this.href='mailto:info@ayushnexus.com?subject='+encodeURIComponent('RFQ: ${item.name} (${item.code})')+'&body='+encodeURIComponent('Product: ${item.name} (${item.code})\\nQuantity: '+document.getElementById('qty-${i}').value+' cartons\\nPlease share FOB/CIF pricing.');">
+            Request Quote
+          </a>
+        </div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
