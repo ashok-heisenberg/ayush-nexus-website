@@ -209,15 +209,6 @@
     h2.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.1rem, 3.2vw, 2.95rem); color: var(--text-primary); margin: 0 0 10px; text-align: center; font-weight: 700; }
     .section-subtitle { text-align: center; max-width: 720px; margin: 0 auto 28px; font-size: 0.92rem; color: var(--text-muted); }
 
-    .rate-status {
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent-gold);
-      margin: -18px auto 22px;
-      letter-spacing: 0.6px;
-    }
-
     .film-stage {
       border-radius: 16px;
       overflow: hidden;
@@ -291,44 +282,6 @@
     .sku-specs { font-size: 0.76rem; color: var(--text-muted); }
     .sku-price { margin-top: 6px; font-size: 1.02rem; font-weight: 800; color: var(--accent-purple); }
 
-    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .calc-field label { display: block; font-size: 0.68rem; letter-spacing: 1.6px; font-weight: 800; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 6px; }
-    .calc-field select, .calc-field input {
-      width: 100%; padding: 12px 14px; border-radius: 10px;
-      border: 1px solid var(--border-gold); background: var(--bg-subtle);
-      font-family: inherit; font-size: 0.92rem; color: var(--text-primary);
-    }
-    .meter-box { background: var(--bg-subtle); border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; }
-    .meter-header { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; margin-bottom: 8px; }
-    .meter-track { height: 12px; border-radius: 999px; background: rgba(59, 30, 72, 0.14); overflow: hidden; }
-    .meter-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-purple), var(--accent-gold-bright)); transition: width 0.4s ease; }
-    .calc-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; background: var(--bg-subtle); padding: 18px; border-radius: 12px; border-left: 4px solid var(--accent-gold-bright); }
-    .calc-metrics span { display: block; font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); }
-    .calc-metrics strong { font-size: 1.12rem; color: var(--text-primary); font-variant-numeric: tabular-nums; }
-    .calc-totals {
-      margin-top: 16px; padding: 22px 26px; border-radius: 14px;
-      background: linear-gradient(135deg, #2B1336 0%, #422052 100%);
-      border: 1px solid var(--border-gold); color: #F7F0FA;
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
-    }
-    .calc-totals small {
-      color: #F1D8A1;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      font-weight: 700;
-      font-family: 'Montserrat', sans-serif;
-    }
-    .calc-totals strong {
-      display: block;
-      margin-top: 4px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      font-variant-numeric: tabular-nums;
-    }
-    .calc-disclaimer { margin-top: 10px; font-size: 0.74rem; color: var(--text-muted); text-align: right; }
-
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .form-field { margin-bottom: 18px; }
     .form-field label { display: block; font-size: 0.7rem; letter-spacing: 1.6px; font-weight: 800; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 6px; }
@@ -368,7 +321,6 @@
     <nav class="nav-links">
       <a href="#lifecycle">Lifecycle Reel</a>
       <a href="#products">Categories</a>
-      <a href="#calculator">Freight &amp; CBM</a>
       <a href="#contact">RFQ</a>
     </nav>
 
@@ -409,7 +361,7 @@
         <p>Every plate you switch from plastic to fallen Areca palm sheaths protects forest canopies, elevates dining tables, and finishes its life as natural compost.</p>
         <div class="hero-actions">
           <a href="#lifecycle" class="btn-gold">Watch Supply-Chain Reel</a>
-          <a href="#calculator" class="btn-outline">Calculate Export Order</a>
+          <a href="#products" class="btn-outline">Explore Categories</a>
         </div>
       </div>
 
@@ -479,7 +431,7 @@
 
     <div class="sku-grid">
       <a class="sku-card" href="product.html?cat=areca" style="text-decoration:none;">
-        <img src="arecaplate.png" alt="Areca Palm Leaf Plates" class="sku-thumb" />
+        <img src="arecaplate.jpg" alt="Areca Palm Leaf Plates" class="sku-thumb" />
         <div class="sku-body">
           <div class="sku-meta">Category • Export Grade</div>
           <h3>Areca Palm Leaf Tableware</h3>
@@ -489,7 +441,7 @@
       </a>
 
       <a class="sku-card" href="product.html?cat=bagasse" style="text-decoration:none;">
-        <img src="bagasseplate.png" alt="Bagasse Tableware" class="sku-thumb" />
+        <img src="bagasseplate.jpg" alt="Bagasse Tableware" class="sku-thumb" />
         <div class="sku-body">
           <div class="sku-meta">Category • Compostable</div>
           <h3>Bagasse Tableware</h3>
@@ -499,7 +451,7 @@
       </a>
 
       <a class="sku-card" href="product.html?cat=birchwood" style="text-decoration:none;">
-        <img src="birchwood.png" alt="Birchwood Cutlery" class="sku-thumb" />
+        <img src="birchwood.jpg" alt="Birchwood Cutlery" class="sku-thumb" />
         <div class="sku-body">
           <div class="sku-meta">Category • FSC-Style Wood</div>
           <h3>Birchwood Cutlery</h3>
@@ -509,7 +461,7 @@
       </a>
 
       <a class="sku-card" href="product.html?cat=coconutshell" style="text-decoration:none;">
-        <img src="coconutshell.png" alt="Coconut Shell Bowls" class="sku-thumb" />
+        <img src="coconutshell.jpg" alt="Coconut Shell Bowls" class="sku-thumb" />
         <div class="sku-body">
           <div class="sku-meta">Category • Reusable</div>
           <h3>Coconut Shell Bowls</h3>
@@ -519,7 +471,7 @@
       </a>
 
       <a class="sku-card" href="product.html?cat=cups" style="text-decoration:none;">
-        <img src="cups.png" alt="Compostable Cups" class="sku-thumb" />
+        <img src="cups.jpg" alt="Compostable Cups" class="sku-thumb" />
         <div class="sku-body">
           <div class="sku-meta">Category • Foodservice</div>
           <h3>Compostable Bio Cups</h3>
@@ -529,7 +481,7 @@
       </a>
 
       <a class="sku-card" href="product.html?cat=salleaf" style="text-decoration:none;">
-        <img src="salleaf.png" alt="Sal Leaf Plates" class="sku-thumb" />
+        <img src="salleaf.jpg" alt="Sal Leaf Plates" class="sku-thumb" />
         <div class="sku-body">
           <div class="sku-meta">Category • Hand-Stitched</div>
           <h3>Sal Leaf Tableware</h3>
@@ -539,7 +491,7 @@
       </a>
 
       <a class="sku-card" href="product.html?cat=toothbrush" style="text-decoration:none;">
-        <img src="toothbrush.png" alt="Bamboo Toothbrushes" class="sku-thumb" />
+        <img src="toothbrush.jpg" alt="Bamboo Toothbrushes" class="sku-thumb" />
         <div class="sku-body">
           <div class="sku-meta">Category • Personal Care</div>
           <h3>Bamboo Toothbrushes</h3>
@@ -548,50 +500,6 @@
         </div>
       </a>
     </div>
-  </section>
-
-  <section id="calculator">
-    <h2 class="section-title">Carton, CBM &amp; Incoterm Calculator</h2>
-    <p class="section-subtitle">Both goods value and indicative freight convert dynamically across USD, GBP, and INR.</p>
-
-    <div class="calc-grid">
-      <div class="calc-field">
-        <label for="calcSku">Product SKU</label>
-        <select id="calcSku"></select>
-      </div>
-      <div class="calc-field">
-        <label for="calcCartons">Cartons</label>
-        <input id="calcCartons" type="number" min="20" value="25" />
-      </div>
-      <div class="calc-field">
-        <label for="calcDest">Target Lane</label>
-        <select id="calcDest">
-          <option value="UK">London, UK (Felixstowe / Gateway)</option>
-          <option value="US">New York, US (NY / Newark)</option>
-        </select>
-      </div>
-      <div class="calc-field">
-        <label for="calcIncoterm">Incoterm</label>
-        <select id="calcIncoterm">
-          <option value="FOB">FOB</option>
-          <option value="CIF" selected>CIF</option>
-          <option value="DAP">DAP</option>
-          <option value="DDP">DDP</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="meter-box">
-      <div class="meter-header">
-        <span>20ft Container Fill (~28 CBM usable)</span>
-        <span id="containerPct">0%</span>
-      </div>
-      <div class="meter-track"><div class="meter-fill" id="containerFill"></div></div>
-    </div>
-
-    <div id="calcMetrics" class="calc-metrics"></div>
-    <div id="calcTotals" class="calc-totals"></div>
-    <div class="calc-disclaimer">Indicative estimates only; final freight, insurance, duties, and transit schedules are confirmed upon forwarder booking.</div>
   </section>
 
   <section id="contact">
@@ -850,158 +758,6 @@
     });
     requestAnimationFrame(tick);
 
-    /* --- LIVE GOOGLE SHEET PRICES + SEPARATE FREIGHT TAB + LIVE FX RATES --- */
-    const SKU_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0h85OvvTKU71PAB33Zj9q0ZJVR6SbC77dGEUzFKGifC587KjY-yqcTFpsvMEdHS4zMbq5YXxUrKYI/pub?output=csv";
-    const FREIGHT_CSV_URL = "PASTE_YOUR_PUBLISHED_FREIGHT_TAB_CSV_URL_HERE";
-    const USD_TO_CURRENCY = { USD: 1, GBP: 0.79, INR: 84 };
-    const SYM = { INR: "₹", USD: "$", GBP: "£" };
-
-    const SKUS = [
-      { code: "AN-RP-10", cat: "Plates", name: "10-Inch Round Plates", dim: "25 cm dia", priceInr: 11.5, pcs: 200, wt: 11.2, l: 54, w: 29, h: 44, moq: 25 },
-      { code: "AN-SP-10", cat: "Plates", name: "10-Inch Square Plates", dim: "25×25 cm", priceInr: 13.0, pcs: 200, wt: 12.0, l: 54, w: 29, h: 46, moq: 25 },
-      { code: "AN-RP-12", cat: "Plates", name: "12-Inch Round Plates", dim: "30 cm dia", priceInr: 15.5, pcs: 150, wt: 11.8, l: 63, w: 33, h: 42, moq: 20 },
-      { code: "AN-SP-12", cat: "Plates", name: "12-Inch Square Plates", dim: "30×30 cm", priceInr: 17.0, pcs: 150, wt: 12.5, l: 63, w: 33, h: 44, moq: 20 },
-      { code: "AN-BW-06", cat: "Bowls", name: "6-Inch Bowls", dim: "15 cm (~400ml)", priceInr: 7.2, pcs: 400, wt: 10.4, l: 48, w: 34, h: 42, moq: 25 },
-      { code: "AN-BW-04", cat: "Bowls", name: "4-Inch Bowls", dim: "10 cm (~150ml)", priceInr: 4.5, pcs: 600, wt: 9.6, l: 44, w: 32, h: 38, moq: 30 },
-      { code: "AN-SPN-16", cat: "Cutlery", name: "Spoons", dim: "16 cm", priceInr: 3.2, pcs: 1000, wt: 7.5, l: 42, w: 30, h: 30, moq: 20 },
-      { code: "AN-CP-12-4", cat: "Compartment", name: "12-Inch 4-Compartment Plates", dim: "30×30 cm", priceInr: 18.5, pcs: 150, wt: 13.0, l: 63, w: 33, h: 45, moq: 20 }
-    ];
-
-    const FREIGHT = {
-      UK: { FOB: [0, 180, "Indian Port"], CIF: [145, 250, "28–34 days"], DAP: [195, 420, "32–38 days"], DDP: [235, 680, "34–40 days"] },
-      US: { FOB: [0, 180, "Indian Port"], CIF: [185, 290, "32–40 days"], DAP: [240, 480, "36–44 days"], DDP: [295, 790, "38–46 days"] }
-    };
-
-    let priceSourceLabel = "Default catalogue prices";
-    let freightSourceLabel = "Fallback freight";
-    let fxSourceLabel = "Fallback FX rates";
-    function updateRateStatus() {
-      document.getElementById("rateStatus").textContent = `${priceSourceLabel} • ${freightSourceLabel} • ${fxSourceLabel} (1 USD = ₹${USD_TO_CURRENCY.INR} | £${USD_TO_CURRENCY.GBP})`;
-    }
-
-    function parseCsvRows(text) {
-      const rows = [];
-      let row = [], cell = "", inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
-        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
-        else if (ch === '"') { inQuotes = !inQuotes; }
-        else if (ch === "," && !inQuotes) { row.push(cell.trim()); cell = ""; }
-        else if ((ch === "\n" || ch === "\r") && !inQuotes) {
-          if (ch === "\r" && next === "\n") i++;
-          if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
-          row = []; cell = "";
-        } else { cell += ch; }
-      }
-      if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
-      return rows;
-    }
-
-    async function loadSkusFromSheet() {
-      try {
-        const res = await fetch(SKU_CSV_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("SKU sheet fetch failed");
-        const rows = parseCsvRows(await res.text()).slice(1);
-        let updated = 0;
-        rows.forEach((cols) => {
-          const code = cols[0] || "";
-          const priceInr = Number((cols[4] || "").replace(/,/g, ""));
-          const sku = SKUS.find((s) => s.code === code);
-          if (sku && Number.isFinite(priceInr) && priceInr > 0) {
-            sku.priceInr = priceInr;
-            updated++;
-          }
-        });
-        if (updated > 0) priceSourceLabel = `Live Sheet prices (${updated} SKUs synced)`;
-        updateCalc(); updateRateStatus();
-      } catch (err) {
-        console.warn("Using default hardcoded SKU prices:", err);
-      }
-    }
-
-    async function loadFreightFromSheet() {
-      if (!FREIGHT_CSV_URL || FREIGHT_CSV_URL.startsWith("PASTE_")) return;
-      try {
-        const res = await fetch(FREIGHT_CSV_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("Freight sheet fetch failed");
-        const rows = parseCsvRows(await res.text()).slice(1);
-        let updated = 0;
-        rows.forEach((cols) => {
-          const lane = (cols[0] || "").toUpperCase();
-          const inc = (cols[1] || "").toUpperCase();
-          const rateCbm = Number((cols[2] || "").replace(/,/g, ""));
-          const fixedUsd = Number((cols[3] || "").replace(/,/g, ""));
-          const transit = cols[4] || (FREIGHT[lane]?.[inc]?.[2] ?? "TBD");
-          if (FREIGHT[lane]?.[inc] && Number.isFinite(rateCbm) && Number.isFinite(fixedUsd)) {
-            FREIGHT[lane][inc] = [rateCbm, fixedUsd, transit];
-            updated++;
-          }
-        });
-        if (updated > 0) freightSourceLabel = `Live Freight tab (${updated} lanes synced)`;
-        updateCalc(); updateRateStatus();
-      } catch (err) {
-        console.warn("Using default hardcoded freight rates:", err);
-      }
-    }
-
-    async function loadLiveFxRates() {
-      try {
-        const res = await fetch("https://open.er-api.com/v6/latest/USD");
-        const data = await res.json();
-        if (data && data.rates && data.rates.GBP && data.rates.INR) {
-          USD_TO_CURRENCY.USD = 1;
-          USD_TO_CURRENCY.GBP = Number(data.rates.GBP.toFixed(4));
-          USD_TO_CURRENCY.INR = Number(data.rates.INR.toFixed(2));
-          fxSourceLabel = "Live FX rates";
-          updateCalc(); updateRateStatus();
-        }
-      } catch (err) {
-        console.warn("Using fallback FX rates:", err);
-      }
-    }
-
-    const fmtFromInr = (inr, cur) => SYM[cur] + ((inr / USD_TO_CURRENCY.INR) * USD_TO_CURRENCY[cur]).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const fmtFromUsd = (usd, cur) => SYM[cur] + (usd * USD_TO_CURRENCY[cur]).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ` ${cur}`;
-
-    function initCalcSelect() {
-      const sel = document.getElementById("calcSku");
-      if (!sel.options.length) {
-        sel.innerHTML = SKUS.map((s, i) => `<option value="${i}">${s.name} (${s.pcs} pcs/ctn)</option>`).join("");
-      }
-    }
-
-    function updateCalc() {
-      const cur = document.getElementById("currencySelect").value;
-      const s = SKUS[Number(document.getElementById("calcSku").value || 0)];
-      const cartons = Math.max(s.moq, Number(document.getElementById("calcCartons").value) || s.moq);
-      const dest = document.getElementById("calcDest").value;
-      const inc = document.getElementById("calcIncoterm").value;
-
-      const cbm = Number((cartons * (s.l * s.w * s.h) / 1_000_000).toFixed(3));
-      const wt = (cartons * s.wt).toFixed(1);
-      const pcs = cartons * s.pcs;
-      const disc = cartons >= 200 ? 12 : cartons >= 100 ? 8 : cartons >= 50 ? 4 : 0;
-      const goodsInr = pcs * s.priceInr * (1 - disc / 100);
-      const [rateCbm, fixedUsd, transit] = FREIGHT[dest][inc];
-      const freightUsd = fixedUsd + rateCbm * cbm;
-
-      const fillPct = Math.min(100, Math.round((cbm / 28) * 100));
-      document.getElementById("containerFill").style.width = fillPct + "%";
-      document.getElementById("containerPct").textContent = `${cbm} / 28 CBM (${fillPct}%)`;
-
-      document.getElementById("calcMetrics").innerHTML = `
-        <div><span>Cartons Used</span><strong>${cartons}</strong></div>
-        <div><span>Total Pieces</span><strong>${pcs.toLocaleString()}</strong></div>
-        <div><span>Gross Weight</span><strong>${wt} kg</strong></div>
-        <div><span>Volume (CBM)</span><strong>${cbm} m³</strong></div>
-        <div><span>Vol. Discount</span><strong>${disc}%</strong></div>
-      `;
-      document.getElementById("calcTotals").innerHTML = `
-        <div><small>Estimated Goods Value</small><strong>${fmtFromInr(goodsInr, cur)}</strong></div>
-        <div style="text-align:right;"><small>Indicative ${inc} Freight (${transit})</small><strong>${fmtFromUsd(freightUsd, cur)}</strong></div>
-      `;
-    }
-
     function showLightbox(src) {
       document.getElementById("lightbox-img").src = src;
       document.getElementById("lightbox").style.display = "flex";
@@ -1019,18 +775,6 @@
       window.location.href = `mailto:info@ayushnexus.com?subject=${encodeURIComponent(`AyushNexus B2B RFQ (${inc} - ${lane}) from ${name}`)}&body=${encodeURIComponent(`Name/Company: ${name}\nEmail: ${email}\nLane: ${lane}\nIncoterm: ${inc}\n\nRequirement:\n${msg}`)}`;
       alert("Inquiry recorded for Netlify Forms and prepared in your mail client.");
     }
-
-    ["currencySelect", "calcSku", "calcCartons", "calcDest", "calcIncoterm"].forEach((id) => {
-      document.getElementById(id).addEventListener("change", updateCalc);
-      document.getElementById(id).addEventListener("input", updateCalc);
-    });
-
-    initCalcSelect();
-    updateCalc();
-    updateRateStatus();
-    loadLiveFxRates();
-    loadSkusFromSheet();
-    loadFreightFromSheet();
   </script>
 </body>
 </html>
