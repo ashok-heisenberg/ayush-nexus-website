@@ -32,11 +32,14 @@
     body { margin: 0; font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
     header {
       background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
       position: sticky; top: 0; z-index: 100;
     }
     header a { text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; }
     .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; }
+    .brand-cluster { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .header-logo { height: 48px; width: auto; object-fit: contain; border-radius: 6px; }
+    .brand-sub { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gold); font-weight: 700; }
     .nav-right { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
     .ctrl {
       padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
@@ -71,7 +74,13 @@
 </head>
 <body>
   <header>
-    <a href="index.html" class="brand">AyushNexus</a>
+    <a href="index.html" class="brand-cluster">
+      <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" />
+      <div>
+        <div class="brand" style="line-height:1;">AyushNexus</div>
+        <div class="brand-sub">Earth-First Exports</div>
+      </div>
+    </a>
     <div class="nav-right">
       <a href="index.html#products">← Back to Categories</a>
       <button id="themeToggle" type="button" class="ctrl">Dark Mode</button>
@@ -98,7 +107,7 @@
     const CATALOG = {
       areca: {
         title: "Areca Palm Leaf Tableware",
-        img: "arecaplate.jpg",
+        img: "areca-sizes.jpg",
         leadTime: "12–18 days",
         desc: "100% natural fallen palm sheath plates, bowls, and compartment trays.",
         items: [
@@ -113,7 +122,7 @@
       },
       bagasse: {
         title: "Bagasse Sugarcane Tableware",
-        img: "bagasseplate.jpg",
+        img: "bagasse-sizes.jpg",
         leadTime: "7–12 days",
         desc: "Compostable sugarcane pulp plates and foodservice containers.",
         items: [
@@ -139,7 +148,7 @@
         desc: "Handcrafted reusable coconut shell bowls in full polish and matt finishes.",
         items: [
           { code: "CS-150", name: "150 ml Ice Cream / Dessert Cup", size: "150 ml", pcs: "50 pcs/ctn", moq: 10, price: "Quote on RFQ" },
-          { code: "CS-350", name: "300–350 ml Soup Bowl", size: "350 ml", pcs: "40 pcs/ctn", moq: 10, price: "Quote on RFQ" },
+          { code: "CS-350", name: "300–350 ml Soup Bowl", size: "350 ml", pcs: "40 pcs/ctn", moq: 10, price: 65, priceText: "Quote on RFQ" },
           { code: "CS-500", name: "450–500 ml Serving Bowl", size: "500 ml", pcs: "30 pcs/ctn", moq: 10, price: "Quote on RFQ" }
         ]
       },
@@ -155,7 +164,7 @@
       },
       salleaf: {
         title: "Sal Leaf Tableware",
-        img: "salleaf.jpg",
+        img: "salleaf-sizes.jpg",
         leadTime: "20–25 days",
         desc: "Traditional hand-stitched Sal leaf plates and bowls.",
         items: [
@@ -198,7 +207,7 @@
           <div class="spec-line">Size / Shape: <strong>${item.size}</strong></div>
           <div class="spec-line">Pack Qty: <strong>${item.pcs}</strong></div>
           <div class="spec-line">MOQ: <strong>${item.moq} cartons</strong></div>
-          <div class="price" style="margin-top:8px;">${item.price}</div>
+          <div class="price" style="margin-top:8px;">${item.priceText || item.price}</div>
         </div>
         <div class="card-actions">
           <a class="btn btn-gold" href="detail.html?sku=${item.code}">CBM, Freight &amp; Quote →</a>
