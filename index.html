@@ -494,7 +494,7 @@
   <section id="products">
     <h2 class="section-title">Biodegradable Export Collection</h2>
     <p class="section-subtitle">8 wholesale SKUs configured for carton-based B2B ordering.</p>
-    <div id="rateStatus" class="rate-status">Prices synced with default catalogue • Loading live FX rates...</div>
+    <div id="rateStatus" class="rate-status">Syncing live Google Sheet prices &amp; FX rates...</div>
 
     <div class="filter-pills" id="filterPills">
       <button type="button" class="pill active" data-cat="All">All (8)</button>
@@ -814,7 +814,7 @@
     requestAnimationFrame(tick);
 
     /* --- LIVE GOOGLE SHEET PRICES + LIVE FX RATES --- */
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0h85OvvTKU71PAB33Zj9q0ZJVR6SbC77dGEUzFKGifC587KjY-yqcTFpsvMEdHS4zMbq5YXxUrKYI/pubhtml";
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0h85OvvTKU71PAB33Zj9q0ZJVR6SbC77dGEUzFKGifC587KjY-yqcTFpsvMEdHS4zMbq5YXxUrKYI/pub?output=csv";
     const USD_TO_CURRENCY = { USD: 1, GBP: 0.79, INR: 84 };
     const SYM = { INR: "₹", USD: "$", GBP: "£" };
 
@@ -841,9 +841,8 @@
     }
 
     async function loadPricesFromSheet() {
-      if (!SHEET_CSV_URL || SHEET_CSV_URL.startsWith("PASTE_")) return;
       try {
-        const res = await fetch(SHEET_CSV_URL);
+        const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
         if (!res.ok) throw new Error("Sheet fetch failed");
         const text = await res.text();
         const rows = text.trim().split(/\r?\n/).slice(1);
