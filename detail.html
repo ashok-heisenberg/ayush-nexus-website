@@ -40,8 +40,11 @@
       padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
       position: sticky; top: 0; z-index: 100;
     }
-    .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; color: var(--text); text-decoration: none; }
-    .nav-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .brand-cluster { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .header-logo { height: 48px; width: auto; object-fit: contain; border-radius: 6px; }
+    .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; color: var(--text); line-height: 1; }
+    .brand-sub { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gold); font-weight: 700; }
+    .nav-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
     .nav-actions a { text-decoration: none; color: var(--text); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
     .ctrl {
       padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
@@ -52,9 +55,7 @@
     .crumbs { font-size: 0.76rem; color: var(--muted); margin-bottom: 18px; }
     .crumbs a { color: var(--gold); text-decoration: none; font-weight: 700; }
 
-    .layout {
-      display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 28px; align-items: start;
-    }
+    .layout { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 28px; align-items: start; }
     .panel {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
       padding: 26px; box-shadow: var(--shadow);
@@ -90,13 +91,8 @@
     }
 
     .price-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
-    .price-card {
-      background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
-    }
-    .price-card.highlight {
-      background: linear-gradient(135deg, #2B1336 0%, #422052 100%);
-      color: #F7F0FA;
-    }
+    .price-card { background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .price-card.highlight { background: linear-gradient(135deg, #2B1336 0%, #422052 100%); color: #F7F0FA; }
     .price-card small { display: block; font-size: 0.66rem; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 800; color: var(--gold); }
     .price-card.highlight small { color: #F1D8A1; }
     .price-card strong { display: block; font-size: 1.38rem; margin-top: 4px; font-variant-numeric: tabular-nums; }
@@ -131,14 +127,18 @@
     tr:last-child td { border-bottom: none; }
 
     .disclaimer { font-size: 0.74rem; color: var(--muted); margin-top: 10px; }
-    @media (max-width: 880px) {
-      .layout, .grid-2, .price-boxes { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 880px) { .layout, .grid-2, .price-boxes { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
-    <a href="index.html" class="brand">AyushNexus</a>
+    <a href="index.html" class="brand-cluster">
+      <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" />
+      <div>
+        <div class="brand">AyushNexus</div>
+        <div class="brand-sub">Earth-First Exports</div>
+      </div>
+    </a>
     <div class="nav-actions">
       <a href="index.html#products">Categories</a>
       <a id="backCatLink" href="product.html?cat=areca">← Back to Category</a>
@@ -155,9 +155,8 @@
     <div class="crumbs" id="crumbs"></div>
 
     <div class="layout">
-      <!-- Left: Photo & Product Highlights -->
       <div class="panel">
-        <img id="pImg" class="product-img" src="arecaplate.jpg" alt="Product" />
+        <img id="pImg" class="product-img" src="areca-sizes.jpg" alt="Product" />
         <div class="eyebrow">Key Features</div>
         <ul class="feature-list">
           <li>100% biodegradable, chemical-free natural sourcing</li>
@@ -167,7 +166,6 @@
         </ul>
       </div>
 
-      <!-- Right: Pack Selector, CBM, Container Fill & Freight -->
       <div class="panel">
         <div class="eyebrow" id="pCode">SKU</div>
         <h1 id="pName">Product Name</h1>
@@ -242,7 +240,6 @@
       </div>
     </div>
 
-    <!-- Packing & Shipping Specification Table -->
     <section class="spec-section panel">
       <h2>Packing &amp; Shipping Specification</h2>
       <div class="table-wrap">
@@ -266,7 +263,6 @@
   </main>
 
   <script>
-    /* Theme toggle */
     const root = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
     function setTheme(t) {
@@ -277,7 +273,6 @@
     setTheme(localStorage.getItem("ayushnexus_theme") || "light");
     themeToggle.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
-    /* FX & Freight (matches your site defaults) */
     const USD_TO = { USD: 1, GBP: 0.79, INR: 84 };
     const SYM = { USD: "$", GBP: "£", INR: "₹" };
     const FREIGHT = {
@@ -285,21 +280,28 @@
       US: { FOB: [0, 180, "Indian Port"], CIF: [185, 290, "32–40 days"], DAP: [240, 480, "36–44 days"], DDP: [295, 790, "38–46 days"] }
     };
 
-    /* Product Catalog */
     const PRODUCTS = {
-      "AN-RP-10": { cat: "areca", catName: "Areca Palm Leaf", name: "10-Inch Round Plates", img: "arecaplate.jpg", dim: "25 cm dia", priceInr: 11.5, pcsCtn: 200, wtKg: 11.2, l: 54, w: 29, h: 44, moq: 25, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
-      "AN-SP-10": { cat: "areca", catName: "Areca Palm Leaf", name: "10-Inch Square Plates", img: "arecaplate.jpg", dim: "25×25 cm", priceInr: 13.0, pcsCtn: 200, wtKg: 12.0, l: 54, w: 29, h: 46, moq: 25, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
-      "AN-RP-12": { cat: "areca", catName: "Areca Palm Leaf", name: "12-Inch Round Plates", img: "arecaplate.jpg", dim: "30 cm dia", priceInr: 15.5, pcsCtn: 150, wtKg: 11.8, l: 63, w: 33, h: 42, moq: 20, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50] },
-      "AN-SP-12": { cat: "areca", catName: "Areca Palm Leaf", name: "12-Inch Square Plates", img: "arecaplate.jpg", dim: "30×30 cm", priceInr: 17.0, pcsCtn: 150, wtKg: 12.5, l: 63, w: 33, h: 44, moq: 20, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50] },
-      "AN-BW-06": { cat: "areca", catName: "Areca Palm Leaf", name: "6-Inch Bowls", img: "arecaplate.jpg", dim: "15 cm (~400 ml)", priceInr: 7.2, pcsCtn: 400, wtKg: 10.4, l: 48, w: 34, h: 42, moq: 25, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
-      "AN-BW-04": { cat: "areca", catName: "Areca Palm Leaf", name: "4-Inch Bowls", img: "arecaplate.jpg", dim: "10 cm (~150 ml)", priceInr: 4.5, pcsCtn: 600, wtKg: 9.6, l: 44, w: 32, h: 38, moq: 30, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
-      "AN-CP-12-4": { cat: "areca", catName: "Areca Palm Leaf", name: "12-Inch 4-Compartment Plates", img: "arecaplate.jpg", dim: "30×30 cm", priceInr: 18.5, pcsCtn: 150, wtKg: 13.0, l: 63, w: 33, h: 45, moq: 20, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50] },
-      "BG-RP-09": { cat: "bagasse", catName: "Bagasse Tableware", name: "9-Inch Round Plate", img: "bagasseplate.jpg", dim: "23 cm dia", priceInr: 4.2, pcsCtn: 500, wtKg: 9.0, l: 50, w: 26, h: 38, moq: 20, lead: "7–12 days", hsn: "48237090", packOptions: [50, 100] },
+      "AN-RP-10": { cat: "areca", catName: "Areca Palm Leaf", name: "10-Inch Round Plates", img: "areca-sizes.jpg", dim: "25 cm dia", priceInr: 11.5, pcsCtn: 200, wtKg: 11.2, l: 54, w: 29, h: 44, moq: 25, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
+      "AN-SP-10": { cat: "areca", catName: "Areca Palm Leaf", name: "10-Inch Square Plates", img: "areca-sizes.jpg", dim: "25×25 cm", priceInr: 13.0, pcsCtn: 200, wtKg: 12.0, l: 54, w: 29, h: 46, moq: 25, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
+      "AN-RP-12": { cat: "areca", catName: "Areca Palm Leaf", name: "12-Inch Round Plates", img: "areca-sizes.jpg", dim: "30 cm dia", priceInr: 15.5, pcsCtn: 150, wtKg: 11.8, l: 63, w: 33, h: 42, moq: 20, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50] },
+      "AN-SP-12": { cat: "areca", catName: "Areca Palm Leaf", name: "12-Inch Square Plates", img: "areca-sizes.jpg", dim: "30×30 cm", priceInr: 17.0, pcsCtn: 150, wtKg: 12.5, l: 63, w: 33, h: 44, moq: 20, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50] },
+      "AN-BW-06": { cat: "areca", catName: "Areca Palm Leaf", name: "6-Inch Bowls", img: "areca-sizes.jpg", dim: "15 cm (~400 ml)", priceInr: 7.2, pcsCtn: 400, wtKg: 10.4, l: 48, w: 34, h: 42, moq: 25, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
+      "AN-BW-04": { cat: "areca", catName: "Areca Palm Leaf", name: "4-Inch Bowls", img: "areca-sizes.jpg", dim: "10 cm (~150 ml)", priceInr: 4.5, pcsCtn: 600, wtKg: 9.6, l: 44, w: 32, h: 38, moq: 30, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
+      "AN-CP-12-4": { cat: "areca", catName: "Areca Palm Leaf", name: "12-Inch 4-Compartment Plates", img: "areca-sizes.jpg", dim: "30×30 cm", priceInr: 18.5, pcsCtn: 150, wtKg: 13.0, l: 63, w: 33, h: 45, moq: 20, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50] },
+      "BG-RP-09": { cat: "bagasse", catName: "Bagasse Tableware", name: "9-Inch Round Plate", img: "bagasse-sizes.jpg", dim: "23 cm dia", priceInr: 4.2, pcsCtn: 500, wtKg: 9.0, l: 50, w: 26, h: 38, moq: 20, lead: "7–12 days", hsn: "48237090", packOptions: [50, 100] },
+      "BG-RP-10": { cat: "bagasse", catName: "Bagasse Tableware", name: "10-Inch 3-Compartment Plate", img: "bagasse-sizes.jpg", dim: "25 cm dia", priceInr: 5.5, pcsCtn: 500, wtKg: 10.2, l: 52, w: 28, h: 40, moq: 20, lead: "7–12 days", hsn: "48237090", packOptions: [50, 100] },
       "BW-SPN-16": { cat: "birchwood", catName: "Birchwood Cutlery", name: "Wooden Spoon (16 cm)", img: "birchwood.jpg", dim: "16 cm", priceInr: 2.1, pcsCtn: 1000, wtKg: 7.5, l: 42, w: 30, h: 30, moq: 20, lead: "10–14 days", hsn: "44199090", packOptions: [100, 250] },
+      "BW-FRK-16": { cat: "birchwood", catName: "Birchwood Cutlery", name: "Wooden Fork (16 cm)", img: "birchwood.jpg", dim: "16 cm", priceInr: 2.1, pcsCtn: 1000, wtKg: 7.5, l: 42, w: 30, h: 30, moq: 20, lead: "10–14 days", hsn: "44199090", packOptions: [100, 250] },
+      "BW-KNF-16": { cat: "birchwood", catName: "Birchwood Cutlery", name: "Wooden Knife (16 cm)", img: "birchwood.jpg", dim: "16 cm", priceInr: 2.1, pcsCtn: 1000, wtKg: 7.5, l: 42, w: 30, h: 30, moq: 20, lead: "10–14 days", hsn: "44199090", packOptions: [100, 250] },
+      "CS-150": { cat: "coconutshell", catName: "Coconut Shell Bowls", name: "150 ml Ice Cream / Dessert Cup", img: "coconutshell.jpg", dim: "150 ml", priceInr: 45.0, pcsCtn: 50, wtKg: 7.0, l: 44, w: 34, h: 32, moq: 10, lead: "18–25 days", hsn: "44199090", packOptions: [10, 25] },
       "CS-350": { cat: "coconutshell", catName: "Coconut Shell Bowls", name: "300–350 ml Soup Bowl", img: "coconutshell.jpg", dim: "350 ml", priceInr: 65.0, pcsCtn: 40, wtKg: 8.5, l: 46, w: 36, h: 34, moq: 10, lead: "18–25 days", hsn: "44199090", packOptions: [10, 20] },
+      "CS-500": { cat: "coconutshell", catName: "Coconut Shell Bowls", name: "450–500 ml Serving Bowl", img: "coconutshell.jpg", dim: "500 ml", priceInr: 82.0, pcsCtn: 30, wtKg: 8.8, l: 48, w: 38, h: 36, moq: 10, lead: "18–25 days", hsn: "44199090", packOptions: [10, 15] },
       "CP-08OZ": { cat: "cups", catName: "Compostable Bio Cups", name: "8 oz Coffee Cup", img: "cups.jpg", dim: "240 ml", priceInr: 4.8, pcsCtn: 500, wtKg: 8.2, l: 45, w: 36, h: 42, moq: 20, lead: "12–16 days", hsn: "48236900", packOptions: [50, 100] },
-      "SL-RP-10": { cat: "salleaf", catName: "Sal Leaf Tableware", name: "10-Inch Round Sal Plate", img: "salleaf.jpg", dim: "25 cm dia", priceInr: 6.0, pcsCtn: 500, wtKg: 10.0, l: 55, w: 30, h: 42, moq: 20, lead: "20–25 days", hsn: "46021919", packOptions: [25, 50] },
-      "BT-ADULT": { cat: "toothbrush", catName: "Bamboo Toothbrushes", name: "Adult Bamboo Toothbrush", img: "toothbrush.jpg", dim: "19 cm", priceInr: 18.0, pcsCtn: 500, wtKg: 9.0, l: 48, w: 32, h: 28, moq: 5, lead: "15–20 days", hsn: "96032100", packOptions: [50, 100] }
+      "CP-12OZ": { cat: "cups", catName: "Compostable Bio Cups", name: "12 oz Ripple Cup", img: "cups.jpg", dim: "350 ml", priceInr: 6.2, pcsCtn: 500, wtKg: 9.4, l: 48, w: 38, h: 45, moq: 20, lead: "12–16 days", hsn: "48236900", packOptions: [50, 100] },
+      "SL-RP-10": { cat: "salleaf", catName: "Sal Leaf Tableware", name: "10-Inch Round Sal Plate", img: "salleaf-sizes.jpg", dim: "25 cm dia", priceInr: 6.0, pcsCtn: 500, wtKg: 10.0, l: 55, w: 30, h: 42, moq: 20, lead: "20–25 days", hsn: "46021919", packOptions: [25, 50] },
+      "SL-RP-12": { cat: "salleaf", catName: "Sal Leaf Tableware", name: "12-Inch Round Sal Plate", img: "salleaf-sizes.jpg", dim: "30 cm dia", priceInr: 7.5, pcsCtn: 400, wtKg: 10.5, l: 60, w: 32, h: 44, moq: 20, lead: "20–25 days", hsn: "46021919", packOptions: [25, 50] },
+      "BT-ADULT": { cat: "toothbrush", catName: "Bamboo Toothbrushes", name: "Adult Bamboo Toothbrush", img: "toothbrush.jpg", dim: "19 cm", priceInr: 18.0, pcsCtn: 500, wtKg: 9.0, l: 48, w: 32, h: 28, moq: 5, lead: "15–20 days", hsn: "96032100", packOptions: [50, 100] },
+      "BT-KIDS": { cat: "toothbrush", catName: "Bamboo Toothbrushes", name: "Kids Soft Bristle Brush", img: "toothbrush.jpg", dim: "14.5 cm", priceInr: 16.0, pcsCtn: 500, wtKg: 7.8, l: 44, w: 30, h: 26, moq: 5, lead: "15–20 days", hsn: "96032100", packOptions: [50, 100] }
     };
 
     const skuCode = new URLSearchParams(location.search).get("sku") || "AN-CP-12-4";
@@ -388,7 +390,6 @@
       document.getElementById("waBtn").href = `https://wa.me/919035619018?text=${summary}`;
     }
 
-    /* Live FX sync */
     fetch("https://open.er-api.com/v6/latest/USD")
       .then((r) => r.json())
       .then((d) => {
