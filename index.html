@@ -255,32 +255,100 @@
     .stage-caption strong { color: var(--text-primary); font-size: 0.95rem; display: block; }
     .stage-caption p { margin: 4px 0 0; font-size: 0.88rem; color: var(--text-muted); }
 
-    .sku-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    /* Catalog card grid modeled on reference layout */
+    .sku-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
     .sku-card {
       border: 1px solid var(--border-gold);
-      border-radius: 14px;
-      background: var(--bg-subtle);
+      border-radius: 16px;
+      background: var(--bg-surface);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, background 0.25s ease;
-      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
       color: var(--text-body);
+      box-shadow: 0 10px 28px rgba(38, 18, 48, 0.06);
     }
-    .sku-card:hover { transform: translateY(-4px); background: var(--bg-card-hover); }
+    .sku-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      box-shadow: 0 16px 36px rgba(38, 18, 48, 0.12);
+    }
+    .sku-thumb-wrap {
+      padding: 14px 14px 0;
+    }
     .sku-thumb {
       width: 100%;
-      height: 175px;
+      height: 215px;
       object-fit: cover;
       display: block;
-      border-bottom: 1px solid var(--border-gold);
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
     }
-    .sku-body { padding: 18px; display: flex; flex-direction: column; gap: 6px; }
-    .sku-meta { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1.3px; color: var(--accent-gold); font-weight: 800; }
-    .sku-card h3 { margin: 2px 0; font-family: 'Cormorant Garamond', serif; font-size: 1.48rem; color: var(--text-primary); line-height: 1.15; }
-    .sku-specs { font-size: 0.76rem; color: var(--text-muted); }
-    .sku-price { margin-top: 6px; font-size: 1.02rem; font-weight: 800; color: var(--accent-purple); }
+    .sku-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+    .sku-card h3 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+    .spec-rows {
+      display: grid;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .spec-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .spec-label {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .spec-value-price {
+      font-weight: 800;
+      color: var(--accent-purple);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .spec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+    .spec-chip {
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .sku-shipping {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
 
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .form-field { margin-bottom: 18px; }
@@ -427,79 +495,9 @@
 
   <section id="products">
     <h2 class="section-title">Biodegradable Export Categories</h2>
-    <p class="section-subtitle">Click any category to view available shapes, sizes, pack quantities, and wholesale MOQ.</p>
+    <p class="section-subtitle">Click any category to view shapes, sizes, pack quantities, lead times, and wholesale MOQ.</p>
 
-    <div class="sku-grid">
-      <a class="sku-card" href="product.html?cat=areca" style="text-decoration:none;">
-        <img src="arecaplate.png" alt="Areca Palm Leaf Plates" class="sku-thumb" />
-        <div class="sku-body">
-          <div class="sku-meta">Category • Export Grade</div>
-          <h3>Areca Palm Leaf Tableware</h3>
-          <div class="sku-specs">Round, Square, Bowls, Compartment • 25–1000 pcs/ctn</div>
-          <div class="sku-price">View Shapes &amp; Sizes →</div>
-        </div>
-      </a>
-
-      <a class="sku-card" href="product.html?cat=bagasse" style="text-decoration:none;">
-        <img src="bagasseplate.png" alt="Bagasse Tableware" class="sku-thumb" />
-        <div class="sku-body">
-          <div class="sku-meta">Category • Compostable</div>
-          <h3>Bagasse Tableware</h3>
-          <div class="sku-specs">Round, Square, Compartment • 50–400 pcs/pack</div>
-          <div class="sku-price">View Shapes &amp; Sizes →</div>
-        </div>
-      </a>
-
-      <a class="sku-card" href="product.html?cat=birchwood" style="text-decoration:none;">
-        <img src="birchwood.png" alt="Birchwood Cutlery" class="sku-thumb" />
-        <div class="sku-body">
-          <div class="sku-meta">Category • FSC-Style Wood</div>
-          <h3>Birchwood Cutlery</h3>
-          <div class="sku-specs">Spoons, Forks, Knives, Sporks • 100–1000 pcs/pack</div>
-          <div class="sku-price">View Shapes &amp; Sizes →</div>
-        </div>
-      </a>
-
-      <a class="sku-card" href="product.html?cat=coconutshell" style="text-decoration:none;">
-        <img src="coconutshell.png" alt="Coconut Shell Bowls" class="sku-thumb" />
-        <div class="sku-body">
-          <div class="sku-meta">Category • Reusable</div>
-          <h3>Coconut Shell Bowls</h3>
-          <div class="sku-specs">150ml – 500ml Bowls &amp; Cups • Full / Matt Polish</div>
-          <div class="sku-price">View Shapes &amp; Sizes →</div>
-        </div>
-      </a>
-
-      <a class="sku-card" href="product.html?cat=cups" style="text-decoration:none;">
-        <img src="cups.png" alt="Compostable Cups" class="sku-thumb" />
-        <div class="sku-body">
-          <div class="sku-meta">Category • Foodservice</div>
-          <h3>Compostable Bio Cups</h3>
-          <div class="sku-specs">Single/Double Wall Coffee Cups • 100–2000 pcs/ctn</div>
-          <div class="sku-price">View Shapes &amp; Sizes →</div>
-        </div>
-      </a>
-
-      <a class="sku-card" href="product.html?cat=salleaf" style="text-decoration:none;">
-        <img src="salleaf.png" alt="Sal Leaf Plates" class="sku-thumb" />
-        <div class="sku-body">
-          <div class="sku-meta">Category • Hand-Stitched</div>
-          <h3>Sal Leaf Tableware</h3>
-          <div class="sku-specs">Round Plates &amp; Bowls • 50–500 pcs/pack</div>
-          <div class="sku-price">View Shapes &amp; Sizes →</div>
-        </div>
-      </a>
-
-      <a class="sku-card" href="product.html?cat=toothbrush" style="text-decoration:none;">
-        <img src="toothbrush.png" alt="Bamboo Toothbrushes" class="sku-thumb" />
-        <div class="sku-body">
-          <div class="sku-meta">Category • Personal Care</div>
-          <h3>Bamboo Toothbrushes</h3>
-          <div class="sku-specs">Adult &amp; Kids Curves • Charcoal / Soft Bristles</div>
-          <div class="sku-price">View Shapes &amp; Sizes →</div>
-        </div>
-      </a>
-    </div>
+    <div class="sku-grid" id="skuGrid"></div>
   </section>
 
   <section id="contact">
@@ -564,6 +562,146 @@
     }
     applyTheme(localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
     themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+    /* --- CATEGORY CARDS WITH SPECS UNDER THUMBNAILS --- */
+    const USD_TO = { USD: 1, GBP: 0.79, INR: 84 };
+    const SYM = { USD: "$", GBP: "£", INR: "₹" };
+    const currencySelect = document.getElementById("currencySelect");
+
+    const CATEGORIES = [
+      {
+        slug: "areca",
+        title: "Areca Palm Leaf Products",
+        img: "arecaplate.png",
+        alt: "Areca Palm Leaf Plates",
+        startInr: 4.5,
+        shapes: ["Round", "Square", "Bowls", "Compartment"],
+        leadTime: "12–18 days",
+        packs: ["25", "50", "100"],
+        shipping: "Air Shipping 4-15 days | Sea Shipping: 25-40 Days"
+      },
+      {
+        slug: "bagasse",
+        title: "Bagasse Tableware",
+        img: "bagasseplate.png",
+        alt: "Bagasse Tableware",
+        startInr: 4.2,
+        shapes: ["Round", "Square", "Compartment"],
+        leadTime: "7–12 days",
+        packs: ["50", "100", "400"],
+        shipping: "Air Shipping 4-15 days | Sea Shipping: 25-40 Days"
+      },
+      {
+        slug: "birchwood",
+        title: "Birchwood Cutlery",
+        img: "birchwood.png",
+        alt: "Birchwood Cutlery",
+        startInr: 2.1,
+        shapes: ["Fork", "Knives", "Spoon", "Spork"],
+        leadTime: "10–14 days",
+        packs: ["100", "300", "1000"],
+        shipping: "Air Shipping 4-15 days | Sea Shipping: 25-40 Days"
+      },
+      {
+        slug: "coconutshell",
+        title: "Coconut Shell Bowls",
+        img: "coconutshell.png",
+        alt: "Coconut Shell Bowls",
+        startInr: 45.0,
+        shapes: ["150ml Cup", "350ml Bowl", "500ml Bowl"],
+        leadTime: "18–25 days",
+        packs: ["10", "20", "50"],
+        shipping: "Air Shipping 4-15 days | Sea Shipping: 25-40 Days"
+      },
+      {
+        slug: "cups",
+        title: "Compostable Bio Cups",
+        img: "cups.png",
+        alt: "Compostable Cups",
+        startInr: 4.8,
+        shapes: ["Single Wall", "Ripple Wall"],
+        leadTime: "12–16 days",
+        packs: ["50", "100", "500"],
+        shipping: "Air Shipping 4-15 days | Sea Shipping: 25-40 Days"
+      },
+      {
+        slug: "salleaf",
+        title: "Sal Leaf Tableware",
+        img: "salleaf.png",
+        alt: "Sal Leaf Plates",
+        startInr: 6.0,
+        shapes: ["Round Plates", "Bowls"],
+        leadTime: "20–25 days",
+        packs: ["50", "100", "500"],
+        shipping: "Air Shipping 4-15 days | Sea Shipping: 25-40 Days"
+      },
+      {
+        slug: "toothbrush",
+        title: "Bamboo Toothbrushes",
+        img: "toothbrush.png",
+        alt: "Bamboo Toothbrushes",
+        startInr: 16.0,
+        shapes: ["Adult Flat", "C-Curve", "Kids"],
+        leadTime: "15–20 days",
+        packs: ["50", "100", "500"],
+        shipping: "Air Shipping 4-15 days | Sea Shipping: 25-40 Days"
+      }
+    ];
+
+    function formatStartPrice(inr, cur) {
+      const val = (inr / USD_TO.INR) * USD_TO[cur];
+      if (cur === "INR") return `₹${val.toFixed(2)} / Piece`;
+      const decimals = val < 0.1 ? 3 : 2;
+      return `${cur === "USD" ? "US$" : SYM[cur]}${val.toFixed(decimals)} / Piece`;
+    }
+
+    function renderCategories() {
+      const cur = currencySelect.value;
+      const grid = document.getElementById("skuGrid");
+      grid.innerHTML = CATEGORIES.map((cat) => `
+        <a class="sku-card" href="product.html?cat=${cat.slug}">
+          <div class="sku-thumb-wrap">
+            <img src="${cat.img}" alt="${cat.alt}" class="sku-thumb" />
+          </div>
+          <div class="sku-body">
+            <h3>${cat.title}</h3>
+            <div class="spec-rows">
+              <div class="spec-row">
+                <span class="spec-label">Starts :</span>
+                <span class="spec-value-price">${formatStartPrice(cat.startInr, cur)}</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Shapes :</span>
+                <span class="spec-chips">${cat.shapes.map((s) => `<span class="spec-chip">${s}</span>`).join("")}</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Mfg. Lead Time:</span>
+                <span class="spec-chips"><span class="spec-chip">${cat.leadTime}</span></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Pieces Per Pack :</span>
+                <span class="spec-chips">${cat.packs.map((p) => `<span class="spec-chip">${p}</span>`).join("")}</span>
+              </div>
+            </div>
+            <div class="sku-shipping">${cat.shipping}</div>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    renderCategories();
+    currencySelect.addEventListener("change", renderCategories);
+
+    fetch("https://open.er-api.com/v6/latest/USD")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.rates?.GBP && d?.rates?.INR) {
+          USD_TO.GBP = Number(d.rates.GBP.toFixed(4));
+          USD_TO.INR = Number(d.rates.INR.toFixed(2));
+          renderCategories();
+        }
+      })
+      .catch(() => {});
 
     /* --- SELF-CONTAINED 7-STAGE CANVAS LIFECYCLE REEL --- */
     const STAGES = [
