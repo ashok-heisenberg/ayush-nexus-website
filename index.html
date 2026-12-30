@@ -185,17 +185,104 @@
       background: transparent;
       cursor: pointer;
     }
-
-    .vs-plastic {
-      background: rgba(15, 8, 20, 0.42);
-      border: 1px solid rgba(212, 178, 110, 0.35);
-      border-radius: 16px;
-      padding: 24px;
+    .btn-interactive {
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D4B26E 0%, #F4DEAE 100%);
+      color: #160C1C;
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(212, 178, 110, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .vs-plastic h2 { font-family: 'Cormorant Garamond', serif; color: #F4DEAE; font-size: 1.8rem; margin: 0 0 14px; text-align: left; }
-    .vs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.8rem; }
-    .vs-col { background: rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 14px; }
-    .vs-col strong { display: block; color: #F4DEAE; margin-bottom: 6px; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1px; }
+    .btn-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 178, 110, 0.5);
+    }
+
+    /* Interactive Before/After Swap Slider Card */
+    .swap-stage {
+      position: relative;
+      height: 290px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 178, 110, 0.45);
+      background: #1B0D24;
+      user-select: none;
+    }
+    .swap-layer {
+      position: absolute;
+      inset: 0;
+    }
+    .swap-areca img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .swap-plastic {
+      width: 48%;
+      overflow: hidden;
+      border-right: 2px solid #F4DEAE;
+      background: rgba(20, 12, 26, 0.92);
+    }
+    .plastic-mock {
+      width: 340px;
+      height: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      color: #E2D8EB;
+      font-size: 0.86rem;
+    }
+    .plastic-mock strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: #F4DEAE;
+    }
+    .swap-badge {
+      position: absolute;
+      bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .swap-badge-left { left: 12px; background: rgba(255,255,255,0.14); color: #FFF; }
+    .swap-badge-right { right: 12px; background: rgba(22, 12, 28, 0.82); color: #F4DEAE; }
+    .swap-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 4;
+    }
+    .swap-handle {
+      position: absolute;
+      top: 50%;
+      left: 48%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: #F4DEAE;
+      color: #160C1C;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+      pointer-events: none;
+      z-index: 3;
+    }
 
     section {
       max-width: 1180px;
@@ -369,7 +456,7 @@
     #lightbox img { max-width: 85%; max-height: 85vh; border-radius: 10px; border: 1px solid var(--accent-gold-bright); }
 
     @media (max-width: 960px) {
-      .purpose-card, .form-row, .vs-row { grid-template-columns: 1fr; }
+      .purpose-card, .form-row { grid-template-columns: 1fr; }
       .purpose-card { padding: 32px 22px; }
       section { padding: 32px 20px; margin: 20px 12px; }
     }
@@ -389,6 +476,7 @@
     <nav class="nav-links">
       <a href="#lifecycle">Lifecycle Reel</a>
       <a href="#products">Categories</a>
+      <a href="interactive.html">Interactive Setup</a>
       <a href="#contact">RFQ</a>
     </nav>
 
@@ -430,25 +518,26 @@
         <div class="hero-actions">
           <a href="#lifecycle" class="btn-gold">Watch Supply-Chain Reel</a>
           <a href="#products" class="btn-outline">Explore Categories</a>
+          <a href="interactive.html" class="btn-interactive">✨ Try Interactive Setup — It's Fun</a>
         </div>
       </div>
 
-      <div class="vs-plastic">
-        <h2>The Swaps That Matter</h2>
-        <div class="vs-row">
-          <div class="vs-col">
-            <strong>Conventional Plastic</strong>
-            <div>• Petrochemical resin</div>
-            <div>• Centuries in dumps</div>
-            <div>• Microplastic residue</div>
-          </div>
-          <div class="vs-col">
-            <strong>AyushNexus Areca</strong>
-            <div>• Fallen palm sheaths</div>
-            <div>• Steam &amp; heat pressed</div>
-            <div>• Compostable return</div>
-          </div>
+      <div class="swap-stage" id="swapStage">
+        <div class="swap-layer swap-areca">
+          <img src="arecaplate.png" alt="AyushNexus Areca Plate" />
+          <span class="swap-badge swap-badge-right">Areca • Composts in ~60 Days</span>
         </div>
+        <div class="swap-layer swap-plastic" id="swapPlastic">
+          <div class="plastic-mock">
+            <strong>Conventional Plastic</strong>
+            <span>• Petrochemical resin</span>
+            <span>• 450+ yrs in landfills</span>
+            <span>• Microplastic residue</span>
+          </div>
+          <span class="swap-badge swap-badge-left">Plastic</span>
+        </div>
+        <input type="range" id="swapSlider" class="swap-range" min="0" max="100" value="48" aria-label="Compare plastic vs Areca plate" />
+        <div class="swap-handle" id="swapHandle">↔</div>
       </div>
     </div>
   </div>
@@ -560,8 +649,20 @@
       localStorage.setItem(THEME_KEY, theme);
       themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
     }
-    applyTheme(localStorage.getItem(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
     themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+    /* --- HERO PLASTIC VS ARECA SLIDER --- */
+    const swapSlider = document.getElementById("swapSlider");
+    const swapPlastic = document.getElementById("swapPlastic");
+    const swapHandle = document.getElementById("swapHandle");
+    if (swapSlider && swapPlastic && swapHandle) {
+      swapSlider.addEventListener("input", (e) => {
+        const val = e.target.value;
+        swapPlastic.style.width = `${val}%`;
+        swapHandle.style.left = `${val}%`;
+      });
+    }
 
     /* --- CATEGORY CARDS WITH SPECS UNDER THUMBNAILS --- */
     const USD_TO = { USD: 1, GBP: 0.79, INR: 84 };
