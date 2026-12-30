@@ -3,410 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AyushNexus | Product Specs, CBM &amp; Freight</title>
- <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="AyushNexus Private Limited – SKU specification sheet, size switcher, and WhatsApp/RFQ builder." />
+  <title>AyushNexus | SKU Specification</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root, :root[data-theme="light"] {
-      --bg: #F6F0F8;
-      --surface: #FFFFFF;
-      --subtle: #EFE7F3;
-      --text: #261230;
-      --body: #3A3142;
-      --muted: #655970;
-      --purple: #3B1E48;
-      --gold: #9E7934;
-      --gold-bright: #C5A059;
-      --border: rgba(158, 121, 52, 0.38);
-      --shadow: 0 18px 45px rgba(38, 18, 48, 0.08);
+      --bg-page: #F6F0F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFE7F3;
+      --text-primary: #261230;
+      --text-body: #3A3142;
+      --text-muted: #655970;
+      --accent-purple: #3B1E48;
+      --accent-purple-contrast: #FFFFFF;
+      --accent-gold: #9E7934;
+      --accent-gold-bright: #C5A059;
+      --border-subtle: rgba(59, 30, 72, 0.14);
+      --border-gold: rgba(158, 121, 52, 0.42);
+      --shadow-surface: 0 20px 55px rgba(38, 18, 48, 0.08);
     }
     :root[data-theme="dark"] {
-      --bg: #0F0814;
-      --surface: #1B1022;
-      --subtle: #261630;
-      --text: #F7F0FA;
-      --body: #DFD5E6;
-      --muted: #B2A2BE;
-      --purple: #D4B26E;
-      --gold: #D4B26E;
-      --gold-bright: #E2C587;
-      --border: rgba(212, 178, 110, 0.38);
-      --shadow: 0 22px 52px rgba(0, 0, 0, 0.5);
+      --bg-page: #0F0814;
+      --bg-surface: #1B1022;
+      --bg-subtle: #261630;
+      --text-primary: #F7F0FA;
+      --text-body: #DFD5E6;
+      --text-muted: #B2A2BE;
+      --accent-purple: #D4B26E;
+      --accent-purple-contrast: #160C1C;
+      --accent-gold: #D4B26E;
+      --accent-gold-bright: #E2C587;
+      --border-subtle: rgba(212, 178, 110, 0.22);
+      --border-gold: rgba(212, 178, 110, 0.45);
+      --shadow-surface: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--body); line-height: 1.6; }
-
+    body { margin: 0; font-family: 'Montserrat', sans-serif; background: var(--bg-page); color: var(--text-body); line-height: 1.65; }
     header {
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
-      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 5%; background: var(--bg-surface); border-bottom: 1px solid var(--border-gold);
+      position: sticky; top: 0; z-index: 1000; gap: 14px; flex-wrap: wrap;
     }
     .brand-cluster { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .header-logo { height: 48px; width: auto; object-fit: contain; border-radius: 6px; }
-    .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; color: var(--text); line-height: 1; }
-    .brand-sub { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gold); font-weight: 700; }
-    .nav-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-    .nav-actions a { text-decoration: none; color: var(--text); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .header-logo { height: 50px; width: auto; object-fit: contain; border-radius: 6px; }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; color: var(--text-primary); line-height: 1; }
+    .brand-sub { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-gold); font-weight: 700; }
     .ctrl {
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--subtle); color: var(--text); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-gold);
+      background: var(--bg-subtle); color: var(--text-primary); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-decoration: none;
     }
-
-    .wrap { max-width: 1160px; margin: 28px auto 60px; padding: 0 20px; }
-    .crumbs { font-size: 0.76rem; color: var(--muted); margin-bottom: 18px; }
-    .crumbs a { color: var(--gold); text-decoration: none; font-weight: 700; }
-
-    .layout { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 28px; align-items: start; }
-    .panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 26px; box-shadow: var(--shadow);
+    .wrap { max-width: 1120px; margin: 32px auto; padding: 0 20px 60px; }
+    .detail-card {
+      background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 20px;
+      padding: 32px; box-shadow: var(--shadow-surface); display: grid; grid-template-columns: 1fr 1.05fr; gap: 32px;
     }
-    .product-img {
-      width: 100%; max-height: 390px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border);
-      display: block; margin-bottom: 18px;
-    }
-    .feature-list { margin: 12px 0 0; padding-left: 18px; font-size: 0.85rem; color: var(--body); }
-    .feature-list li { margin-bottom: 6px; }
-
-    .eyebrow { color: var(--gold); font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
-    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.2vw, 2.7rem); color: var(--text); margin: 4px 0 8px; line-height: 1.08; }
-    .meta-strip { font-size: 0.8rem; color: var(--muted); margin-bottom: 18px; }
-
-    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }
+    .main-img { width: 100%; height: 380px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border-subtle); display: block; }
+    .thumbs { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .thumbs img { width: 78px; height: 64px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
+    .thumbs img.active { border-color: var(--accent-gold-bright); }
+    .sku-code { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-gold); }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.4vw, 2.9rem); margin: 6px 0 10px; color: var(--text-primary); line-height: 1.1; }
+    .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+    .spec-box { background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px; font-size: 0.8rem; }
+    .spec-box strong { display: block; color: var(--text-primary); font-size: 0.72rem; text-transform: uppercase; }
+    .size-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
     .pill {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--subtle); color: var(--text); font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-gold);
+      background: var(--bg-subtle); color: var(--text-primary); font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
-    .pill.active { background: var(--purple); color: #FFF; border-color: var(--purple); }
-    :root[data-theme="dark"] .pill.active { color: #160C1C; }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-    label.field-lbl {
-      display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+    .pill.active { background: var(--accent-purple); color: var(--accent-purple-contrast); border-color: var(--accent-purple); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn-gold {
+      padding: 12px 20px; border-radius: 999px; background: var(--accent-gold-bright);
+      color: #160C1C; text-decoration: none; font-size: 0.76rem; font-weight: 800; text-transform: uppercase; border: none; cursor: pointer;
     }
-    select, input[type="number"] {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--subtle); color: var(--text);
-      font-family: inherit; font-size: 0.9rem; font-weight: 600;
+    .btn-outline {
+      padding: 12px 20px; border-radius: 999px; border: 1px solid var(--border-gold);
+      background: transparent; color: var(--text-primary); text-decoration: none; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; cursor: pointer;
     }
-
-    .price-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
-    .price-card { background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
-    .price-card.highlight { background: linear-gradient(135deg, #2B1336 0%, #422052 100%); color: #F7F0FA; }
-    .price-card small { display: block; font-size: 0.66rem; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 800; color: var(--gold); }
-    .price-card.highlight small { color: #F1D8A1; }
-    .price-card strong { display: block; font-size: 1.38rem; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .price-card span { font-size: 0.74rem; opacity: 0.86; }
-
-    .meter-box { background: var(--subtle); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; }
-    .meter-head { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; margin-bottom: 8px; }
-    .meter-track { height: 11px; border-radius: 999px; background: rgba(59, 30, 72, 0.16); overflow: hidden; }
-    .meter-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--purple), var(--gold-bright)); transition: width 0.35s ease; }
-
-    .tip {
-      font-size: 0.78rem; padding: 10px 14px; border-radius: 10px;
-      background: rgba(197, 160, 89, 0.16); border-left: 3px solid var(--gold-bright);
-      margin-bottom: 18px; color: var(--text);
-    }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      padding: 12px 20px; border-radius: 999px; border: none; font-size: 0.74rem; font-weight: 800;
-      letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; cursor: pointer;
-    }
-    .btn-gold { background: var(--gold-bright); color: #160C1C; }
-    .btn-dark { background: var(--purple); color: #FFF; }
-    :root[data-theme="dark"] .btn-dark { color: #160C1C; }
-
-    .spec-section { margin-top: 28px; }
-    .spec-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--text); margin: 0 0 12px; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: var(--surface); }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: var(--subtle); color: var(--text); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; }
-    tr:last-child td { border-bottom: none; }
-
-    .disclaimer { font-size: 0.74rem; color: var(--muted); margin-top: 10px; }
-    @media (max-width: 880px) { .layout, .grid-2, .price-boxes { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .detail-card { grid-template-columns: 1fr; padding: 22px; } .main-img { height: 270px; } }
   </style>
 </head>
 <body>
   <header>
     <a href="index.html" class="brand-cluster">
-      <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" />
+      <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" onerror="this.src='eco-hero.png'" />
       <div>
-        <div class="brand">AyushNexus</div>
+        <div class="brand-title">AyushNexus</div>
         <div class="brand-sub">Earth-First Exports</div>
       </div>
     </a>
-    <div class="nav-actions">
-      <a href="index.html#products">Categories</a>
-      <a id="backCatLink" href="product.html?cat=areca">← Back to Category</a>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <a href="product.html" class="ctrl">← All SKUs</a>
+      <a href="interactive.html" class="ctrl">Interactive Setup</a>
       <button id="themeToggle" type="button" class="ctrl">Dark Mode</button>
-      <select id="currencySelect" class="ctrl" aria-label="Currency">
-        <option value="USD" selected>USD ($)</option>
-        <option value="GBP">GBP (£)</option>
-        <option value="INR">INR (₹)</option>
-      </select>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="crumbs" id="crumbs"></div>
-
-    <div class="layout">
-      <div class="panel">
-        <img id="pImg" class="product-img" src="areca-sizes.png" alt="Product" />
-        <div class="eyebrow">Key Features</div>
-        <ul class="feature-list">
-          <li>100% biodegradable, chemical-free natural sourcing</li>
-          <li>Food-safe, microwave friendly, suitable for hot &amp; oily foods</li>
-          <li>Shrink-wrapped with silica gel moisture protection in export cartons</li>
-          <li>ISO 9001:2015, FDA food-contact &amp; SGS compliant supply chain</li>
-        </ul>
+    <div class="detail-card">
+      <div>
+        <img id="mainImg" class="main-img" src="arecaplate.png" alt="Product preview" />
+        <div class="thumbs" id="thumbStrip"></div>
       </div>
 
-      <div class="panel">
-        <div class="eyebrow" id="pCode">SKU</div>
-        <h1 id="pName">Product Name</h1>
-        <div class="meta-strip" id="pMeta">MOQ • Lead Time • HSN</div>
+      <div>
+        <div class="sku-code" id="skuCode">AN-RP-10</div>
+        <h1 id="skuTitle">10" Round Plate</h1>
+        <p id="skuDesc" style="color:var(--text-muted);font-size:0.9rem;margin:0 0 12px;"></p>
 
-        <label class="field-lbl">Pieces per Pack</label>
-        <div class="pill-group" id="packPills"></div>
+        <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--accent-gold);">Switch Size / Variant</div>
+        <div class="size-pills" id="sizePills"></div>
 
-        <div class="grid-2">
-          <div>
-            <label class="field-lbl" for="destSelect">Destination Lane</label>
-            <select id="destSelect">
-              <option value="UK">United Kingdom — London (Felixstowe)</option>
-              <option value="US">United States — New York / Newark</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-lbl" for="incotermSelect">Incoterm</label>
-            <select id="incotermSelect">
-              <option value="FOB">FOB (Indian Port)</option>
-              <option value="CIF" selected>CIF (Sea Freight + Insurance)</option>
-              <option value="DAP">DAP (Delivered at Place)</option>
-              <option value="DDP">DDP (Delivered Duty Paid)</option>
-            </select>
-          </div>
+        <div class="specs" id="specGrid"></div>
+
+        <div class="actions">
+          <button type="button" class="btn-gold" onclick="requestWhatsApp()">Request Quote on WhatsApp →</button>
+          <a id="emailRfqBtn" class="btn-outline" href="index.html#contact">Open RFQ Form</a>
         </div>
-
-        <div class="grid-2">
-          <div>
-            <label class="field-lbl" for="cartonsInput">Quantity (Cartons)</label>
-            <input type="number" id="cartonsInput" min="5" value="25" />
-          </div>
-          <div>
-            <label class="field-lbl">Quick Load Presets</label>
-            <div class="pill-group" style="margin:0;">
-              <button type="button" class="pill" data-preset="moq">MOQ</button>
-              <button type="button" class="pill" data-preset="50">50</button>
-              <button type="button" class="pill" data-preset="100">100</button>
-              <button type="button" class="pill" data-preset="200">200</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="price-boxes">
-          <div class="price-card">
-            <small>EXW Goods Value</small>
-            <strong id="exwTotal">—</strong>
-            <span id="exwSub">—</span>
-          </div>
-          <div class="price-card highlight">
-            <small id="landedLabel">Indicative CIF Landed</small>
-            <strong id="landedTotal">—</strong>
-            <span id="landedSub">—</span>
-          </div>
-        </div>
-
-        <div class="meter-box">
-          <div class="meter-head">
-            <span id="cbmSummary">LCL • 0.00 CBM</span>
-            <span id="fillPct">0% of 20ft FCL</span>
-          </div>
-          <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
-        </div>
-
-        <div class="tip" id="loadTip"></div>
-
-        <div class="btn-row">
-          <a id="rfqMailBtn" class="btn btn-gold" href="#">Request Official Quote</a>
-          <a id="waBtn" class="btn btn-dark" target="_blank" rel="noopener" href="https://wa.me/919035619018">WhatsApp Us</a>
-        </div>
-        <div class="disclaimer">Indicative estimates only; final freight, insurance, duties, and transit schedules are confirmed on your proforma invoice.</div>
       </div>
     </div>
-
-    <section class="spec-section panel">
-      <h2>Packing &amp; Shipping Specification</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>SKU / Shape</th>
-              <th>Dimension</th>
-              <th>Pieces / Pack</th>
-              <th>Packs / Carton</th>
-              <th>Pieces / Carton</th>
-              <th>Carton L × W × H (cm)</th>
-              <th>CBM / Carton</th>
-              <th>Weight / Carton</th>
-            </tr>
-          </thead>
-          <tbody id="specBody"></tbody>
-        </table>
-      </div>
-    </section>
   </main>
 
   <script>
-    const root = document.documentElement;
+    const THEME_KEY = "ayushnexus_theme";
+    const rootEl = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
-    function setTheme(t) {
-      root.setAttribute("data-theme", t);
-      localStorage.setItem("ayushnexus_theme", t);
+    function applyTheme(t) {
+      rootEl.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
       themeToggle.textContent = t === "dark" ? "Light Mode" : "Dark Mode";
     }
-    setTheme(localStorage.getItem("ayushnexus_theme") || "light");
-    themeToggle.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
-    const USD_TO = { USD: 1, GBP: 0.79, INR: 84 };
-    const SYM = { USD: "$", GBP: "£", INR: "₹" };
-    const FREIGHT = {
-      UK: { FOB: [0, 180, "Indian Port"], CIF: [145, 250, "28–34 days"], DAP: [195, 420, "32–38 days"], DDP: [235, 680, "34–40 days"] },
-      US: { FOB: [0, 180, "Indian Port"], CIF: [185, 290, "32–40 days"], DAP: [240, 480, "36–44 days"], DDP: [295, 790, "38–46 days"] }
+    const SKU_DATA = {
+      "AN-BW-04": { cat: "areca", title: '4" Round Bowl', size: "10 cm • ~150 ml", pack: "100 pcs / ctn", moq: "5,000 pcs", img: "areca-bowl-4in.png", fallback: "arecaplate.png", desc: "Compact dipping, chutney, or dessert bowl pressed from naturally fallen Areca sheaths." },
+      "AN-BW-06": { cat: "areca", title: '6" Deep Bowl', size: "15 cm • ~400 ml", pack: "100 pcs / ctn", moq: "5,000 pcs", img: "areca-bowl-6in.png", fallback: "arecaplate.png", desc: "Deep-walled bowl for curries, salads, and grain service with zero chemical coating." },
+      "AN-RP-10": { cat: "areca", title: '10" Round Plate', size: "25 cm dia", pack: "50 pcs / ctn", moq: "5,000 pcs", img: "areca-round-10in.png", fallback: "arecaplate.png", desc: "Flagship export dinner plate with natural palm grain and rigid rim." },
+      "AN-SP-10": { cat: "areca", title: '10" Square Plate', size: "25 × 25 cm", pack: "50 pcs / ctn", moq: "5,000 pcs", img: "areca-square-10in.png", fallback: "arecaplate.png", desc: "Architectural square sheath plate built for catering, hospitality, and retail packs." },
+      "AN-CP-12-4": { cat: "areca", title: '12" 4-Compartment', size: "30 × 30 cm", pack: "50 pcs / ctn", moq: "3,000 pcs", img: "areca-comp-12in.png", fallback: "areca-sizes.png", desc: "Multi-section banquet plate designed to separate mains, sides, and accompaniments." },
+      "BG-RP-07": { cat: "bagasse", title: '7" Round Bagasse Plate', size: "18 cm dia", pack: "100 pcs / ctn", moq: "10,000 pcs", img: "bagasse-round-7in.png", fallback: "bagasseplate.png", desc: "Sugarcane fiber starter/dessert plate." },
+      "BG-RP-10": { cat: "bagasse", title: '10" Round Bagasse Plate', size: "26 cm dia", pack: "50 pcs / ctn", moq: "10,000 pcs", img: "bagasse-round-10in.png", fallback: "bagasseplate.png", desc: "High-volume sugarcane bagasse dinner plate." },
+      "BG-CP-12-4": { cat: "bagasse", title: '12" 4-Compartment Bagasse', size: "30 cm", pack: "50 pcs / ctn", moq: "5,000 pcs", img: "bagasse-comp-12in.png", fallback: "bagasseplate.png", desc: "Compartmented sugarcane fiber tray." },
+      "BW-SPN-16": { cat: "birchwood", title: "16 cm Birchwood Spoon", size: "160 mm", pack: "1000 pcs / ctn", moq: "20,000 pcs", img: "birchwood-spoon.png", fallback: "birchwood.png", desc: "Smooth uncoated birchwood soup and meal spoon." },
+      "BW-FRK-16": { cat: "birchwood", title: "16 cm Birchwood Fork", size: "160 mm", pack: "1000 pcs / ctn", moq: "20,000 pcs", img: "birchwood-fork.png", fallback: "birchwood.png", desc: "Rigid birchwood dining fork." },
+      "BW-KNF-16": { cat: "birchwood", title: "16.5 cm Birchwood Knife", size: "165 mm", pack: "1000 pcs / ctn", moq: "20,000 pcs", img: "birchwood-knife.png", fallback: "birchwood.png", desc: "Serrated-edge birchwood table knife." },
+      "CS-150": { cat: "coconutshell", title: "150 ml Coconut Cup", size: "8–9 cm", pack: "50 pcs / ctn", moq: "1,000 pcs", img: "coconut-150ml.png", fallback: "coconutshell.png", desc: "Hand-finished coconut shell tasting cup." },
+      "CS-350": { cat: "coconutshell", title: "350 ml Coconut Bowl", size: "12–13 cm", pack: "20 pcs / ctn", moq: "1,000 pcs", img: "coconut-350ml.png", fallback: "coconutshell.png", desc: "Natural coconut shell bowl for smoothie and acai bars." },
+      "CS-500": { cat: "coconutshell", title: "500 ml Coconut Bowl", size: "14–15 cm", pack: "20 pcs / ctn", moq: "1,000 pcs", img: "coconut-500ml.png", fallback: "coconutshell.png", desc: "Large-format coconut shell bowl." },
+      "CP-08OZ": { cat: "cups", title: "8 oz Compostable Cup", size: "240 ml", pack: "500 pcs / ctn", moq: "10,000 pcs", img: "cup-8oz.png", fallback: "cups.png", desc: "Compostable hot beverage cup." },
+      "CP-12OZ": { cat: "cups", title: "12 oz Ripple Cup", size: "350 ml", pack: "500 pcs / ctn", moq: "10,000 pcs", img: "cup-12oz.png", fallback: "cups.png", desc: "Insulated ripple-wall compostable cup." },
+      "SL-BW-05": { cat: "salleaf", title: '5" Sal Leaf Dona', size: "13 cm", pack: "500 pcs / ctn", moq: "10,000 pcs", img: "salleaf-bowl.png", fallback: "salleaf.png", desc: "Traditional stitched Sal leaf bowl." },
+      "SL-RP-10": { cat: "salleaf", title: '10" Sal Leaf Plate', size: "25 cm", pack: "100 pcs / ctn", moq: "5,000 pcs", img: "salleaf-plate.png", fallback: "salleaf.png", desc: "Natural forest Sal leaf dining plate." },
+      "BT-KIDS": { cat: "toothbrush", title: "Kids Bamboo Toothbrush", size: "14.5 cm", pack: "500 pcs / ctn", moq: "2,000 pcs", img: "brush-kids.png", fallback: "toothbrush.png", desc: "Ergonomic bamboo handle sized for children." },
+      "BT-ADULT": { cat: "toothbrush", title: "Adult Bamboo Toothbrush", size: "17.5 cm", pack: "500 pcs / ctn", moq: "2,000 pcs", img: "brush-adult.png", fallback: "toothbrush.png", desc: "Plant-based bristle bamboo toothbrush for retail/hospitality." }
     };
 
-    const PRODUCTS = {
-      "AN-RP-10": { cat: "areca", catName: "Areca Palm Leaf", name: "10-Inch Round Plates", img: "areca-sizes.png", dim: "25 cm dia", priceInr: 11.5, pcsCtn: 200, wtKg: 11.2, l: 54, w: 29, h: 44, moq: 25, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
-      "AN-SP-10": { cat: "areca", catName: "Areca Palm Leaf", name: "10-Inch Square Plates", img: "areca-sizes.png", dim: "25×25 cm", priceInr: 13.0, pcsCtn: 200, wtKg: 12.0, l: 54, w: 29, h: 46, moq: 25, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
-      "AN-RP-12": { cat: "areca", catName: "Areca Palm Leaf", name: "12-Inch Round Plates", img: "areca-sizes.png", dim: "30 cm dia", priceInr: 15.5, pcsCtn: 150, wtKg: 11.8, l: 63, w: 33, h: 42, moq: 20, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50] },
-      "AN-SP-12": { cat: "areca", catName: "Areca Palm Leaf", name: "12-Inch Square Plates", img: "areca-sizes.png", dim: "30×30 cm", priceInr: 17.0, pcsCtn: 150, wtKg: 12.5, l: 63, w: 33, h: 44, moq: 20, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50] },
-      "AN-BW-06": { cat: "areca", catName: "Areca Palm Leaf", name: "6-Inch Bowls", img: "areca-sizes.png", dim: "15 cm (~400 ml)", priceInr: 7.2, pcsCtn: 400, wtKg: 10.4, l: 48, w: 34, h: 42, moq: 25, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
-      "AN-BW-04": { cat: "areca", catName: "Areca Palm Leaf", name: "4-Inch Bowls", img: "areca-sizes.png", dim: "10 cm (~150 ml)", priceInr: 4.5, pcsCtn: 600, wtKg: 9.6, l: 44, w: 32, h: 38, moq: 30, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50, 100] },
-      "AN-CP-12-4": { cat: "areca", catName: "Areca Palm Leaf", name: "12-Inch 4-Compartment Plates", img: "areca-sizes.png", dim: "30×30 cm", priceInr: 18.5, pcsCtn: 150, wtKg: 13.0, l: 63, w: 33, h: 45, moq: 20, lead: "12–18 days", hsn: "46021919", packOptions: [25, 50] },
-      "BG-RP-09": { cat: "bagasse", catName: "Bagasse Tableware", name: "9-Inch Round Plate", img: "bagasse-sizes.png", dim: "23 cm dia", priceInr: 4.2, pcsCtn: 500, wtKg: 9.0, l: 50, w: 26, h: 38, moq: 20, lead: "7–12 days", hsn: "48237090", packOptions: [50, 100] },
-      "BG-RP-10": { cat: "bagasse", catName: "Bagasse Tableware", name: "10-Inch 3-Compartment Plate", img: "bagasse-sizes.png", dim: "25 cm dia", priceInr: 5.5, pcsCtn: 500, wtKg: 10.2, l: 52, w: 28, h: 40, moq: 20, lead: "7–12 days", hsn: "48237090", packOptions: [50, 100] },
-      "BW-SPN-16": { cat: "birchwood", catName: "Birchwood Cutlery", name: "Wooden Spoon (16 cm)", img: "birchwood.jpg", dim: "16 cm", priceInr: 2.1, pcsCtn: 1000, wtKg: 7.5, l: 42, w: 30, h: 30, moq: 20, lead: "10–14 days", hsn: "44199090", packOptions: [100, 250] },
-      "BW-FRK-16": { cat: "birchwood", catName: "Birchwood Cutlery", name: "Wooden Fork (16 cm)", img: "birchwood.jpg", dim: "16 cm", priceInr: 2.1, pcsCtn: 1000, wtKg: 7.5, l: 42, w: 30, h: 30, moq: 20, lead: "10–14 days", hsn: "44199090", packOptions: [100, 250] },
-      "BW-KNF-16": { cat: "birchwood", catName: "Birchwood Cutlery", name: "Wooden Knife (16 cm)", img: "birchwood.jpg", dim: "16 cm", priceInr: 2.1, pcsCtn: 1000, wtKg: 7.5, l: 42, w: 30, h: 30, moq: 20, lead: "10–14 days", hsn: "44199090", packOptions: [100, 250] },
-      "CS-150": { cat: "coconutshell", catName: "Coconut Shell Bowls", name: "150 ml Ice Cream / Dessert Cup", img: "coconutshell.jpg", dim: "150 ml", priceInr: 45.0, pcsCtn: 50, wtKg: 7.0, l: 44, w: 34, h: 32, moq: 10, lead: "18–25 days", hsn: "44199090", packOptions: [10, 25] },
-      "CS-350": { cat: "coconutshell", catName: "Coconut Shell Bowls", name: "300–350 ml Soup Bowl", img: "coconutshell.jpg", dim: "350 ml", priceInr: 65.0, pcsCtn: 40, wtKg: 8.5, l: 46, w: 36, h: 34, moq: 10, lead: "18–25 days", hsn: "44199090", packOptions: [10, 20] },
-      "CS-500": { cat: "coconutshell", catName: "Coconut Shell Bowls", name: "450–500 ml Serving Bowl", img: "coconutshell.jpg", dim: "500 ml", priceInr: 82.0, pcsCtn: 30, wtKg: 8.8, l: 48, w: 38, h: 36, moq: 10, lead: "18–25 days", hsn: "44199090", packOptions: [10, 15] },
-      "CP-08OZ": { cat: "cups", catName: "Compostable Bio Cups", name: "8 oz Coffee Cup", img: "cups.jpg", dim: "240 ml", priceInr: 4.8, pcsCtn: 500, wtKg: 8.2, l: 45, w: 36, h: 42, moq: 20, lead: "12–16 days", hsn: "48236900", packOptions: [50, 100] },
-      "CP-12OZ": { cat: "cups", catName: "Compostable Bio Cups", name: "12 oz Ripple Cup", img: "cups.jpg", dim: "350 ml", priceInr: 6.2, pcsCtn: 500, wtKg: 9.4, l: 48, w: 38, h: 45, moq: 20, lead: "12–16 days", hsn: "48236900", packOptions: [50, 100] },
-      "SL-RP-10": { cat: "salleaf", catName: "Sal Leaf Tableware", name: "10-Inch Round Sal Plate", img: "salleaf-sizes.png", dim: "25 cm dia", priceInr: 6.0, pcsCtn: 500, wtKg: 10.0, l: 55, w: 30, h: 42, moq: 20, lead: "20–25 days", hsn: "46021919", packOptions: [25, 50] },
-      "SL-RP-12": { cat: "salleaf", catName: "Sal Leaf Tableware", name: "12-Inch Round Sal Plate", img: "salleaf-sizes.png", dim: "30 cm dia", priceInr: 7.5, pcsCtn: 400, wtKg: 10.5, l: 60, w: 32, h: 44, moq: 20, lead: "20–25 days", hsn: "46021919", packOptions: [25, 50] },
-      "BT-ADULT": { cat: "toothbrush", catName: "Bamboo Toothbrushes", name: "Adult Bamboo Toothbrush", img: "toothbrush.jpg", dim: "19 cm", priceInr: 18.0, pcsCtn: 500, wtKg: 9.0, l: 48, w: 32, h: 28, moq: 5, lead: "15–20 days", hsn: "96032100", packOptions: [50, 100] },
-      "BT-KIDS": { cat: "toothbrush", catName: "Bamboo Toothbrushes", name: "Kids Soft Bristle Brush", img: "toothbrush.jpg", dim: "14.5 cm", priceInr: 16.0, pcsCtn: 500, wtKg: 7.8, l: 44, w: 30, h: 26, moq: 5, lead: "15–20 days", hsn: "96032100", packOptions: [50, 100] }
-    };
+    const params = new URLSearchParams(location.search);
+    let currentSku = SKU_DATA[params.get("sku")] ? params.get("sku") : "AN-RP-10";
+    const activeCat = params.get("cat") || SKU_DATA[currentSku].cat;
 
-    const skuCode = new URLSearchParams(location.search).get("sku") || "AN-CP-12-4";
-    const p = PRODUCTS[skuCode] || PRODUCTS["AN-CP-12-4"];
-    let selectedPack = p.packOptions[0];
-
-    document.title = `AyushNexus | ${p.name} — CBM & Freight`;
-    document.getElementById("crumbs").innerHTML = `<a href="index.html">Home</a> / <a href="product.html?cat=${p.cat}">${p.catName}</a> / <span>${p.name}</span>`;
-    document.getElementById("backCatLink").href = `product.html?cat=${p.cat}`;
-    document.getElementById("pImg").src = p.img;
-    document.getElementById("pImg").alt = p.name;
-    document.getElementById("pCode").textContent = `${skuCode} • ${p.catName}`;
-    document.getElementById("pName").textContent = p.name;
-    document.getElementById("pMeta").textContent = `MOQ: ${p.moq} cartons • Lead Time: ${p.lead} • HSN: ${p.hsn}`;
-    document.getElementById("cartonsInput").min = p.moq;
-    document.getElementById("cartonsInput").value = p.moq;
-
-    const packPills = document.getElementById("packPills");
-    packPills.innerHTML = p.packOptions.map((n, i) => `<button type="button" class="pill ${i === 0 ? "active" : ""}" data-pack="${n}">${n} pcs/pack</button>`).join("");
-    packPills.querySelectorAll(".pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        packPills.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedPack = Number(btn.dataset.pack);
-        recalc();
-      });
-    });
-
-    document.querySelectorAll("[data-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.getElementById("cartonsInput").value = btn.dataset.preset === "moq" ? p.moq : Number(btn.dataset.preset);
-        recalc();
-      });
-    });
-
-    const fmtFromUsd = (usd, cur) => SYM[cur] + (usd * USD_TO[cur]).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-    function recalc() {
-      const cur = document.getElementById("currencySelect").value;
-      const dest = document.getElementById("destSelect").value;
-      const inc = document.getElementById("incotermSelect").value;
-      const cartons = Math.max(p.moq, Number(document.getElementById("cartonsInput").value) || p.moq);
-
-      const totalPcs = cartons * p.pcsCtn;
-      const packsPerCtn = (p.pcsCtn / selectedPack).toFixed(1).replace(/\.0$/, "");
-      const cbmPerCtn = (p.l * p.w * p.h) / 1_000_000;
-      const totalCbm = Number((cartons * cbmPerCtn).toFixed(3));
-      const totalWt = (cartons * p.wtKg).toFixed(1);
-
-      const disc = cartons >= 200 ? 12 : cartons >= 100 ? 8 : cartons >= 50 ? 4 : 0;
-      const goodsUsd = ((totalPcs * p.priceInr) / USD_TO.INR) * (1 - disc / 100);
-      const [rateCbm, fixedUsd, transit] = FREIGHT[dest][inc];
-      const freightUsd = fixedUsd + rateCbm * totalCbm;
-      const landedUsd = goodsUsd + freightUsd;
-
-      document.getElementById("exwTotal").textContent = `${fmtFromUsd(goodsUsd, cur)} ${cur}`;
-      document.getElementById("exwSub").textContent = `${fmtFromUsd(goodsUsd / totalPcs, cur)}/pc • ${totalPcs.toLocaleString()} pcs • ${disc}% vol disc`;
-      document.getElementById("landedLabel").textContent = `Indicative ${inc} Landed (${transit})`;
-      document.getElementById("landedTotal").textContent = `${fmtFromUsd(landedUsd, cur)} ${cur}`;
-      document.getElementById("landedSub").textContent = `${fmtFromUsd(landedUsd / totalPcs, cur)}/pc • Est. freight ${fmtFromUsd(freightUsd, cur)}`;
-
-      const fill20 = Math.min(100, Math.round((totalCbm / 28) * 100));
-      document.getElementById("meterFill").style.width = `${fill20}%`;
-      document.getElementById("cbmSummary").textContent = `${totalCbm >= 24 ? "20ft FCL" : "LCL"} • ${totalCbm} CBM • ${totalWt} kg`;
-      document.getElementById("fillPct").textContent = `${fill20}% of 20ft FCL (~28 CBM)`;
-
-      document.getElementById("loadTip").textContent = totalCbm < 12
-        ? "Tip: Your load is under half a 20ft container. Adding cutlery or bowls to the same shipment lowers freight cost per unit."
-        : "Great consolidation! Your shipment achieves stronger per-unit sea-freight efficiency.";
-
-      document.getElementById("specBody").innerHTML = p.packOptions.map((pk) => `
-        <tr>
-          <td><strong>${skuCode}</strong></td>
-          <td>${p.dim}</td>
-          <td>${pk}</td>
-          <td>${(p.pcsCtn / pk).toFixed(1).replace(/\.0$/, "")}</td>
-          <td>${p.pcsCtn}</td>
-          <td>${p.l} × ${p.w} × ${p.h}</td>
-          <td>${cbmPerCtn.toFixed(3)}</td>
-          <td>${p.wtKg} kg</td>
-        </tr>
-      `).join("");
-
-      const summary = `RFQ: ${p.name} (${skuCode})%0D%0APack: ${selectedPack} pcs/pack (${packsPerCtn} packs/ctn)%0D%0AQuantity: ${cartons} cartons (${totalPcs} pcs)%0D%0ACBM: ${totalCbm} m³ | Gross Wt: ${totalWt} kg%0D%0ALane: ${dest} | Incoterm: ${inc}%0D%0AEstimated Landed: ${fmtFromUsd(landedUsd, cur)} ${cur}`;
-      document.getElementById("rfqMailBtn").href = `mailto:info@ayushnexus.com?subject=${encodeURIComponent("RFQ: " + p.name + " (" + skuCode + ")")}&body=${summary}`;
-      document.getElementById("waBtn").href = `https://wa.me/919035619018?text=${summary}`;
+    function loadImgWithFallback(imgEl, primary, fallback) {
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = fallback;
+      };
+      imgEl.src = primary;
     }
 
-    fetch("https://open.er-api.com/v6/latest/USD")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d?.rates?.GBP && d?.rates?.INR) {
-          USD_TO.GBP = Number(d.rates.GBP.toFixed(4));
-          USD_TO.INR = Number(d.rates.INR.toFixed(2));
-          recalc();
-        }
-      })
-      .catch(() => {});
+    function renderDetail() {
+      const item = SKU_DATA[currentSku];
+      document.getElementById("skuCode").textContent = `${currentSku} • ${item.cat.toUpperCase()}`;
+      document.getElementById("skuTitle").textContent = item.title;
+      document.getElementById("skuDesc").textContent = item.desc;
 
-    ["currencySelect", "destSelect", "incotermSelect", "cartonsInput"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", recalc);
-      document.getElementById(id).addEventListener("change", recalc);
-    });
+      const mainImg = document.getElementById("mainImg");
+      loadImgWithFallback(mainImg, item.img, item.fallback);
 
-    recalc();
+      const siblings = Object.entries(SKU_DATA).filter(([, v]) => v.cat === activeCat);
+      document.getElementById("sizePills").innerHTML = siblings.map(([code, v]) =>
+        `<button type="button" class="pill ${code === currentSku ? "active" : ""}" onclick="selectSku('${code}')">${v.title}</button>`
+      ).join("");
+
+      const thumbStrip = document.getElementById("thumbStrip");
+      thumbStrip.innerHTML = siblings.map(([code, v]) =>
+        `<img src="${v.img}" alt="${v.title}" class="${code === currentSku ? "active" : ""}" onclick="selectSku('${code}')" onerror="this.onerror=null;this.src='${v.fallback}';" />`
+      ).join("");
+
+      document.getElementById("specGrid").innerHTML = `
+        <div class="spec-box"><strong>Dimensions</strong>${item.size}</div>
+        <div class="spec-box"><strong>Carton Pack</strong>${item.pack}</div>
+        <div class="spec-box"><strong>Wholesale MOQ</strong>${item.moq}</div>
+        <div class="spec-box"><strong>Compliance</strong>ISO 9001 • FDA • SGS</div>
+      `;
+    }
+
+    function selectSku(code) {
+      currentSku = code;
+      const url = new URL(location.href);
+      url.searchParams.set("sku", code);
+      history.replaceState(null, "", url);
+      renderDetail();
+    }
+
+    function requestWhatsApp() {
+      const item = SKU_DATA[currentSku];
+      const msg = `Hi AyushNexus, I'd like export pricing for ${item.title} (${currentSku}, ${item.size}).`;
+      window.open(`https://wa.me/919035619018?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    renderDetail();
   </script>
 </body>
 </html>
