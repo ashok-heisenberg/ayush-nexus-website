@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AyushNexus Private Limited – SKU specification sheet, Areca variant switcher, and WhatsApp/RFQ builder." />
-  <title>AyushNexus | SKU Specification</title>
+  <meta name="description" content="AyushNexus Private Limited – SKU specification sheet, MOQ quantity selector, freight estimator, and RFQ cart." />
+  <title>AyushNexus | SKU Specification &amp; RFQ Cart</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
@@ -51,10 +51,14 @@
     .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; color: var(--text-primary); line-height: 1; }
     .brand-sub { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-gold); font-weight: 700; }
     .ctrl {
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-gold);
-      background: var(--bg-subtle); color: var(--text-primary); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-gold);
+      background: var(--bg-subtle); color: var(--text-primary); font-family: inherit;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .wrap { max-width: 1120px; margin: 32px auto; padding: 0 20px 60px; }
+    .cart-pill { background: var(--accent-purple); color: var(--accent-purple-contrast); border-color: var(--accent-purple); }
+    .cart-badge { background: var(--accent-gold-bright); color: #160C1C; border-radius: 999px; padding: 1px 7px; font-size: 0.68rem; font-weight: 800; }
+    .wrap { max-width: 1120px; margin: 32px auto; padding: 0 20px 80px; }
     .detail-card {
       background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 20px;
       padding: 32px; box-shadow: var(--shadow-surface); display: grid; grid-template-columns: 1fr 1.05fr; gap: 32px;
@@ -67,14 +71,27 @@
     h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.4vw, 2.9rem); margin: 6px 0 10px; color: var(--text-primary); line-height: 1.1; }
     .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
     .spec-box { background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px; font-size: 0.8rem; }
-    .spec-box strong { display: block; color: var(--text-primary); font-size: 0.72rem; text-transform: uppercase; }
+    .spec-box strong { display: block; color: var(--text-primary); font-size: 0.7rem; text-transform: uppercase; }
     .size-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
     .pill {
       padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-gold);
       background: var(--bg-subtle); color: var(--text-primary); font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
     .pill.active { background: var(--accent-purple); color: var(--accent-purple-contrast); border-color: var(--accent-purple); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .qty-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--bg-subtle); border: 1px solid var(--border-gold); border-radius: 12px; padding: 10px 14px; margin: 14px 0;
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-gold);
+      background: var(--bg-surface); color: var(--text-primary); font-weight: 800; cursor: pointer;
+    }
+    .qty-input {
+      width: 96px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border-gold);
+      background: var(--bg-surface); color: var(--text-primary); font-family: inherit; font-size: 0.86rem; font-weight: 700; text-align: center;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .btn-gold {
       padding: 12px 20px; border-radius: 999px; background: var(--accent-gold-bright);
       color: #160C1C; text-decoration: none; font-size: 0.76rem; font-weight: 800; text-transform: uppercase; border: none; cursor: pointer;
@@ -82,6 +99,51 @@
     .btn-outline {
       padding: 12px 20px; border-radius: 999px; border: 1px solid var(--border-gold);
       background: transparent; color: var(--text-primary); text-decoration: none; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; cursor: pointer;
+    }
+
+    /* Slide-over RFQ Cart Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 8, 20, 0.55); z-index: 1500;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; height: 100vh; width: min(440px, 94vw);
+      background: var(--bg-surface); border-left: 1px solid var(--border-gold);
+      z-index: 1600; transform: translateX(100%); transition: transform 0.28s ease;
+      display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(0, 0, 0, 0.25);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 18px 22px; border-bottom: 1px solid var(--border-gold); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-head h2 { font-family: 'Cormorant Garamond', serif; margin: 0; font-size: 1.7rem; color: var(--text-primary); }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 22px; display: grid; gap: 12px; align-content: start; }
+    .cart-item {
+      border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px 12px;
+      background: var(--bg-subtle); display: grid; grid-template-columns: 56px 1fr auto; gap: 10px; align-items: center;
+    }
+    .cart-item img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+    .cart-item-title { font-size: 0.8rem; font-weight: 700; color: var(--text-primary); }
+    .cart-item-sub { font-size: 0.7rem; color: var(--text-muted); }
+    .cart-item-price { font-size: 0.78rem; font-weight: 800; color: var(--accent-purple); text-align: right; }
+    .remove-btn { background: none; border: none; color: #A63A50; font-size: 0.68rem; font-weight: 700; cursor: pointer; padding: 0; text-decoration: underline; }
+    .drawer-foot { padding: 16px 22px; border-top: 1px solid var(--border-gold); background: var(--bg-surface); display: grid; gap: 10px; }
+    .freight-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .freight-row select {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-gold);
+      background: var(--bg-subtle); color: var(--text-primary); font-family: inherit; font-size: 0.72rem; font-weight: 700;
+    }
+    .totals { font-size: 0.8rem; display: grid; gap: 4px; border-top: 1px dashed var(--border-gold); padding-top: 8px; }
+    .totals div { display: flex; justify-content: space-between; }
+    .totals .grand { font-size: 0.96rem; font-weight: 800; color: var(--text-primary); border-top: 1px solid var(--border-subtle); padding-top: 6px; margin-top: 2px; }
+    .rfq-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rfq-actions .btn-wa {
+      grid-column: 1 / -1; background: #25D366; color: #0B2B17; border: none; border-radius: 999px;
+      padding: 12px; font-weight: 800; font-size: 0.76rem; text-transform: uppercase; cursor: pointer;
+    }
+    .rfq-actions a {
+      padding: 10px; border-radius: 999px; border: 1px solid var(--border-gold);
+      background: var(--bg-subtle); color: var(--text-primary); text-decoration: none;
+      text-align: center; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
     }
     @media (max-width: 860px) { .detail-card { grid-template-columns: 1fr; padding: 22px; } .main-img { height: 270px; } }
   </style>
@@ -96,16 +158,23 @@
       </div>
     </a>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <a href="product.html?cat=areca" class="ctrl">← Areca Catalog</a>
-      <a href="interactive.html" class="ctrl">Interactive Setup</a>
+      <a href="product.html?cat=all" class="ctrl">← All SKUs</a>
       <button id="themeToggle" type="button" class="ctrl">Dark Mode</button>
+      <select id="currencySelect" class="ctrl" aria-label="Currency">
+        <option value="USD" selected>USD ($)</option>
+        <option value="GBP">GBP (£)</option>
+        <option value="INR">INR (₹)</option>
+      </select>
+      <button id="openCartBtn" type="button" class="ctrl cart-pill">
+        RFQ Cart <span class="cart-badge" id="cartBadge">0</span>
+      </button>
     </div>
   </header>
 
   <main class="wrap">
     <div class="detail-card">
       <div>
-        <img id="mainImg" class="main-img" src="areca-plate-round.png" alt="Areca product preview" />
+        <img id="mainImg" class="main-img" src="areca-plate-round.png" alt="Product preview" />
         <div class="thumbs" id="thumbStrip"></div>
       </div>
 
@@ -114,21 +183,63 @@
         <h1 id="skuTitle">Areca Round Plate</h1>
         <p id="skuDesc" style="color:var(--text-muted);font-size:0.9rem;margin:0 0 12px;"></p>
 
-        <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--accent-gold);">Switch Areca Shape / Size</div>
+        <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--accent-gold);">Switch Variant</div>
         <div class="size-pills" id="sizePills"></div>
 
         <div class="specs" id="specGrid"></div>
 
+        <div class="qty-row">
+          <div>
+            <strong style="font-size:0.78rem;color:var(--text-primary);display:block;">Quantity (MOQ Default)</strong>
+            <span id="linePreview" style="font-size:0.76rem;color:var(--accent-purple);font-weight:700;"></span>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" onclick="adjustDetailQty(-500)">−</button>
+            <input id="detailQty" type="number" class="qty-input" value="5000" step="500" />
+            <button type="button" class="qty-btn" onclick="adjustDetailQty(500)">+</button>
+          </div>
+        </div>
+
         <div class="actions">
-          <button type="button" class="btn-gold" onclick="requestWhatsApp()">Request Quote on WhatsApp →</button>
-          <a class="btn-outline" href="index.html#contact">Open RFQ Form</a>
+          <button type="button" class="btn-gold" onclick="addCurrentToCart()">Add to RFQ Cart</button>
+          <button type="button" class="btn-outline" onclick="openDrawer()">View Full Cart &amp; Freight</button>
         </div>
       </div>
     </div>
   </main>
 
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="RFQ Cart">
+    <div class="drawer-head">
+      <h2>Your RFQ Cart</h2>
+      <button type="button" class="ctrl" id="closeCartBtn">Close ×</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="freight-row">
+        <select id="shipMode" aria-label="Shipping Mode">
+          <option value="sea">Sea Freight (25–40 days)</option>
+          <option value="air">Air Freight (4–15 days)</option>
+        </select>
+        <select id="shipLane" aria-label="Destination">
+          <option value="uk">London, UK</option>
+          <option value="us">New York, US</option>
+          <option value="other">Other Port</option>
+        </select>
+      </div>
+      <div class="totals" id="cartTotals"></div>
+      <div class="rfq-actions">
+        <button type="button" class="btn-wa" onclick="sendCartWhatsApp()">Send RFQ via WhatsApp</button>
+        <a href="#" onclick="sendCartEmail(event)">Email RFQ</a>
+        <a href="tel:+919035619018">Call +91 90356 19018</a>
+      </div>
+      <button type="button" class="remove-btn" style="justify-self:center;" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </aside>
+
   <script>
     const THEME_KEY = "ayushnexus_theme";
+    const CART_KEY = "ayushnexus_rfq_cart";
     const rootEl = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
     function applyTheme(t) {
@@ -139,55 +250,182 @@
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
     themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
+    const USD_TO = { USD: 1, GBP: 0.79, INR: 84 };
+    const SYM = { USD: "$", GBP: "£", INR: "₹" };
+    const currencySelect = document.getElementById("currencySelect");
+
     const SKU_DATA = {
-      "AN-BW-ARECA": { cat: "areca", title: "Areca Bowl", size: "12–15 cm • Deep", pack: "100 pcs / ctn", moq: "5,000 pcs", img: "areca-bowl.png", fallback: "arecaplate.png", desc: "Heat-pressed Areca bowl for curries, gravies, salads, and dessert service." },
-      "AN-RP-ARECA": { cat: "areca", title: "Areca Round Plate", size: "10\" / 25 cm dia", pack: "50 pcs / ctn", moq: "5,000 pcs", img: "areca-plate-round.png", fallback: "arecaplate.png", desc: "Classic round fallen-sheath dinner plate with natural woodgrain texture." },
-      "AN-SP-ARECA": { cat: "areca", title: "Areca Square Plate", size: "10\" / 25 × 25 cm", pack: "50 pcs / ctn", moq: "5,000 pcs", img: "areca-plate-square.png", fallback: "arecaplate.png", desc: "Square Areca palm plate for modern hospitality, catering, and retail packs." },
-      "AN-CP-4COMP": { cat: "areca", title: "Areca 4-Compartment Plate", size: "12\" / 30 × 30 cm", pack: "50 pcs / ctn", moq: "3,000 pcs", img: "areca-plate-4-compartment.png", fallback: "arecaplate.png", desc: "Four-section banquet plate keeping mains, sides, and accompaniments separated." },
-      "AN-PL-12IN": { cat: "areca", title: "Areca 12-Inch Plate", size: "12\" / 30 cm dia", pack: "50 pcs / ctn", moq: "3,000 pcs", img: "areca-plate-12inch.png", fallback: "arecaplate.png", desc: "Full-size 12-inch circular Areca platter for main courses and buffets." },
-      "BG-RP-10": { cat: "bagasse", title: "Bagasse Round Plate", size: "10\" / 26 cm dia", pack: "50 pcs / ctn", moq: "10,000 pcs", img: "bagasseplate.png", fallback: "arecaplate.png", desc: "Sugarcane bagasse fiber dinner plate." },
-      "BW-SET-16": { cat: "birchwood", title: "Birchwood Cutlery Set", size: "160 mm", pack: "1000 pcs / ctn", moq: "20,000 pcs", img: "birchwood.png", fallback: "arecaplate.png", desc: "Uncoated birchwood export cutlery." },
-      "CS-350": { cat: "coconutshell", title: "Coconut Shell Bowl", size: "12–13 cm", pack: "20 pcs / ctn", moq: "1,000 pcs", img: "coconutshell.png", fallback: "arecaplate.png", desc: "Hand-finished coconut shell bowl." },
-      "CP-12OZ": { cat: "cups", title: "Compostable Bio Cup", size: "350 ml", pack: "500 pcs / ctn", moq: "10,000 pcs", img: "cups.png", fallback: "arecaplate.png", desc: "Compostable beverage cup." },
-      "SL-RP-10": { cat: "salleaf", title: "Sal Leaf Plate", size: "10\" / 25 cm", pack: "100 pcs / ctn", moq: "5,000 pcs", img: "salleaf.png", fallback: "arecaplate.png", desc: "Natural forest Sal leaf dining plate." },
-      "BT-ADULT": { cat: "toothbrush", title: "Bamboo Toothbrush", size: "17.5 cm", pack: "500 pcs / ctn", moq: "2,000 pcs", img: "toothbrush.png", fallback: "arecaplate.png", desc: "Bamboo-handle toothbrush for export." }
+      "AN-BW-ARECA": { cat: "areca", name: "Areca Bowl", size: "12–15 cm • Deep", packQty: 100, cbmPerCtn: 0.040, moq: 5000, inr: 4.5, img: "areca-bowl.png", fallback: "arecaplate.png", desc: "Heat-pressed Areca bowl for curries, gravies, salads, and dessert service." },
+      "AN-RP-ARECA": { cat: "areca", name: "Areca Round Plate", size: "10\" / 25 cm dia", packQty: 50, cbmPerCtn: 0.032, moq: 5000, inr: 8.5, img: "areca-plate-round.png", fallback: "arecaplate.png", desc: "Classic round fallen-sheath dinner plate with natural woodgrain texture." },
+      "AN-SP-ARECA": { cat: "areca", name: "Areca Square Plate", size: "10\" / 25 × 25 cm", packQty: 50, cbmPerCtn: 0.034, moq: 5000, inr: 9.2, img: "areca-plate-square.png", fallback: "arecaplate.png", desc: "Square Areca palm plate for modern hospitality, catering, and retail packs." },
+      "AN-CP-4COMP": { cat: "areca", name: "Areca 4-Compartment Plate", size: "12\" / 30 × 30 cm", packQty: 50, cbmPerCtn: 0.045, moq: 3000, inr: 13.5, img: "areca-plate-4-compartment.png", fallback: "arecaplate.png", desc: "Four-section banquet plate keeping mains, sides, and accompaniments separated." },
+      "AN-PL-12IN": { cat: "areca", name: "Areca 12-Inch Plate", size: "12\" / 30 cm dia", packQty: 50, cbmPerCtn: 0.042, moq: 3000, inr: 12.0, img: "areca-plate-12inch.png", fallback: "arecaplate.png", desc: "Full-size 12-inch circular Areca platter for main courses and buffets." },
+      "BG-RP-10": { cat: "bagasse", name: "Bagasse Round Plate", size: "10\" / 26 cm dia", packQty: 50, cbmPerCtn: 0.030, moq: 10000, inr: 6.4, img: "bagasseplate.png", fallback: "arecaplate.png", desc: "Sugarcane bagasse fiber dinner plate." },
+      "BW-SET-16": { cat: "birchwood", name: "Birchwood Cutlery Set", size: "160 mm", packQty: 1000, cbmPerCtn: 0.028, moq: 20000, inr: 2.1, img: "birchwood.png", fallback: "arecaplate.png", desc: "Uncoated birchwood export cutlery." },
+      "CS-350": { cat: "coconutshell", name: "Coconut Shell Bowl", size: "12–13 cm", packQty: 20, cbmPerCtn: 0.035, moq: 1000, inr: 68.0, img: "coconutshell.png", fallback: "arecaplate.png", desc: "Hand-finished coconut shell bowl." },
+      "CP-12OZ": { cat: "cups", name: "Compostable Bio Cup", size: "350 ml", packQty: 500, cbmPerCtn: 0.055, moq: 10000, inr: 6.2, img: "cups.png", fallback: "arecaplate.png", desc: "Compostable beverage cup." },
+      "SL-RP-10": { cat: "salleaf", name: "Sal Leaf Plate", size: "10\" / 25 cm", packQty: 100, cbmPerCtn: 0.038, moq: 5000, inr: 6.0, img: "salleaf.png", fallback: "arecaplate.png", desc: "Natural forest Sal leaf dining plate." },
+      "BT-ADULT": { cat: "toothbrush", name: "Bamboo Toothbrush", size: "17.5 cm", packQty: 500, cbmPerCtn: 0.030, moq: 2000, inr: 16.0, img: "toothbrush.png", fallback: "arecaplate.png", desc: "Bamboo-handle toothbrush for export." }
     };
 
     const params = new URLSearchParams(location.search);
     let currentSku = SKU_DATA[params.get("sku")] ? params.get("sku") : "AN-RP-ARECA";
-    const activeCat = params.get("cat") || SKU_DATA[currentSku].cat;
+    const detailQtyInput = document.getElementById("detailQty");
 
-    function loadImgWithFallback(imgEl, primary, fallback) {
-      imgEl.onerror = () => {
-        imgEl.onerror = null;
-        imgEl.src = fallback;
-      };
-      imgEl.src = primary;
+    function fmtMoney(usd, cur) {
+      const val = usd * USD_TO[cur];
+      return cur === "INR" ? `₹${Math.round(val).toLocaleString()}` : `${SYM[cur]}${val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+    function fmtUnit(inr, cur) {
+      const val = (inr / USD_TO.INR) * USD_TO[cur];
+      return cur === "INR" ? `₹${val.toFixed(2)}` : `${SYM[cur]}${val.toFixed(2)}`;
+    }
+
+    function getCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; }
+    }
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      renderCart();
+    }
+
+    function updateLinePreview() {
+      const item = SKU_DATA[currentSku];
+      const qty = Math.max(item.moq, Number(detailQtyInput.value) || item.moq);
+      const cur = currencySelect.value;
+      const lineUsd = (item.inr / USD_TO.INR) * qty;
+      document.getElementById("linePreview").textContent = `Subtotal: ${fmtMoney(lineUsd, cur)}`;
+    }
+
+    function adjustDetailQty(delta) {
+      const item = SKU_DATA[currentSku];
+      detailQtyInput.value = Math.max(item.moq, (Number(detailQtyInput.value) || item.moq) + delta);
+      updateLinePreview();
+    }
+
+    function addCurrentToCart() {
+      const item = SKU_DATA[currentSku];
+      const qty = Math.max(item.moq, Number(detailQtyInput.value) || item.moq);
+      const cart = getCart();
+      const existing = cart.find((x) => x.sku === currentSku);
+      if (existing) existing.qty += qty;
+      else cart.push({ sku: currentSku, qty });
+      saveCart(cart);
+      openDrawer();
+    }
+
+    function updateCartQty(sku, qty) {
+      const item = SKU_DATA[sku];
+      const clean = Math.max(item.moq, Number(qty) || item.moq);
+      const cart = getCart();
+      const existing = cart.find((x) => x.sku === sku);
+      if (existing) { existing.qty = clean; saveCart(cart); }
+    }
+    function removeFromCart(sku) { saveCart(getCart().filter((x) => x.sku !== sku)); }
+    function clearCart() { saveCart([]); }
+
+    function estimateFreightUsd(totalCbm, mode, lane) {
+      if (totalCbm <= 0) return 0;
+      const seaRate = { uk: 120, us: 145, other: 160 }[lane] || 145;
+      const airRate = { uk: 620, us: 710, other: 750 }[lane] || 680;
+      return Math.max(mode === "air" ? 280 : 180, totalCbm * (mode === "air" ? airRate : seaRate));
+    }
+
+    function computeQuote() {
+      const cart = getCart();
+      const mode = document.getElementById("shipMode").value;
+      const lane = document.getElementById("shipLane").value;
+      let subtotalUsd = 0, totalCbm = 0, totalCartons = 0;
+      const lines = cart.map((entry) => {
+        const meta = SKU_DATA[entry.sku];
+        if (!meta) return null;
+        const lineUsd = (meta.inr / USD_TO.INR) * entry.qty;
+        const cartons = Math.ceil(entry.qty / meta.packQty);
+        const cbm = cartons * meta.cbmPerCtn;
+        subtotalUsd += lineUsd;
+        totalCartons += cartons;
+        totalCbm += cbm;
+        return { sku: entry.sku, ...meta, qty: entry.qty, lineUsd, cartons, cbm };
+      }).filter(Boolean);
+      const freightUsd = estimateFreightUsd(totalCbm, mode, lane);
+      return { lines, subtotalUsd, totalCartons, totalCbm, freightUsd, totalUsd: subtotalUsd + freightUsd, mode, lane };
+    }
+
+    function renderCart() {
+      const cur = currencySelect.value;
+      const q = computeQuote();
+      document.getElementById("cartBadge").textContent = q.lines.length;
+      const itemsEl = document.getElementById("cartItems");
+      if (!q.lines.length) {
+        itemsEl.innerHTML = `<p style="font-size:0.84rem;color:var(--text-muted);text-align:center;margin:24px 0;">Your RFQ cart is empty.</p>`;
+      } else {
+        itemsEl.innerHTML = q.lines.map((l) => `
+          <div class="cart-item">
+            <img src="${l.img}" alt="${l.name}" onerror="this.onerror=null;this.src='${l.fallback}';" />
+            <div>
+              <div class="cart-item-title">${l.name}</div>
+              <div class="cart-item-sub">${l.sku} • ${l.cartons} ctns (${l.cbm.toFixed(2)} CBM)</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+                <input type="number" class="qty-input" style="width:74px;" min="${l.moq}" step="500" value="${l.qty}" onchange="updateCartQty('${l.sku}', this.value)" />
+                <button type="button" class="remove-btn" onclick="removeFromCart('${l.sku}')">Remove</button>
+              </div>
+            </div>
+            <div class="cart-item-price">${fmtMoney(l.lineUsd, cur)}</div>
+          </div>
+        `).join("");
+      }
+      document.getElementById("cartTotals").innerHTML = `
+        <div><span>SKUs Subtotal</span><strong>${fmtMoney(q.subtotalUsd, cur)}</strong></div>
+        <div><span>Volume (${q.totalCartons} ctns)</span><strong>${q.totalCbm.toFixed(2)} CBM</strong></div>
+        <div><span>Est. ${q.mode === "air" ? "Air" : "Sea"} Freight</span><strong>${fmtMoney(q.freightUsd, cur)}</strong></div>
+        <div class="grand"><span>Est. Total</span><span>${fmtMoney(q.totalUsd, cur)}</span></div>
+      `;
+    }
+
+    function buildRfqMessage() {
+      const cur = currencySelect.value;
+      const q = computeQuote();
+      if (!q.lines.length) return `Hi AyushNexus, I'd like a quote for ${SKU_DATA[currentSku].name} (${currentSku}).`;
+      const laneLabel = { uk: "London, UK", us: "New York, US", other: "Other Port" }[q.lane];
+      const itemLines = q.lines.map((l) => `- ${l.sku} | ${l.name}: ${l.qty.toLocaleString()} pcs (${l.cartons} ctns) = ${fmtMoney(l.lineUsd, cur)}`).join("\n");
+      return `Hi AyushNexus,\nPlease share a formal quotation for:\n\n${itemLines}\n\nSKU Subtotal: ${fmtMoney(q.subtotalUsd, cur)}\nEst. ${q.mode.toUpperCase()} Freight (${laneLabel}, ${q.totalCbm.toFixed(2)} CBM): ${fmtMoney(q.freightUsd, cur)}\nEst. Total: ${fmtMoney(q.totalUsd, cur)}`;
+    }
+    function sendCartWhatsApp() {
+      window.open(`https://wa.me/919035619018?text=${encodeURIComponent(buildRfqMessage())}`, "_blank");
+    }
+    function sendCartEmail(e) {
+      e.preventDefault();
+      window.location.href = `mailto:info@ayushnexus.com?subject=${encodeURIComponent("AyushNexus B2B RFQ Cart Quotation")}&body=${encodeURIComponent(buildRfqMessage())}`;
     }
 
     function renderDetail() {
       const item = SKU_DATA[currentSku];
+      const cur = currencySelect.value;
       document.getElementById("skuCode").textContent = `${currentSku} • ${item.cat.toUpperCase()}`;
-      document.getElementById("skuTitle").textContent = item.title;
+      document.getElementById("skuTitle").textContent = item.name;
       document.getElementById("skuDesc").textContent = item.desc;
 
       const mainImg = document.getElementById("mainImg");
-      loadImgWithFallback(mainImg, item.img, item.fallback);
+      mainImg.onerror = () => { mainImg.onerror = null; mainImg.src = item.fallback; };
+      mainImg.src = item.img;
 
-      const siblings = Object.entries(SKU_DATA).filter(([, v]) => v.cat === activeCat);
+      detailQtyInput.min = item.moq;
+      detailQtyInput.value = item.moq;
+      updateLinePreview();
+
+      const siblings = Object.entries(SKU_DATA).filter(([, v]) => v.cat === item.cat);
       document.getElementById("sizePills").innerHTML = siblings.map(([code, v]) =>
-        `<button type="button" class="pill ${code === currentSku ? "active" : ""}" onclick="selectSku('${code}')">${v.title}</button>`
+        `<button type="button" class="pill ${code === currentSku ? "active" : ""}" onclick="selectSku('${code}')">${v.name}</button>`
       ).join("");
-
       document.getElementById("thumbStrip").innerHTML = siblings.map(([code, v]) =>
-        `<img src="${v.img}" alt="${v.title}" class="${code === currentSku ? "active" : ""}" onclick="selectSku('${code}')" onerror="this.onerror=null;this.src='${v.fallback}';" />`
+        `<img src="${v.img}" alt="${v.name}" class="${code === currentSku ? "active" : ""}" onclick="selectSku('${code}')" onerror="this.onerror=null;this.src='${v.fallback}';" />`
       ).join("");
 
       document.getElementById("specGrid").innerHTML = `
         <div class="spec-box"><strong>Dimensions</strong>${item.size}</div>
-        <div class="spec-box"><strong>Carton Pack</strong>${item.pack}</div>
-        <div class="spec-box"><strong>Wholesale MOQ</strong>${item.moq}</div>
-        <div class="spec-box"><strong>Compliance</strong>ISO 9001 • FDA • SGS</div>
+        <div class="spec-box"><strong>Carton Pack</strong>${item.packQty} pcs / ctn</div>
+        <div class="spec-box"><strong>Unit Price</strong>${fmtUnit(item.inr, cur)} / pc</div>
+        <div class="spec-box"><strong>Wholesale MOQ</strong>${item.moq.toLocaleString()} pcs</div>
       `;
     }
 
@@ -199,13 +437,21 @@
       renderDetail();
     }
 
-    function requestWhatsApp() {
-      const item = SKU_DATA[currentSku];
-      const msg = `Hi AyushNexus, I'd like export pricing for ${item.title} (${currentSku}, ${item.size}).`;
-      window.open(`https://wa.me/919035619018?text=${encodeURIComponent(msg)}`, "_blank");
-    }
+    const drawer = document.getElementById("cartDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    function openDrawer() { drawer.classList.add("open"); backdrop.classList.add("open"); }
+    function closeDrawer() { drawer.classList.remove("open"); backdrop.classList.remove("open"); }
+    document.getElementById("openCartBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeCartBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+
+    detailQtyInput.addEventListener("input", updateLinePreview);
+    document.getElementById("shipMode").addEventListener("change", renderCart);
+    document.getElementById("shipLane").addEventListener("change", renderCart);
+    currencySelect.addEventListener("change", () => { renderDetail(); renderCart(); });
 
     renderDetail();
+    renderCart();
   </script>
 </body>
 </html>
