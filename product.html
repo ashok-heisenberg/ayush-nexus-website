@@ -3,217 +3,269 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AyushNexus | Product Details</title>
+  <meta name="description" content="AyushNexus Private Limited – Biodegradable export catalog by category, shape, and size." />
+  <title>AyushNexus | Category Catalog</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root, :root[data-theme="light"] {
-      --bg: #F6F0F8;
-      --surface: #FFFFFF;
-      --subtle: #EFE7F3;
-      --text: #261230;
-      --muted: #655970;
-      --purple: #3B1E48;
-      --gold: #9E7934;
-      --gold-bright: #C5A059;
-      --border: rgba(158, 121, 52, 0.38);
+      --bg-page: #F6F0F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFE7F3;
+      --bg-card-hover: #FFFDF8;
+      --text-primary: #261230;
+      --text-body: #3A3142;
+      --text-muted: #655970;
+      --accent-purple: #3B1E48;
+      --accent-purple-contrast: #FFFFFF;
+      --accent-gold: #9E7934;
+      --accent-gold-bright: #C5A059;
+      --border-subtle: rgba(59, 30, 72, 0.14);
+      --border-gold: rgba(158, 121, 52, 0.42);
+      --shadow-surface: 0 20px 55px rgba(38, 18, 48, 0.08);
     }
     :root[data-theme="dark"] {
-      --bg: #0F0814;
-      --surface: #1B1022;
-      --subtle: #261630;
-      --text: #F7F0FA;
-      --muted: #B2A2BE;
-      --purple: #D4B26E;
-      --gold: #D4B26E;
-      --gold-bright: #E2C587;
-      --border: rgba(212, 178, 110, 0.38);
+      --bg-page: #0F0814;
+      --bg-surface: #1B1022;
+      --bg-subtle: #261630;
+      --bg-card-hover: #301C3D;
+      --text-primary: #F7F0FA;
+      --text-body: #DFD5E6;
+      --text-muted: #B2A2BE;
+      --accent-purple: #D4B26E;
+      --accent-purple-contrast: #160C1C;
+      --accent-gold: #D4B26E;
+      --accent-gold-bright: #E2C587;
+      --border-subtle: rgba(212, 178, 110, 0.22);
+      --border-gold: rgba(212, 178, 110, 0.45);
+      --shadow-surface: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.65;
+    }
     header {
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 5%; background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-gold);
+      position: sticky; top: 0; z-index: 1000; gap: 14px; flex-wrap: wrap;
     }
-    header a { text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; }
-    .brand-cluster { display: flex; align-items: center; gap: 12px; text-decoration: none; text-transform: none; letter-spacing: normal; }
-    .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.95rem; font-weight: 700; line-height: 1; text-transform: none; letter-spacing: normal; }
-    .header-logo { height: 60px; width: auto; object-fit: contain; border-radius: 6px; }
-    .brand-sub { font-family: 'Montserrat', sans-serif; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 3px; color: var(--gold); font-weight: 700; }
-    .nav-right { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .brand-cluster { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .header-logo { height: 50px; width: auto; object-fit: contain; border-radius: 6px; }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; color: var(--text-primary); line-height: 1; }
+    .brand-sub { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-gold); font-weight: 700; }
+    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--text-primary); text-decoration: none; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
     .ctrl {
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--subtle); color: var(--text); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-gold);
+      background: var(--bg-subtle); color: var(--text-primary); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
     }
-    .wrap { max-width: 1120px; margin: 32px auto; padding: 0 20px; }
+    .wrap { max-width: 1180px; margin: 28px auto; padding: 0 20px 60px; }
     .hero {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 28px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center;
+      background: linear-gradient(135deg, #271131 0%, #462256 100%);
+      color: #FFF; border-radius: 20px; padding: 36px 40px;
+      border: 1px solid var(--border-gold); box-shadow: var(--shadow-surface);
+      margin-bottom: 26px;
     }
-    .hero img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
-    .eyebrow { color: var(--gold); font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
-    h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; margin: 6px 0 10px; line-height: 1.08; }
-    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
-    .variants { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.1rem, 3.8vw, 3.1rem); margin: 8px 0; line-height: 1.08; }
+    .hero p { margin: 0; color: #EAE0F2; max-width: 720px; font-size: 0.92rem; }
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; align-items: center;
+    }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-gold);
+      background: var(--bg-surface); color: var(--text-primary); text-decoration: none;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--accent-purple); color: var(--accent-purple-contrast); border-color: var(--accent-purple); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 20px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      background: var(--bg-surface); border: 1px solid var(--border-gold); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-surface);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin: 0; }
-    .spec-line { font-size: 0.8rem; color: var(--muted); }
-    .price { font-size: 1.05rem; font-weight: 800; color: var(--purple); }
-    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .btn {
-      padding: 10px 16px; border-radius: 999px; border: none; background: var(--purple);
-      color: #FFF; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; cursor: pointer; text-decoration: none;
+    .card:hover { transform: translateY(-3px); background: var(--bg-card-hover); }
+    .card img { width: 100%; height: 210px; object-fit: cover; display: block; border-bottom: 1px solid var(--border-subtle); }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .sku-tag { font-size: 0.68rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent-gold); }
+    .card h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--text-primary); line-height: 1.15; }
+    .meta { font-size: 0.8rem; color: var(--text-muted); display: grid; gap: 4px; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+    .price { font-weight: 800; color: var(--accent-purple); font-size: 0.9rem; }
+    .btn-gold {
+      padding: 9px 16px; border-radius: 999px; background: var(--accent-gold-bright);
+      color: #160C1C; text-decoration: none; font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
     }
-    :root[data-theme="dark"] .btn { color: #160C1C; }
-    .btn-gold { background: var(--gold-bright); color: #160C1C; }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .hero { padding: 26px 20px; } }
   </style>
 </head>
 <body>
   <header>
     <a href="index.html" class="brand-cluster">
-      <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" />
+      <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" onerror="this.src='eco-hero.png'" />
       <div>
-        <div class="brand" style="line-height:1;">AyushNexus</div>
+        <div class="brand-title">AyushNexus</div>
         <div class="brand-sub">Earth-First Exports</div>
       </div>
     </a>
-    <div class="nav-right">
-      <a href="index.html#products">← Back to Categories</a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="interactive.html">Interactive Setup</a>
+      <a href="index.html#contact">RFQ</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center;">
       <button id="themeToggle" type="button" class="ctrl">Dark Mode</button>
+      <select id="currencySelect" class="ctrl" aria-label="Currency">
+        <option value="USD" selected>USD ($)</option>
+        <option value="GBP">GBP (£)</option>
+        <option value="INR">INR (₹)</option>
+      </select>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="hero" id="hero"></div>
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;margin:32px 0 8px;">Available Shapes, Sizes &amp; Quantities</h2>
-    <div class="variants" id="variants"></div>
+    <div class="hero">
+      <div class="sku-tag" id="heroEyebrow">Export Catalog</div>
+      <h1 id="heroTitle">Biodegradable Tableware SKUs</h1>
+      <p id="heroDesc">Each size and shape uses its dedicated repo asset where available, with automatic fallback to the category master shot.</p>
+    </div>
+
+    <div class="filter-bar" id="categoryTabs"></div>
+    <div class="grid" id="skuList"></div>
   </main>
 
   <script>
-    const root = document.documentElement;
+    const THEME_KEY = "ayushnexus_theme";
+    const rootEl = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
-    function setTheme(t) {
-      root.setAttribute("data-theme", t);
-      localStorage.setItem("ayushnexus_theme", t);
+    function applyTheme(t) {
+      rootEl.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
       themeToggle.textContent = t === "dark" ? "Light Mode" : "Dark Mode";
     }
-    setTheme(localStorage.getItem("ayushnexus_theme") || "light");
-    themeToggle.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
-    const CATALOG = {
-      areca: {
-        title: "Areca Palm Leaf Tableware",
-        img: "areca-sizes.png",
-        leadTime: "12–18 days",
-        desc: "100% natural fallen palm sheath plates, bowls, and compartment trays.",
+    const USD_TO = { USD: 1, GBP: 0.79, INR: 84 };
+    const SYM = { USD: "$", GBP: "£", INR: "₹" };
+    const currencySelect = document.getElementById("currencySelect");
+
+    // Map each SKU to its actual size-specific file in your repo root; fallback handles any un-uploaded size file.
+    const CATALOG = [
+      {
+        cat: "areca", label: "Areca Palm Leaf",
         items: [
-          { code: "AN-RP-10", name: "10-Inch Round Plates", size: "25 cm dia", pcs: "200 pcs/ctn", moq: 25, price: "₹11.50 / pc" },
-          { code: "AN-SP-10", name: "10-Inch Square Plates", size: "25×25 cm", pcs: "200 pcs/ctn", moq: 25, price: "₹13.00 / pc" },
-          { code: "AN-RP-12", name: "12-Inch Round Plates", size: "30 cm dia", pcs: "150 pcs/ctn", moq: 20, price: "₹15.50 / pc" },
-          { code: "AN-SP-12", name: "12-Inch Square Plates", size: "30×30 cm", pcs: "150 pcs/ctn", moq: 20, price: "₹17.00 / pc" },
-          { code: "AN-BW-06", name: "6-Inch Bowls", size: "15 cm (~400ml)", pcs: "400 pcs/ctn", moq: 25, price: "₹7.20 / pc" },
-          { code: "AN-BW-04", name: "4-Inch Bowls", size: "10 cm (~150ml)", pcs: "600 pcs/ctn", moq: 30, price: "₹4.50 / pc" },
-          { code: "AN-CP-12-4", name: "12-Inch 4-Compartment Plates", size: "30×30 cm", pcs: "150 pcs/ctn", moq: 20, price: "₹18.50 / pc" }
+          { sku: "AN-BW-04", name: '4" Round Bowl', size: "10 cm • ~150 ml", pack: "100 / ctn", inr: 3.2, img: "areca-bowl-4in.png", fallback: "arecaplate.png" },
+          { sku: "AN-BW-06", name: '6" Deep Bowl', size: "15 cm • ~400 ml", pack: "100 / ctn", inr: 4.5, img: "areca-bowl-6in.png", fallback: "arecaplate.png" },
+          { sku: "AN-RP-10", name: '10" Round Plate', size: "25 cm dia", pack: "50 / ctn", inr: 8.5, img: "areca-round-10in.png", fallback: "arecaplate.png" },
+          { sku: "AN-SP-10", name: '10" Square Plate', size: "25 × 25 cm", pack: "50 / ctn", inr: 9.2, img: "areca-square-10in.png", fallback: "arecaplate.png" },
+          { sku: "AN-CP-12-4", name: '12" 4-Compartment', size: "30 × 30 cm", pack: "50 / ctn", inr: 13.5, img: "areca-comp-12in.png", fallback: "areca-sizes.png" }
         ]
       },
-      bagasse: {
-        title: "Bagasse Sugarcane Tableware",
-        img: "bagasse-sizes.png",
-        leadTime: "7–12 days",
-        desc: "Compostable sugarcane pulp plates and foodservice containers.",
+      {
+        cat: "bagasse", label: "Bagasse Tableware",
         items: [
-          { code: "BG-RP-09", name: "9-Inch Round Plate", size: "23 cm dia", pcs: "500 pcs/ctn", moq: 20, price: "Quote on RFQ" },
-          { code: "BG-RP-10", name: "10-Inch 3-Compartment Plate", size: "25 cm dia", pcs: "500 pcs/ctn", moq: 20, price: "Quote on RFQ" }
+          { sku: "BG-RP-07", name: '7" Round Plate', size: "18 cm dia", pack: "100 / ctn", inr: 4.2, img: "bagasse-round-7in.png", fallback: "bagasseplate.png" },
+          { sku: "BG-RP-10", name: '10" Round Plate', size: "26 cm dia", pack: "50 / ctn", inr: 6.4, img: "bagasse-round-10in.png", fallback: "bagasseplate.png" },
+          { sku: "BG-CP-12-4", name: '12" 4-Compartment', size: "30 cm", pack: "50 / ctn", inr: 9.8, img: "bagasse-comp-12in.png", fallback: "bagasseplate.png" }
         ]
       },
-      birchwood: {
-        title: "Birchwood Cutlery",
-        img: "birchwood.png",
-        leadTime: "10–14 days",
-        desc: "Smooth, splinter-free wooden spoons, forks, knives, and sporks.",
+      {
+        cat: "birchwood", label: "Birchwood Cutlery",
         items: [
-          { code: "BW-SPN-16", name: "Wooden Spoon", size: "16 cm", pcs: "1000 pcs/ctn", moq: 20, price: "Quote on RFQ" },
-          { code: "BW-FRK-16", name: "Wooden Fork", size: "16 cm", pcs: "1000 pcs/ctn", moq: 20, price: "Quote on RFQ" },
-          { code: "BW-KNF-16", name: "Wooden Knife", size: "16 cm", pcs: "1000 pcs/ctn", moq: 20, price: "Quote on RFQ" }
+          { sku: "BW-SPN-16", name: "16 cm Spoon", size: "160 mm", pack: "1000 / ctn", inr: 2.1, img: "birchwood-spoon.png", fallback: "birchwood.png" },
+          { sku: "BW-FRK-16", name: "16 cm Fork", size: "160 mm", pack: "1000 / ctn", inr: 2.1, img: "birchwood-fork.png", fallback: "birchwood.png" },
+          { sku: "BW-KNF-16", name: "16.5 cm Knife", size: "165 mm", pack: "1000 / ctn", inr: 2.2, img: "birchwood-knife.png", fallback: "birchwood.png" }
         ]
       },
-      coconutshell: {
-        title: "Coconut Shell Bowls",
-        img: "coconutshell.png",
-        leadTime: "18–25 days",
-        desc: "Handcrafted reusable coconut shell bowls in full polish and matt finishes.",
+      {
+        cat: "coconutshell", label: "Coconut Shell Bowls",
         items: [
-          { code: "CS-150", name: "150 ml Ice Cream / Dessert Cup", size: "150 ml", pcs: "50 pcs/ctn", moq: 10, price: "Quote on RFQ" },
-          { code: "CS-350", name: "300–350 ml Soup Bowl", size: "350 ml", pcs: "40 pcs/ctn", moq: 10, price: "Quote on RFQ" },
-          { code: "CS-500", name: "450–500 ml Serving Bowl", size: "500 ml", pcs: "30 pcs/ctn", moq: 10, price: "Quote on RFQ" }
+          { sku: "CS-150", name: "150 ml Tasting Cup", size: "8–9 cm", pack: "50 / ctn", inr: 45, img: "coconut-150ml.png", fallback: "coconutshell.png" },
+          { sku: "CS-350", name: "350 ml Salad Bowl", size: "12–13 cm", pack: "20 / ctn", inr: 68, img: "coconut-350ml.png", fallback: "coconutshell.png" },
+          { sku: "CS-500", name: "500 ml Grain Bowl", size: "14–15 cm", pack: "20 / ctn", inr: 82, img: "coconut-500ml.png", fallback: "coconutshell.png" }
         ]
       },
-      cups: {
-        title: "Compostable Bio Cups",
-        img: "cups.png",
-        leadTime: "12–16 days",
-        desc: "Ripple-wall and single-wall coffee cups with compostable lining.",
+      {
+        cat: "cups", label: "Compostable Bio Cups",
         items: [
-          { code: "CP-08OZ", name: "8 oz Coffee Cup", size: "240 ml", pcs: "500 pcs/ctn", moq: 20, price: "Quote on RFQ" },
-          { code: "CP-12OZ", name: "12 oz Ripple Cup", size: "350 ml", pcs: "500 pcs/ctn", moq: 20, price: "Quote on RFQ" }
+          { sku: "CP-08OZ", name: "8 oz Hot Cup", size: "240 ml", pack: "500 / ctn", inr: 4.8, img: "cup-8oz.png", fallback: "cups.png" },
+          { sku: "CP-12OZ", name: "12 oz Ripple Cup", size: "350 ml", pack: "500 / ctn", inr: 6.2, img: "cup-12oz.png", fallback: "cups.png" }
         ]
       },
-      salleaf: {
-        title: "Sal Leaf Tableware",
-        img: "salleaf.png",
-        leadTime: "20–25 days",
-        desc: "Traditional hand-stitched Sal leaf plates and bowls.",
+      {
+        cat: "salleaf", label: "Sal Leaf Tableware",
         items: [
-          { code: "SL-RP-10", name: "10-Inch Round Sal Plate", size: "25 cm dia", pcs: "500 pcs/ctn", moq: 20, price: "Quote on RFQ" },
-          { code: "SL-RP-12", name: "12-Inch Round Sal Plate", size: "30 cm dia", pcs: "400 pcs/ctn", moq: 20, price: "Quote on RFQ" }
+          { sku: "SL-BW-05", name: '5" Dona Bowl', size: "13 cm", pack: "500 / ctn", inr: 4.0, img: "salleaf-bowl.png", fallback: "salleaf.png" },
+          { sku: "SL-RP-10", name: '10" Round Plate', size: "25 cm", pack: "100 / ctn", inr: 6.0, img: "salleaf-plate.png", fallback: "salleaf.png" }
         ]
       },
-      toothbrush: {
-        title: "Bamboo Toothbrushes",
-        img: "toothbrush.png",
-        leadTime: "15–20 days",
-        desc: "Ergonomic bamboo handle toothbrushes with soft / charcoal bristles.",
+      {
+        cat: "toothbrush", label: "Bamboo Toothbrushes",
         items: [
-          { code: "BT-ADULT", name: "Adult Flat / C-Curve Brush", size: "19 cm", pcs: "500 pcs/ctn", moq: 5, price: "Quote on RFQ" },
-          { code: "BT-KIDS", name: "Kids Soft Bristle Brush", size: "14.5 cm", pcs: "500 pcs/ctn", moq: 5, price: "Quote on RFQ" }
+          { sku: "BT-KIDS", name: "Kids Brush", size: "14.5 cm", pack: "500 / ctn", inr: 14, img: "brush-kids.png", fallback: "toothbrush.png" },
+          { sku: "BT-ADULT", name: "Adult Flat Brush", size: "17.5 cm", pack: "500 / ctn", inr: 16, img: "brush-adult.png", fallback: "toothbrush.png" }
         ]
       }
-    };
+    ];
 
-    const catKey = new URLSearchParams(location.search).get("cat") || "areca";
-    const cat = CATALOG[catKey] || CATALOG.areca;
-    document.title = `AyushNexus | ${cat.title}`;
+    const params = new URLSearchParams(location.search);
+    let activeCat = params.get("cat") || "all";
 
-    document.getElementById("hero").innerHTML = `
-      <img src="${cat.img}" alt="${cat.title}" />
-      <div>
-        <div class="eyebrow">Wholesale Export Category</div>
-        <h1>${cat.title}</h1>
-        <p class="meta">${cat.desc}</p>
-        <p class="meta"><strong>Mfg. Lead Time:</strong> ${cat.leadTime} &nbsp;|&nbsp; <strong>Incoterms:</strong> FOB, CIF, DAP, DDP</p>
-        <a class="btn btn-gold" href="detail.html?sku=${cat.items[0].code}">Open CBM &amp; Freight Calculator →</a>
-      </div>
-    `;
+    function fmtPrice(inr, cur) {
+      const val = (inr / USD_TO.INR) * USD_TO[cur];
+      return cur === "INR" ? `₹${val.toFixed(2)}` : `${SYM[cur]}${val.toFixed(2)}`;
+    }
 
-    document.getElementById("variants").innerHTML = cat.items.map((item) => `
-      <div class="card">
-        <div>
-          <div class="eyebrow">${item.code}</div>
-          <h3>${item.name}</h3>
-          <div class="spec-line">Size / Shape: <strong>${item.size}</strong></div>
-          <div class="spec-line">Pack Qty: <strong>${item.pcs}</strong></div>
-          <div class="spec-line">MOQ: <strong>${item.moq} cartons</strong></div>
-          <div class="price" style="margin-top:8px;">${item.priceText || item.price}</div>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-gold" href="detail.html?sku=${item.code}">CBM, Freight &amp; Quote →</a>
-        </div>
-      </div>
-    `).join("");
+    function render() {
+      const cur = currencySelect.value;
+      const tabs = document.getElementById("categoryTabs");
+      const allTab = `<button class="chip ${activeCat === "all" ? "active" : ""}" onclick="pickCat('all')">All Categories</button>`;
+      tabs.innerHTML = allTab + CATALOG.map((c) =>
+        `<button class="chip ${activeCat === c.cat ? "active" : ""}" onclick="pickCat('${c.cat}')">${c.label}</button>`
+      ).join("");
+
+      const groups = activeCat === "all" ? CATALOG : CATALOG.filter((c) => c.cat === activeCat);
+      const currentGroup = groups[0];
+      document.getElementById("heroEyebrow").textContent = activeCat === "all" ? "Full Export Range" : currentGroup.label;
+      document.getElementById("heroTitle").textContent = activeCat === "all" ? "All Biodegradable SKUs" : `${currentGroup.label} — Sizes & SKUs`;
+
+      const cards = groups.flatMap((g) => g.items.map((it) => `
+        <article class="card">
+          <img src="${it.img}" alt="${it.name}" onerror="this.onerror=null;this.src='${it.fallback}';" />
+          <div class="card-body">
+            <div class="sku-tag">${it.sku} • ${g.label}</div>
+            <h3>${it.name}</h3>
+            <div class="meta">
+              <div>Size: <b>${it.size}</b></div>
+              <div>Packing: <b>${it.pack}</b></div>
+            </div>
+            <div class="price-row">
+              <span class="price">From ${fmtPrice(it.inr, cur)} / pc</span>
+              <a class="btn-gold" href="detail.html?sku=${encodeURIComponent(it.sku)}&cat=${encodeURIComponent(g.cat)}">Specs &amp; RFQ →</a>
+            </div>
+          </div>
+        </article>
+      `));
+      document.getElementById("skuList").innerHTML = cards.join("");
+    }
+
+    function pickCat(cat) {
+      activeCat = cat;
+      const url = new URL(location.href);
+      if (cat === "all") url.searchParams.delete("cat");
+      else url.searchParams.set("cat", cat);
+      history.replaceState(null, "", url);
+      render();
+    }
+
+    currencySelect.addEventListener("change", render);
+    render();
   </script>
 </body>
 </html>
