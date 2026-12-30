@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AyushNexus | Interactive Export Playground</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root, :root[data-theme="light"] {
+      --bg-page: #F6F0F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFE7F3;
+      --text-primary: #261230;
+      --text-body: #3A3142;
+      --text-muted: #655970;
+      --accent-purple: #3B1E48;
+      --accent-purple-contrast: #FFFFFF;
+      --accent-gold: #9E7934;
+      --accent-gold-bright: #C5A059;
+      --border-subtle: rgba(59, 30, 72, 0.14);
+      --border-gold: rgba(158, 121, 52, 0.42);
+      --shadow-surface: 0 20px 55px rgba(38, 18, 48, 0.08);
+    }
+    :root[data-theme="dark"] {
+      --bg-page: #0F0814;
+      --bg-surface: #1B1022;
+      --bg-subtle: #261630;
+      --text-primary: #F7F0FA;
+      --text-body: #DFD5E6;
+      --text-muted: #B2A2BE;
+      --accent-purple: #D4B26E;
+      --accent-purple-contrast: #160C1C;
+      --accent-gold: #D4B26E;
+      --accent-gold-bright: #E2C587;
+      --border-subtle: rgba(212, 178, 110, 0.22);
+      --border-gold: rgba(212, 178, 110, 0.45);
+      --shadow-surface: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 5%; background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-gold);
+      position: sticky; top: 0; z-index: 1000; gap: 14px; flex-wrap: wrap;
+    }
+    .brand-cluster { display: flex; align-items: center; gap: 12px; text-decoration: none; text-transform: none; letter-spacing: normal; }
+    .header-logo { height: 50px; width: auto; object-fit: contain; border-radius: 6px; }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; color: var(--text-primary); line-height: 1; text-transform: none; letter-spacing: normal; }
+    .brand-sub { font-family: 'Montserrat', sans-serif; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-gold); font-weight: 700; }
+    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--text-primary); text-decoration: none; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .nav-links a:hover { color: var(--accent-gold-bright); }
+    .ctrl {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-gold);
+      background: var(--bg-subtle); color: var(--text-primary); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .wrap { max-width: 1180px; margin: 28px auto; padding: 0 20px 60px; display: grid; gap: 28px; }
+    .hero-banner {
+      background: linear-gradient(135deg, #271131 0%, #462256 100%);
+      color: #FFF; border-radius: 20px; padding: 40px 44px;
+      border: 1px solid var(--border-gold); box-shadow: var(--shadow-surface);
+      display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    }
+    .hero-banner h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.6vw, 3.1rem); margin: 8px 0; line-height: 1.08; }
+    .hero-banner p { margin: 0; color: #EAE0F2; max-width: 640px; font-size: 0.94rem; }
+    .eyebrow {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid rgba(212, 178, 110, 0.55); background: rgba(212, 178, 110, 0.16);
+      color: #F4DEAE; font-size: 0.68rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase;
+    }
+    .card-sec {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: 18px; padding: 36px; box-shadow: var(--shadow-surface);
+    }
+    .card-sec h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.7rem, 2.6vw, 2.3rem); color: var(--text-primary); margin: 0 0 6px; }
+    .sec-desc { color: var(--text-muted); font-size: 0.88rem; margin: 0 0 22px; }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
+    .btn {
+      padding: 10px 18px; border-radius: 999px; border: none; font-family: inherit;
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-gold { background: var(--accent-gold-bright); color: #160C1C; }
+    .btn-purple { background: var(--accent-purple); color: var(--accent-purple-contrast); }
+    .btn-soft { background: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border-gold); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-gold);
+      background: var(--bg-subtle); color: var(--text-primary); font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--accent-purple); color: var(--accent-purple-contrast); border-color: var(--accent-purple); }
+
+    /* 1. Build Your Table */
+    .table-mat {
+      background: #2C1A12; border: 2px solid var(--border-gold); border-radius: 16px;
+      min-height: 240px; padding: 20px; display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: center; position: relative;
+    }
+    .placed-item {
+      background: rgba(244, 222, 174, 0.14); border: 1px solid rgba(244, 222, 174, 0.5);
+      color: #F7F0FA; border-radius: 999px; padding: 10px 16px; font-size: 0.78rem; font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .placed-item button { background: none; border: none; color: #F4DEAE; cursor: pointer; font-weight: 900; }
+    .summary-box {
+      background: var(--bg-subtle); border: 1px solid var(--border-gold); border-radius: 14px; padding: 20px; display: grid; gap: 12px;
+    }
+
+    /* 2. Grain & Gravy Test */
+    .plate-preview {
+      border-radius: 16px; border: 1px solid var(--border-gold); min-height: 240px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px; text-align: center; transition: all 0.35s ease; position: relative; overflow: hidden;
+    }
+    .plate-circle {
+      width: 170px; height: 170px; border-radius: 50%;
+      box-shadow: inset 0 6px 18px rgba(0,0,0,0.22), 0 12px 28px rgba(0,0,0,0.2);
+      display: grid; place-items: center; font-weight: 800; font-size: 0.78rem; transition: all 0.35s ease;
+    }
+    .gravy-blob {
+      width: 78px; height: 78px; border-radius: 44% 56% 52% 48%;
+      background: radial-gradient(circle at 35% 35%, #E07A2B, #9A3B12);
+      color: #FFF; font-size: 0.65rem; display: grid; place-items: center;
+      opacity: 0; transform: scale(0.4); transition: all 0.35s ease;
+    }
+    .gravy-blob.show { opacity: 1; transform: scale(1); }
+
+    /* 3. Plastic Offset & Compost */
+    .receipt {
+      background: #FFFDF8; color: #261230; border: 2px dashed var(--accent-gold);
+      border-radius: 14px; padding: 22px; font-family: 'Courier New', monospace; font-size: 0.86rem;
+    }
+    .receipt h3 { font-family: 'Cormorant Garamond', serif; margin: 0 0 8px; font-size: 1.5rem; text-align: center; }
+    .receipt-line { display: flex; justify-content: space-between; border-bottom: 1px dotted #C5A059; padding: 6px 0; }
+    .compost-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .compost-item {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .dissolve-plate {
+      width: 72px; height: 72px; border-radius: 50%; margin: 8px auto;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.68rem; transition: all 0.25s ease;
+    }
+
+    /* 4. Container Tetris */
+    .container-box {
+      border: 2px solid var(--border-gold); border-radius: 14px; background: var(--bg-subtle);
+      padding: 16px; min-height: 180px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start;
+    }
+    .carton-tile {
+      padding: 6px 10px; border-radius: 6px; font-size: 0.66rem; font-weight: 800; color: #FFF;
+    }
+    .fill-bar-bg {
+      height: 16px; border-radius: 999px; background: var(--border-subtle); overflow: hidden; margin: 12px 0 6px;
+    }
+    .fill-bar-inner {
+      height: 100%; background: linear-gradient(90deg, var(--accent-purple), var(--accent-gold-bright)); transition: width 0.25s ease;
+    }
+
+    /* 5. Sample Kit */
+    .kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kit-item {
+      padding: 14px; border-radius: 12px; border: 1px solid var(--border-gold);
+      background: var(--bg-subtle); cursor: pointer; text-align: left; color: var(--text-primary); font-family: inherit;
+    }
+    .kit-item.selected { background: var(--accent-purple); color: var(--accent-purple-contrast); border-color: var(--accent-purple); }
+    .kit-item strong { display: block; font-size: 0.82rem; }
+    .kit-item span { font-size: 0.72rem; opacity: 0.82; }
+
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .card-sec { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand-cluster">
+      <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" />
+      <div>
+        <div class="brand-title">AyushNexus</div>
+        <div class="brand-sub">Earth-First Exports</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#table-sandbox">Table Builder</a>
+      <a href="#grain-lab">Grain Test</a>
+      <a href="#offset-calc">Impact Receipt</a>
+      <a href="#container-tetris">Container Packer</a>
+      <a href="#sample-kit">Sample Kit</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a href="index.html" class="ctrl" style="text-decoration:none;">← Back Home</a>
+      <button id="themeToggle" type="button" class="ctrl">Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-banner">
+      <div>
+        <span class="eyebrow">Interactive B2B Export Playground</span>
+        <h1>Play, test &amp; pack your tableware shipment.</h1>
+        <p>No boring forms—build a meal setup, inspect natural palm grain, calculate plastic avoided, stack a 20ft/40ft container, or tap together a 5-piece courier sample kit.</p>
+      </div>
+      <a href="#sample-kit" class="btn btn-gold">Build 5-Piece Sample Kit →</a>
+    </div>
+
+    <!-- 1. Build Your Table -->
+    <section id="table-sandbox">
+      <h2>1. Build Your Table Setup</h2>
+      <p class="sec-desc">Pick an event preset or click pieces below to arrange your meal setup and send the exact SKU list via WhatsApp.</p>
+      <div class="chip-row">
+        <button class="chip" onclick="loadPreset('gala')">Preset: 3-Course Gala</button>
+        <button class="chip" onclick="loadPreset('thali')">Preset: Thali / Platter</button>
+        <button class="chip" onclick="loadPreset('street')">Preset: Tasting / Street Food</button>
+        <button class="chip" onclick="clearTable()">Clear Table</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="chip-row">
+            <button class="btn btn-soft" onclick="addPiece('12\" 4-Comp (AN-CP-12-4)')">+ 12" 4-Comp</button>
+            <button class="btn btn-soft" onclick="addPiece('10\" Round (AN-RP-10)')">+ 10" Round</button>
+            <button class="btn btn-soft" onclick="addPiece('10\" Square (AN-SP-10)')">+ 10" Square</button>
+            <button class="btn btn-soft" onclick="addPiece('6\" Bowl (AN-BW-06)')">+ 6" Bowl</button>
+            <button class="btn btn-soft" onclick="addPiece('4\" Bowl (AN-BW-04)')">+ 4" Bowl</button>
+          </div>
+          <div class="table-mat" id="tableMat">
+            <span style="color:#E8DFEE;font-size:0.84rem;opacity:0.75;">Click plates/bowls above or pick a preset to populate your table.</span>
+          </div>
+        </div>
+        <div class="summary-box">
+          <strong>Your Table Setup List</strong>
+          <div id="tableSummary" style="font-size:0.84rem;color:var(--text-muted);">No items placed yet.</div>
+          <button class="btn btn-gold" onclick="sendTableWhatsApp()">Request This Table Setup on WhatsApp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Natural Grain & Hot Gravy Test -->
+    <section id="grain-lab">
+      <h2>2. Natural Grain &amp; Hot Gravy Test</h2>
+      <p class="sec-desc">No two fallen palm sheaths look identical. Toggle natural batch shades and pour hot curry to see how Areca handles heat.</p>
+      <div class="grid-2">
+        <div class="plate-preview" id="grainStage" style="background:#EFE7F3;">
+          <div class="plate-circle" id="grainCircle" style="background:radial-gradient(circle at 30% 30%, #F4E6C9, #D7B98A);">
+            <div class="gravy-blob" id="gravyBlob">95°C Curry</div>
+          </div>
+          <p id="grainCaption" style="margin:14px 0 0;font-size:0.82rem;font-weight:700;color:var(--text-primary);">Light Cream Batch — Smooth, minimal veining</p>
+        </div>
+        <div class="summary-box">
+          <strong>Select Natural Batch Shade</strong>
+          <div class="chip-row">
+            <button class="chip active" id="shadeLight" onclick="setShade('light')">Light Cream</button>
+            <button class="chip" id="shadeHoney" onclick="setShade('honey')">Warm Honey</button>
+            <button class="chip" id="shadeTiger" onclick="setShade('tiger')">Tiger-Stripe</button>
+          </div>
+          <button class="btn btn-purple" id="gravyBtn" onclick="toggleGravy()">Pour Hot Gravy / Curry Test</button>
+          <div id="gravyStatus" style="font-size:0.82rem;color:var(--text-muted);">Zero chemical coatings, zero glues, zero wax—heat-pressed using only water &amp; temperature.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Plastic Offset Receipt & Compost Countdown -->
+    <section id="offset-calc">
+      <h2>3. Plastic Offset Receipt &amp; Compost Countdown</h2>
+      <p class="sec-desc">Slide your order size to see the plastic waste avoided, then drag the time slider to compare decomposition.</p>
+      <div class="grid-2">
+        <div>
+          <label for="plateRange" style="font-size:0.78rem;font-weight:800;color:var(--text-primary);">Order Volume: <span id="plateCountLabel">25,000</span> plates</label>
+          <input id="plateRange" type="range" min="5000" max="250000" step="5000" value="25000" style="width:100%;accent-color:var(--accent-gold-bright);margin:8px 0 18px;" />
+
+          <label for="dayRange" style="font-size:0.78rem;font-weight:800;color:var(--text-primary);">Time in Soil: <span id="dayLabel">Day 1</span></label>
+          <input id="dayRange" type="range" min="1" max="60" value="1" style="width:100%;accent-color:var(--accent-gold-bright);margin:8px 0;" />
+
+          <div class="compost-bars">
+            <div class="compost-item">
+              <strong style="font-size:0.76rem;">AyushNexus Areca</strong>
+              <div class="dissolve-plate" id="arecaDissolve" style="background:#D7B98A;color:#261230;">100%</div>
+              <span id="arecaSoilText" style="font-size:0.72rem;color:var(--text-muted);">Firm plate</span>
+            </div>
+            <div class="compost-item">
+              <strong style="font-size:0.76rem;">Single-Use Plastic</strong>
+              <div class="dissolve-plate" style="background:#CBD5E1;color:#1E293B;">100%</div>
+              <span style="font-size:0.72rem;color:var(--text-muted);">Unchanged (~450 yrs)</span>
+            </div>
+          </div>
+        </div>
+        <div class="receipt">
+          <h3>IMPACT RECEIPT</h3>
+          <div style="text-align:center;font-size:0.7rem;margin-bottom:10px;">AYUSHNEXUS PRIVATE LIMITED</div>
+          <div class="receipt-line"><span>Plates Switched</span><strong id="rcPlates">25,000</strong></div>
+          <div class="receipt-line"><span>Trees Felled</span><strong>0</strong></div>
+          <div class="receipt-line"><span>Plastic Avoided (est.)</span><strong id="rcPlastic">300 kg</strong></div>
+          <div class="receipt-line"><span>Chemical Coatings</span><strong>0 g</strong></div>
+          <div class="receipt-line"><span>End of Life</span><strong>Compost (~60d)</strong></div>
+          <div style="text-align:center;font-size:0.7rem;margin-top:12px;">THANK YOU FOR CHOOSING EARTH-FIRST</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Visual Container Tetris -->
+    <section id="container-tetris">
+      <h2>4. 20ft / 40ft Container Carton Packer</h2>
+      <p class="sec-desc">Stack cartons visually to check container fill and optimize ocean freight to London (UK) or New York (US).</p>
+      <div class="chip-row">
+        <button class="chip active" id="fcl20" onclick="setContainer(28, '20ft FCL (~28 CBM)')">20ft FCL (~28 CBM)</button>
+        <button class="chip" id="fcl40" onclick="setContainer(67, '40ft HC (~67 CBM)')">40ft HC (~67 CBM)</button>
+        <button class="chip" onclick="resetContainer()">Reset Container</button>
+      </div>
+      <div class="chip-row">
+        <button class="btn btn-soft" onclick="addCartons('AN-RP-10', 10, 0.48, '#3B1E48')">+10 ctn 10" Round</button>
+        <button class="btn btn-soft" onclick="addCartons('AN-SP-10', 10, 0.50, '#9E7934')">+10 ctn 10" Square</button>
+        <button class="btn btn-soft" onclick="addCartons('AN-CP-12-4', 10, 0.62, '#5D356E')">+10 ctn 12" 4-Comp</button>
+        <button class="btn btn-soft" onclick="addCartons('AN-BW-04', 10, 0.25, '#2E6B4F')">+10 ctn 4" Bowl</button>
+      </div>
+      <div class="fill-bar-bg"><div class="fill-bar-inner" id="fillBar" style="width:0%;"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;margin-bottom:10px;">
+        <span id="containerStats">0.00 / 28 CBM used (0%)</span>
+        <span id="containerHint" style="color:var(--accent-gold);">Add cartons to start packing</span>
+      </div>
+      <div class="container-box" id="containerBox"></div>
+    </section>
+
+    <!-- 5. 5-Piece Courier Sample Kit -->
+    <section id="sample-kit">
+      <h2>5. Build Your 5-Piece Courier Sample Kit</h2>
+      <p class="sec-desc">Pick up to 5 pieces to inspect in person and tap once to send a pre-filled WhatsApp request—no long forms.</p>
+      <div class="kit-grid" id="kitGrid"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+        <input id="kitCity" type="text" placeholder="Destination city / port (e.g., London, New York)" style="flex:1;min-width:240px;padding:11px 14px;border-radius:999px;border:1px solid var(--border-gold);background:var(--bg-subtle);color:var(--text-primary);font-family:inherit;" />
+        <button class="btn btn-gold" onclick="sendKitWhatsApp()">Request Sample Kit via WhatsApp →</button>
+      </div>
+      <div id="kitNote" style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">Selected: 0 / 5 pieces</div>
+    </section>
+  </main>
+
+  <script>
+    const THEME_KEY = "ayushnexus_theme";
+    const rootEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    function applyTheme(t) {
+      rootEl.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      themeToggle.textContent = t === "dark" ? "Light Mode" : "Dark Mode";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+    /* 1. Table Builder */
+    let tableItems = [];
+    function renderTable() {
+      const mat = document.getElementById("tableMat");
+      const sum = document.getElementById("tableSummary");
+      if (!tableItems.length) {
+        mat.innerHTML = `<span style="color:#E8DFEE;font-size:0.84rem;opacity:0.75;">Click plates/bowls above or pick a preset to populate your table.</span>`;
+        sum.textContent = "No items placed yet.";
+        return;
+      }
+      mat.innerHTML = tableItems.map((it, idx) => `<div class="placed-item">${it} <button onclick="removePiece(${idx})">×</button></div>`).join("");
+      const counts = {};
+      tableItems.forEach((it) => counts[it] = (counts[it] || 0) + 1);
+      sum.innerHTML = Object.entries(counts).map(([k, v]) => `<div>• ${v} × ${k}</div>`).join("");
+    }
+    function addPiece(name) { tableItems.push(name); renderTable(); }
+    function removePiece(i) { tableItems.splice(i, 1); renderTable(); }
+    function clearTable() { tableItems = []; renderTable(); }
+    function loadPreset(type) {
+      if (type === "gala") tableItems = ['10" Round (AN-RP-10)', '10" Square (AN-SP-10)', '6" Bowl (AN-BW-06)', '4" Bowl (AN-BW-04)'];
+      if (type === "thali") tableItems = ['12" 4-Comp (AN-CP-12-4)', '4" Bowl (AN-BW-04)', '4" Bowl (AN-BW-04)'];
+      if (type === "street") tableItems = ['6" Bowl (AN-BW-06)', '4" Bowl (AN-BW-04)', '10" Square (AN-SP-10)'];
+      renderTable();
+    }
+    function sendTableWhatsApp() {
+      const msg = tableItems.length
+        ? `Hi AyushNexus, I built this table setup on your interactive page and would like a quote:\n- ${tableItems.join("\n- ")}`
+        : `Hi AyushNexus, I'd like to discuss a custom biodegradable tableware setup.`;
+      window.open(`https://wa.me/919035619018?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    /* 2. Grain & Gravy */
+    function setShade(shade) {
+      ["shadeLight", "shadeHoney", "shadeTiger"].forEach((id) => document.getElementById(id).classList.remove("active"));
+      const circle = document.getElementById("grainCircle");
+      const cap = document.getElementById("grainCaption");
+      if (shade === "light") {
+        document.getElementById("shadeLight").classList.add("active");
+        circle.style.background = "radial-gradient(circle at 30% 30%, #F4E6C9, #D7B98A)";
+        cap.textContent = "Light Cream Batch — Smooth, minimal veining";
+      } else if (shade === "honey") {
+        document.getElementById("shadeHoney").classList.add("active");
+        circle.style.background = "radial-gradient(circle at 30% 30%, #E7C389, #B98344)";
+        cap.textContent = "Warm Honey Batch — Rich natural golden tone";
+      } else {
+        document.getElementById("shadeTiger").classList.add("active");
+        circle.style.background = "repeating-linear-gradient(28deg, #E2C28F 0px, #E2C28F 14px, #A56A36 18px, #D7B47E 26px)";
+        cap.textContent = "Tiger-Stripe Batch — Dramatic organic palm grain";
+      }
+    }
+    let gravyOn = false;
+    function toggleGravy() {
+      gravyOn = !gravyOn;
+      document.getElementById("gravyBlob").classList.toggle("show", gravyOn);
+      document.getElementById("gravyBtn").textContent = gravyOn ? "Reset Plate" : "Pour Hot Gravy / Curry Test";
+      document.getElementById("gravyStatus").textContent = gravyOn
+        ? "Passed: Zero leak-through, rigid rim under hot liquids, microwave & freezer friendly."
+        : "Zero chemical coatings, zero glues, zero wax—heat-pressed using only water & temperature.";
+    }
+
+    /* 3. Plastic Offset & Compost */
+    const plateRange = document.getElementById("plateRange");
+    const dayRange = document.getElementById("dayRange");
+    plateRange.addEventListener("input", () => {
+      const n = Number(plateRange.value);
+      document.getElementById("plateCountLabel").textContent = n.toLocaleString();
+      document.getElementById("rcPlates").textContent = n.toLocaleString();
+      document.getElementById("rcPlastic").textContent = `${Math.round(n * 0.012).toLocaleString()} kg`;
+    });
+    dayRange.addEventListener("input", () => {
+      const d = Number(dayRange.value);
+      document.getElementById("dayLabel").textContent = `Day ${d}`;
+      const pct = Math.max(0, Math.round(100 - (d / 60) * 100));
+      const el = document.getElementById("arecaDissolve");
+      el.textContent = `${pct}%`;
+      el.style.opacity = Math.max(0.25, pct / 100);
+      el.style.background = d > 40 ? "#5C4033" : "#D7B98A";
+      el.style.color = d > 40 ? "#FFF" : "#261230";
+      document.getElementById("arecaSoilText").textContent = d < 15 ? "Firm plate" : d < 40 ? "Softening into humus" : "Rich garden compost";
+    });
+
+    /* 4. Container Tetris */
+    let maxCbm = 28;
+    let maxLabel = "20ft FCL (~28 CBM)";
+    let usedCbm = 0;
+    function setContainer(cbm, label) {
+      maxCbm = cbm; maxLabel = label;
+      document.getElementById("fcl20").classList.toggle("active", cbm === 28);
+      document.getElementById("fcl40").classList.toggle("active", cbm === 67);
+      updateContainerUi();
+    }
+    function addCartons(sku, qty, cbm, color) {
+      if (usedCbm + cbm > maxCbm) {
+        document.getElementById("containerHint").textContent = "Container full! Switch to 40ft HC or reset.";
+        return;
+      }
+      usedCbm += cbm;
+      const tile = document.createElement("div");
+      tile.className = "carton-tile";
+      tile.style.background = color;
+      tile.textContent = `${qty}× ${sku}`;
+      document.getElementById("containerBox").appendChild(tile);
+      updateContainerUi();
+    }
+    function resetContainer() {
+      usedCbm = 0;
+      document.getElementById("containerBox").innerHTML = "";
+      updateContainerUi();
+    }
+    function updateContainerUi() {
+      const pct = Math.min(100, Math.round((usedCbm / maxCbm) * 100));
+      document.getElementById("fillBar").style.width = `${pct}%`;
+      document.getElementById("containerStats").textContent = `${usedCbm.toFixed(2)} / ${maxCbm} CBM used (${pct}%)`;
+      const rem = Math.max(0, maxCbm - usedCbm).toFixed(2);
+      document.getElementById("containerHint").textContent = pct >= 95 ? "Optimally packed!" : `Room for ~${rem} CBM more`;
+    }
+
+    /* 5. Sample Kit */
+    const KIT_OPTIONS = [
+      { id: "AN-CP-12-4", name: '12" 4-Compartment', sub: "30×30 cm Thali" },
+      { id: "AN-RP-10", name: '10" Round Plate', sub: "25 cm dia" },
+      { id: "AN-SP-10", name: '10" Square Plate', sub: "25×25 cm" },
+      { id: "AN-BW-06", name: '6" Deep Bowl', sub: "~400 ml" },
+      { id: "AN-BW-04", name: '4" Small Bowl', sub: "~150 ml" },
+      { id: "BW-SPN-16", name: "Birchwood Spoon", sub: "16 cm" }
+    ];
+    let selectedKit = [];
+    const kitGrid = document.getElementById("kitGrid");
+    function renderKit() {
+      kitGrid.innerHTML = KIT_OPTIONS.map((k) => `
+        <button type="button" class="kit-item ${selectedKit.includes(k.id) ? "selected" : ""}" onclick="toggleKit('${k.id}')">
+          <strong>${k.name}</strong>
+          <span>${k.id} • ${k.sub}</span>
+        </button>
+      `).join("");
+      document.getElementById("kitNote").textContent = `Selected: ${selectedKit.length} / 5 pieces`;
+    }
+    function toggleKit(id) {
+      if (selectedKit.includes(id)) selectedKit = selectedKit.filter((x) => x !== id);
+      else if (selectedKit.length < 5) selectedKit.push(id);
+      renderKit();
+    }
+    function sendKitWhatsApp() {
+      const city = document.getElementById("kitCity").value.trim() || "TBD";
+      const code = "KIT-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+      const items = selectedKit.length ? selectedKit.join(", ") : "Standard Areca Mix";
+      const msg = `Hi AyushNexus, I'd like a 5-piece courier sample kit.\nRef: ${code}\nItems: ${items}\nDestination: ${city}`;
+      window.open(`https://wa.me/919035619018?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+    renderKit();
+  </script>
+</body>
+</html>
