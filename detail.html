@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AyushNexus Private Limited – SKU specification sheet, size switcher, and WhatsApp/RFQ builder." />
+  <meta name="description" content="AyushNexus Private Limited – SKU specification sheet, Areca variant switcher, and WhatsApp/RFQ builder." />
   <title>AyushNexus | SKU Specification</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -61,7 +61,7 @@
     }
     .main-img { width: 100%; height: 380px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border-subtle); display: block; }
     .thumbs { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-    .thumbs img { width: 78px; height: 64px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
+    .thumbs img { width: 84px; height: 68px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
     .thumbs img.active { border-color: var(--accent-gold-bright); }
     .sku-code { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-gold); }
     h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.4vw, 2.9rem); margin: 6px 0 10px; color: var(--text-primary); line-height: 1.1; }
@@ -89,14 +89,14 @@
 <body>
   <header>
     <a href="index.html" class="brand-cluster">
-      <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" onerror="this.src='eco-hero.png'" />
+      <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" onerror="this.src='arecaplate.png'" />
       <div>
         <div class="brand-title">AyushNexus</div>
         <div class="brand-sub">Earth-First Exports</div>
       </div>
     </a>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <a href="product.html" class="ctrl">← All SKUs</a>
+      <a href="product.html?cat=areca" class="ctrl">← Areca Catalog</a>
       <a href="interactive.html" class="ctrl">Interactive Setup</a>
       <button id="themeToggle" type="button" class="ctrl">Dark Mode</button>
     </div>
@@ -105,23 +105,23 @@
   <main class="wrap">
     <div class="detail-card">
       <div>
-        <img id="mainImg" class="main-img" src="arecaplate.png" alt="Product preview" />
+        <img id="mainImg" class="main-img" src="areca-plate-round.png" alt="Areca product preview" />
         <div class="thumbs" id="thumbStrip"></div>
       </div>
 
       <div>
-        <div class="sku-code" id="skuCode">AN-RP-10</div>
-        <h1 id="skuTitle">10" Round Plate</h1>
+        <div class="sku-code" id="skuCode">AN-RP-ARECA</div>
+        <h1 id="skuTitle">Areca Round Plate</h1>
         <p id="skuDesc" style="color:var(--text-muted);font-size:0.9rem;margin:0 0 12px;"></p>
 
-        <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--accent-gold);">Switch Size / Variant</div>
+        <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--accent-gold);">Switch Areca Shape / Size</div>
         <div class="size-pills" id="sizePills"></div>
 
         <div class="specs" id="specGrid"></div>
 
         <div class="actions">
           <button type="button" class="btn-gold" onclick="requestWhatsApp()">Request Quote on WhatsApp →</button>
-          <a id="emailRfqBtn" class="btn-outline" href="index.html#contact">Open RFQ Form</a>
+          <a class="btn-outline" href="index.html#contact">Open RFQ Form</a>
         </div>
       </div>
     </div>
@@ -140,30 +140,21 @@
     themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
     const SKU_DATA = {
-      "AN-BW-04": { cat: "areca", title: '4" Round Bowl', size: "10 cm • ~150 ml", pack: "100 pcs / ctn", moq: "5,000 pcs", img: "areca-bowl-4in.png", fallback: "arecaplate.png", desc: "Compact dipping, chutney, or dessert bowl pressed from naturally fallen Areca sheaths." },
-      "AN-BW-06": { cat: "areca", title: '6" Deep Bowl', size: "15 cm • ~400 ml", pack: "100 pcs / ctn", moq: "5,000 pcs", img: "areca-bowl-6in.png", fallback: "arecaplate.png", desc: "Deep-walled bowl for curries, salads, and grain service with zero chemical coating." },
-      "AN-RP-10": { cat: "areca", title: '10" Round Plate', size: "25 cm dia", pack: "50 pcs / ctn", moq: "5,000 pcs", img: "areca-round-10in.png", fallback: "arecaplate.png", desc: "Flagship export dinner plate with natural palm grain and rigid rim." },
-      "AN-SP-10": { cat: "areca", title: '10" Square Plate', size: "25 × 25 cm", pack: "50 pcs / ctn", moq: "5,000 pcs", img: "areca-square-10in.png", fallback: "arecaplate.png", desc: "Architectural square sheath plate built for catering, hospitality, and retail packs." },
-      "AN-CP-12-4": { cat: "areca", title: '12" 4-Compartment', size: "30 × 30 cm", pack: "50 pcs / ctn", moq: "3,000 pcs", img: "areca-comp-12in.png", fallback: "areca-sizes.png", desc: "Multi-section banquet plate designed to separate mains, sides, and accompaniments." },
-      "BG-RP-07": { cat: "bagasse", title: '7" Round Bagasse Plate', size: "18 cm dia", pack: "100 pcs / ctn", moq: "10,000 pcs", img: "bagasse-round-7in.png", fallback: "bagasseplate.png", desc: "Sugarcane fiber starter/dessert plate." },
-      "BG-RP-10": { cat: "bagasse", title: '10" Round Bagasse Plate', size: "26 cm dia", pack: "50 pcs / ctn", moq: "10,000 pcs", img: "bagasse-round-10in.png", fallback: "bagasseplate.png", desc: "High-volume sugarcane bagasse dinner plate." },
-      "BG-CP-12-4": { cat: "bagasse", title: '12" 4-Compartment Bagasse', size: "30 cm", pack: "50 pcs / ctn", moq: "5,000 pcs", img: "bagasse-comp-12in.png", fallback: "bagasseplate.png", desc: "Compartmented sugarcane fiber tray." },
-      "BW-SPN-16": { cat: "birchwood", title: "16 cm Birchwood Spoon", size: "160 mm", pack: "1000 pcs / ctn", moq: "20,000 pcs", img: "birchwood-spoon.png", fallback: "birchwood.png", desc: "Smooth uncoated birchwood soup and meal spoon." },
-      "BW-FRK-16": { cat: "birchwood", title: "16 cm Birchwood Fork", size: "160 mm", pack: "1000 pcs / ctn", moq: "20,000 pcs", img: "birchwood-fork.png", fallback: "birchwood.png", desc: "Rigid birchwood dining fork." },
-      "BW-KNF-16": { cat: "birchwood", title: "16.5 cm Birchwood Knife", size: "165 mm", pack: "1000 pcs / ctn", moq: "20,000 pcs", img: "birchwood-knife.png", fallback: "birchwood.png", desc: "Serrated-edge birchwood table knife." },
-      "CS-150": { cat: "coconutshell", title: "150 ml Coconut Cup", size: "8–9 cm", pack: "50 pcs / ctn", moq: "1,000 pcs", img: "coconut-150ml.png", fallback: "coconutshell.png", desc: "Hand-finished coconut shell tasting cup." },
-      "CS-350": { cat: "coconutshell", title: "350 ml Coconut Bowl", size: "12–13 cm", pack: "20 pcs / ctn", moq: "1,000 pcs", img: "coconut-350ml.png", fallback: "coconutshell.png", desc: "Natural coconut shell bowl for smoothie and acai bars." },
-      "CS-500": { cat: "coconutshell", title: "500 ml Coconut Bowl", size: "14–15 cm", pack: "20 pcs / ctn", moq: "1,000 pcs", img: "coconut-500ml.png", fallback: "coconutshell.png", desc: "Large-format coconut shell bowl." },
-      "CP-08OZ": { cat: "cups", title: "8 oz Compostable Cup", size: "240 ml", pack: "500 pcs / ctn", moq: "10,000 pcs", img: "cup-8oz.png", fallback: "cups.png", desc: "Compostable hot beverage cup." },
-      "CP-12OZ": { cat: "cups", title: "12 oz Ripple Cup", size: "350 ml", pack: "500 pcs / ctn", moq: "10,000 pcs", img: "cup-12oz.png", fallback: "cups.png", desc: "Insulated ripple-wall compostable cup." },
-      "SL-BW-05": { cat: "salleaf", title: '5" Sal Leaf Dona', size: "13 cm", pack: "500 pcs / ctn", moq: "10,000 pcs", img: "salleaf-bowl.png", fallback: "salleaf.png", desc: "Traditional stitched Sal leaf bowl." },
-      "SL-RP-10": { cat: "salleaf", title: '10" Sal Leaf Plate', size: "25 cm", pack: "100 pcs / ctn", moq: "5,000 pcs", img: "salleaf-plate.png", fallback: "salleaf.png", desc: "Natural forest Sal leaf dining plate." },
-      "BT-KIDS": { cat: "toothbrush", title: "Kids Bamboo Toothbrush", size: "14.5 cm", pack: "500 pcs / ctn", moq: "2,000 pcs", img: "brush-kids.png", fallback: "toothbrush.png", desc: "Ergonomic bamboo handle sized for children." },
-      "BT-ADULT": { cat: "toothbrush", title: "Adult Bamboo Toothbrush", size: "17.5 cm", pack: "500 pcs / ctn", moq: "2,000 pcs", img: "brush-adult.png", fallback: "toothbrush.png", desc: "Plant-based bristle bamboo toothbrush for retail/hospitality." }
+      "AN-BW-ARECA": { cat: "areca", title: "Areca Bowl", size: "12–15 cm • Deep", pack: "100 pcs / ctn", moq: "5,000 pcs", img: "areca-bowl.png", fallback: "arecaplate.png", desc: "Heat-pressed Areca bowl for curries, gravies, salads, and dessert service." },
+      "AN-RP-ARECA": { cat: "areca", title: "Areca Round Plate", size: "10\" / 25 cm dia", pack: "50 pcs / ctn", moq: "5,000 pcs", img: "areca-plate-round.png", fallback: "arecaplate.png", desc: "Classic round fallen-sheath dinner plate with natural woodgrain texture." },
+      "AN-SP-ARECA": { cat: "areca", title: "Areca Square Plate", size: "10\" / 25 × 25 cm", pack: "50 pcs / ctn", moq: "5,000 pcs", img: "areca-plate-square.png", fallback: "arecaplate.png", desc: "Square Areca palm plate for modern hospitality, catering, and retail packs." },
+      "AN-CP-4COMP": { cat: "areca", title: "Areca 4-Compartment Plate", size: "12\" / 30 × 30 cm", pack: "50 pcs / ctn", moq: "3,000 pcs", img: "areca-plate-4-compartment.png", fallback: "arecaplate.png", desc: "Four-section banquet plate keeping mains, sides, and accompaniments separated." },
+      "AN-PL-12IN": { cat: "areca", title: "Areca 12-Inch Plate", size: "12\" / 30 cm dia", pack: "50 pcs / ctn", moq: "3,000 pcs", img: "areca-plate-12inch.png", fallback: "arecaplate.png", desc: "Full-size 12-inch circular Areca platter for main courses and buffets." },
+      "BG-RP-10": { cat: "bagasse", title: "Bagasse Round Plate", size: "10\" / 26 cm dia", pack: "50 pcs / ctn", moq: "10,000 pcs", img: "bagasseplate.png", fallback: "arecaplate.png", desc: "Sugarcane bagasse fiber dinner plate." },
+      "BW-SET-16": { cat: "birchwood", title: "Birchwood Cutlery Set", size: "160 mm", pack: "1000 pcs / ctn", moq: "20,000 pcs", img: "birchwood.png", fallback: "arecaplate.png", desc: "Uncoated birchwood export cutlery." },
+      "CS-350": { cat: "coconutshell", title: "Coconut Shell Bowl", size: "12–13 cm", pack: "20 pcs / ctn", moq: "1,000 pcs", img: "coconutshell.png", fallback: "arecaplate.png", desc: "Hand-finished coconut shell bowl." },
+      "CP-12OZ": { cat: "cups", title: "Compostable Bio Cup", size: "350 ml", pack: "500 pcs / ctn", moq: "10,000 pcs", img: "cups.png", fallback: "arecaplate.png", desc: "Compostable beverage cup." },
+      "SL-RP-10": { cat: "salleaf", title: "Sal Leaf Plate", size: "10\" / 25 cm", pack: "100 pcs / ctn", moq: "5,000 pcs", img: "salleaf.png", fallback: "arecaplate.png", desc: "Natural forest Sal leaf dining plate." },
+      "BT-ADULT": { cat: "toothbrush", title: "Bamboo Toothbrush", size: "17.5 cm", pack: "500 pcs / ctn", moq: "2,000 pcs", img: "toothbrush.png", fallback: "arecaplate.png", desc: "Bamboo-handle toothbrush for export." }
     };
 
     const params = new URLSearchParams(location.search);
-    let currentSku = SKU_DATA[params.get("sku")] ? params.get("sku") : "AN-RP-10";
+    let currentSku = SKU_DATA[params.get("sku")] ? params.get("sku") : "AN-RP-ARECA";
     const activeCat = params.get("cat") || SKU_DATA[currentSku].cat;
 
     function loadImgWithFallback(imgEl, primary, fallback) {
@@ -188,8 +179,7 @@
         `<button type="button" class="pill ${code === currentSku ? "active" : ""}" onclick="selectSku('${code}')">${v.title}</button>`
       ).join("");
 
-      const thumbStrip = document.getElementById("thumbStrip");
-      thumbStrip.innerHTML = siblings.map(([code, v]) =>
+      document.getElementById("thumbStrip").innerHTML = siblings.map(([code, v]) =>
         `<img src="${v.img}" alt="${v.title}" class="${code === currentSku ? "active" : ""}" onclick="selectSku('${code}')" onerror="this.onerror=null;this.src='${v.fallback}';" />`
       ).join("");
 
