@@ -74,9 +74,7 @@
     }
     .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.1rem, 3.8vw, 3.1rem); margin: 8px 0; line-height: 1.08; }
     .hero p { margin: 0; color: #EAE0F2; max-width: 720px; font-size: 0.92rem; }
-    .filter-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; align-items: center;
-    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; align-items: center; }
     .chip {
       padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-gold);
       background: var(--bg-surface); color: var(--text-primary); text-decoration: none;
@@ -90,7 +88,7 @@
       transition: transform 0.2s ease, background 0.2s ease;
     }
     .card:hover { transform: translateY(-3px); background: var(--bg-card-hover); }
-    .card img { width: 100%; height: 210px; object-fit: cover; display: block; border-bottom: 1px solid var(--border-subtle); }
+    .card img { width: 100%; height: 220px; object-fit: cover; display: block; border-bottom: 1px solid var(--border-subtle); }
     .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .sku-tag { font-size: 0.68rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent-gold); }
     .card h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--text-primary); line-height: 1.15; }
@@ -107,7 +105,7 @@
 <body>
   <header>
     <a href="index.html" class="brand-cluster">
-      <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" onerror="this.src='eco-hero.png'" />
+      <img src="header.jpg" alt="AyushNexus Logo" class="header-logo" onerror="this.src='arecaplate.png'" />
       <div>
         <div class="brand-title">AyushNexus</div>
         <div class="brand-sub">Earth-First Exports</div>
@@ -131,8 +129,8 @@
   <main class="wrap">
     <div class="hero">
       <div class="sku-tag" id="heroEyebrow">Export Catalog</div>
-      <h1 id="heroTitle">Biodegradable Tableware SKUs</h1>
-      <p id="heroDesc">Each size and shape uses its dedicated repo asset where available, with automatic fallback to the category master shot.</p>
+      <h1 id="heroTitle">Areca Palm Leaf Tableware</h1>
+      <p id="heroDesc">Direct repo assets for Areca bowls, 12-inch plates, 4-compartment plates, round plates, and square plates.</p>
     </div>
 
     <div class="filter-bar" id="categoryTabs"></div>
@@ -155,67 +153,64 @@
     const SYM = { USD: "$", GBP: "£", INR: "₹" };
     const currencySelect = document.getElementById("currencySelect");
 
-    // Map each SKU to its actual size-specific file in your repo root; fallback handles any un-uploaded size file.
     const CATALOG = [
       {
-        cat: "areca", label: "Areca Palm Leaf",
+        cat: "areca",
+        label: "Areca Palm Leaf",
         items: [
-          { sku: "AN-BW-04", name: '4" Round Bowl', size: "10 cm • ~150 ml", pack: "100 / ctn", inr: 3.2, img: "areca-bowl-4in.png", fallback: "arecaplate.png" },
-          { sku: "AN-BW-06", name: '6" Deep Bowl', size: "15 cm • ~400 ml", pack: "100 / ctn", inr: 4.5, img: "areca-bowl-6in.png", fallback: "arecaplate.png" },
-          { sku: "AN-RP-10", name: '10" Round Plate', size: "25 cm dia", pack: "50 / ctn", inr: 8.5, img: "areca-round-10in.png", fallback: "arecaplate.png" },
-          { sku: "AN-SP-10", name: '10" Square Plate', size: "25 × 25 cm", pack: "50 / ctn", inr: 9.2, img: "areca-square-10in.png", fallback: "arecaplate.png" },
-          { sku: "AN-CP-12-4", name: '12" 4-Compartment', size: "30 × 30 cm", pack: "50 / ctn", inr: 13.5, img: "areca-comp-12in.png", fallback: "areca-sizes.png" }
+          { sku: "AN-BW-ARECA", name: "Areca Bowl", size: "12–15 cm • Deep", pack: "100 / ctn", inr: 4.5, img: "areca-bowl.png", fallback: "arecaplate.png" },
+          { sku: "AN-RP-ARECA", name: "Areca Round Plate", size: "10\" / 25 cm dia", pack: "50 / ctn", inr: 8.5, img: "areca-plate-round.png", fallback: "arecaplate.png" },
+          { sku: "AN-SP-ARECA", name: "Areca Square Plate", size: "10\" / 25 × 25 cm", pack: "50 / ctn", inr: 9.2, img: "areca-plate-square.png", fallback: "arecaplate.png" },
+          { sku: "AN-CP-4COMP", name: "Areca 4-Compartment Plate", size: "12\" / 30 × 30 cm", pack: "50 / ctn", inr: 13.5, img: "areca-plate-4-compartment.png", fallback: "arecaplate.png" },
+          { sku: "AN-PL-12IN", name: "Areca 12-Inch Plate", size: "12\" / 30 cm dia", pack: "50 / ctn", inr: 12.0, img: "areca-plate-12inch.png", fallback: "arecaplate.png" }
         ]
       },
       {
-        cat: "bagasse", label: "Bagasse Tableware",
+        cat: "bagasse",
+        label: "Bagasse Tableware",
         items: [
-          { sku: "BG-RP-07", name: '7" Round Plate', size: "18 cm dia", pack: "100 / ctn", inr: 4.2, img: "bagasse-round-7in.png", fallback: "bagasseplate.png" },
-          { sku: "BG-RP-10", name: '10" Round Plate', size: "26 cm dia", pack: "50 / ctn", inr: 6.4, img: "bagasse-round-10in.png", fallback: "bagasseplate.png" },
-          { sku: "BG-CP-12-4", name: '12" 4-Compartment', size: "30 cm", pack: "50 / ctn", inr: 9.8, img: "bagasse-comp-12in.png", fallback: "bagasseplate.png" }
+          { sku: "BG-RP-10", name: "Bagasse Round Plate", size: "10\" / 26 cm dia", pack: "50 / ctn", inr: 6.4, img: "bagasseplate.png", fallback: "arecaplate.png" }
         ]
       },
       {
-        cat: "birchwood", label: "Birchwood Cutlery",
+        cat: "birchwood",
+        label: "Birchwood Cutlery",
         items: [
-          { sku: "BW-SPN-16", name: "16 cm Spoon", size: "160 mm", pack: "1000 / ctn", inr: 2.1, img: "birchwood-spoon.png", fallback: "birchwood.png" },
-          { sku: "BW-FRK-16", name: "16 cm Fork", size: "160 mm", pack: "1000 / ctn", inr: 2.1, img: "birchwood-fork.png", fallback: "birchwood.png" },
-          { sku: "BW-KNF-16", name: "16.5 cm Knife", size: "165 mm", pack: "1000 / ctn", inr: 2.2, img: "birchwood-knife.png", fallback: "birchwood.png" }
+          { sku: "BW-SET-16", name: "Birchwood Cutlery Set", size: "160 mm", pack: "1000 / ctn", inr: 2.1, img: "birchwood.png", fallback: "arecaplate.png" }
         ]
       },
       {
-        cat: "coconutshell", label: "Coconut Shell Bowls",
+        cat: "coconutshell",
+        label: "Coconut Shell Bowls",
         items: [
-          { sku: "CS-150", name: "150 ml Tasting Cup", size: "8–9 cm", pack: "50 / ctn", inr: 45, img: "coconut-150ml.png", fallback: "coconutshell.png" },
-          { sku: "CS-350", name: "350 ml Salad Bowl", size: "12–13 cm", pack: "20 / ctn", inr: 68, img: "coconut-350ml.png", fallback: "coconutshell.png" },
-          { sku: "CS-500", name: "500 ml Grain Bowl", size: "14–15 cm", pack: "20 / ctn", inr: 82, img: "coconut-500ml.png", fallback: "coconutshell.png" }
+          { sku: "CS-350", name: "Coconut Shell Bowl", size: "12–13 cm", pack: "20 / ctn", inr: 68, img: "coconutshell.png", fallback: "arecaplate.png" }
         ]
       },
       {
-        cat: "cups", label: "Compostable Bio Cups",
+        cat: "cups",
+        label: "Compostable Bio Cups",
         items: [
-          { sku: "CP-08OZ", name: "8 oz Hot Cup", size: "240 ml", pack: "500 / ctn", inr: 4.8, img: "cup-8oz.png", fallback: "cups.png" },
-          { sku: "CP-12OZ", name: "12 oz Ripple Cup", size: "350 ml", pack: "500 / ctn", inr: 6.2, img: "cup-12oz.png", fallback: "cups.png" }
+          { sku: "CP-12OZ", name: "Compostable Bio Cup", size: "350 ml", pack: "500 / ctn", inr: 6.2, img: "cups.png", fallback: "arecaplate.png" }
         ]
       },
       {
-        cat: "salleaf", label: "Sal Leaf Tableware",
+        cat: "salleaf",
+        label: "Sal Leaf Tableware",
         items: [
-          { sku: "SL-BW-05", name: '5" Dona Bowl', size: "13 cm", pack: "500 / ctn", inr: 4.0, img: "salleaf-bowl.png", fallback: "salleaf.png" },
-          { sku: "SL-RP-10", name: '10" Round Plate', size: "25 cm", pack: "100 / ctn", inr: 6.0, img: "salleaf-plate.png", fallback: "salleaf.png" }
+          { sku: "SL-RP-10", name: "Sal Leaf Plate", size: "10\" / 25 cm", pack: "100 / ctn", inr: 6.0, img: "salleaf.png", fallback: "arecaplate.png" }
         ]
       },
       {
-        cat: "toothbrush", label: "Bamboo Toothbrushes",
+        cat: "toothbrush",
+        label: "Bamboo Toothbrushes",
         items: [
-          { sku: "BT-KIDS", name: "Kids Brush", size: "14.5 cm", pack: "500 / ctn", inr: 14, img: "brush-kids.png", fallback: "toothbrush.png" },
-          { sku: "BT-ADULT", name: "Adult Flat Brush", size: "17.5 cm", pack: "500 / ctn", inr: 16, img: "brush-adult.png", fallback: "toothbrush.png" }
+          { sku: "BT-ADULT", name: "Bamboo Toothbrush", size: "17.5 cm", pack: "500 / ctn", inr: 16, img: "toothbrush.png", fallback: "arecaplate.png" }
         ]
       }
     ];
 
     const params = new URLSearchParams(location.search);
-    let activeCat = params.get("cat") || "all";
+    let activeCat = params.get("cat") || "areca";
 
     function fmtPrice(inr, cur) {
       const val = (inr / USD_TO.INR) * USD_TO[cur];
@@ -231,7 +226,7 @@
       ).join("");
 
       const groups = activeCat === "all" ? CATALOG : CATALOG.filter((c) => c.cat === activeCat);
-      const currentGroup = groups[0];
+      const currentGroup = groups[0] || CATALOG[0];
       document.getElementById("heroEyebrow").textContent = activeCat === "all" ? "Full Export Range" : currentGroup.label;
       document.getElementById("heroTitle").textContent = activeCat === "all" ? "All Biodegradable SKUs" : `${currentGroup.label} — Sizes & SKUs`;
 
