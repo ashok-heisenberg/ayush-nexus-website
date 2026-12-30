@@ -53,8 +53,8 @@
     }
     .brand-cluster { display: flex; align-items: center; gap: 12px; text-decoration: none; text-transform: none; letter-spacing: normal; }
     .header-logo { height: 50px; width: auto; object-fit: contain; border-radius: 6px; }
-    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; color: var(--text-primary); line-height: 1; text-transform: none; letter-spacing: normal; }
-    .brand-sub { font-family: 'Montserrat', sans-serif; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-gold); font-weight: 700; }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; color: var(--text-primary); line-height: 1; }
+    .brand-sub { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-gold); font-weight: 700; }
     .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
     .nav-links a { color: var(--text-primary); text-decoration: none; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
     .ctrl {
@@ -62,35 +62,19 @@
       background: var(--bg-subtle); color: var(--text-primary); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
     }
     .wrap { max-width: 1180px; margin: 28px auto; padding: 0 20px 60px; display: grid; gap: 28px; }
-    .hero-banner {
-      background: linear-gradient(135deg, #271131 0%, #462256 100%);
-      color: #FFF; border-radius: 20px; padding: 36px 40px;
-      border: 1px solid var(--border-gold); box-shadow: var(--shadow-surface);
-      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 24px; align-items: center;
-    }
-    .hero-banner h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.6vw, 3rem); margin: 8px 0; line-height: 1.08; }
-    .hero-banner p { margin: 0; color: #EAE0F2; font-size: 0.92rem; }
-    .hero-media { border-radius: 14px; overflow: hidden; border: 1px solid rgba(212, 178, 110, 0.45); aspect-ratio: 16 / 9; }
-    .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .eyebrow {
-      display: inline-block; padding: 4px 12px; border-radius: 999px;
-      border: 1px solid rgba(212, 178, 110, 0.55); background: rgba(212, 178, 110, 0.16);
-      color: #F4DEAE; font-size: 0.68rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase;
-    }
     .card-sec {
       background: var(--bg-surface); border: 1px solid var(--border-subtle);
       border-radius: 18px; padding: 34px; box-shadow: var(--shadow-surface);
     }
     .card-sec h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.7rem, 2.6vw, 2.3rem); color: var(--text-primary); margin: 0 0 6px; }
     .sec-desc { color: var(--text-muted); font-size: 0.88rem; margin: 0 0 20px; }
-    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 24px; align-items: start; }
     .btn {
       padding: 10px 16px; border-radius: 999px; border: none; font-family: inherit;
       font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-gold { background: var(--accent-gold-bright); color: #160C1C; }
-    .btn-purple { background: var(--accent-purple); color: var(--accent-purple-contrast); }
     .btn-soft { background: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border-gold); }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip {
@@ -99,72 +83,69 @@
     }
     .chip.active { background: var(--accent-purple); color: var(--accent-purple-contrast); border-color: var(--accent-purple); }
 
-    /* Table builder with real photo backdrop + placed SKU cards */
-    .table-stage {
-      position: relative; border-radius: 16px; overflow: hidden;
-      border: 2px solid var(--border-gold); min-height: 320px;
-      background: #24140D url("table-spread.png") center / cover no-repeat;
-      padding: 18px; display: flex; flex-direction: column; justify-content: flex-end;
+    /* Proportional dining table surface */
+    .dining-table {
+      border-radius: 22px; padding: 26px; min-height: 330px;
+      border: 10px solid #4A2B18;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,235,196,0.08), transparent 65%),
+        repeating-linear-gradient(90deg, #351E12 0px, #3E2416 14px, #2F1A0F 28px);
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.45);
+      display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center;
     }
-    .table-stage::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(16,8,20,0.12) 0%, rgba(16,8,20,0.78) 100%);
+    .table-piece {
+      position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      background: transparent; border: none; cursor: pointer; color: #F7F0FA;
     }
-    .placed-grid {
-      position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px;
+    .table-piece img {
+      object-fit: cover; border: 2px solid rgba(244, 222, 174, 0.7);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45); transition: transform 0.2s ease;
     }
-    .placed-card {
-      background: rgba(27, 16, 34, 0.92); border: 1px solid var(--accent-gold-bright);
-      color: #F7F0FA; border-radius: 12px; padding: 8px 10px; width: 132px;
-      display: grid; gap: 6px; text-align: center; font-size: 0.7rem; font-weight: 700;
-    }
-    .placed-card img { width: 100%; height: 68px; object-fit: cover; border-radius: 8px; }
-    .placed-card button {
-      background: rgba(244,222,174,0.16); border: none; border-radius: 999px;
-      color: #F4DEAE; cursor: pointer; font-size: 0.66rem; font-weight: 800; padding: 3px 8px;
+    .table-piece:hover img { transform: scale(1.04); }
+    .shape-round img { border-radius: 50%; }
+    .shape-square img { border-radius: 12px; }
+    .shape-cutlery img { border-radius: 10px; }
+    .table-piece span {
+      background: rgba(20,10,24,0.82); color: #F4DEAE; padding: 2px 8px;
+      border-radius: 999px; font-size: 0.66rem; font-weight: 700;
     }
     .summary-box {
       background: var(--bg-subtle); border: 1px solid var(--border-gold);
       border-radius: 14px; padding: 20px; display: grid; gap: 12px;
     }
 
-    /* Grain & gravy with real asset photo */
-    .grain-visual {
-      border-radius: 16px; border: 1px solid var(--border-gold); overflow: hidden;
-      position: relative; min-height: 280px; background: #190D22;
+    /* Container visual loader */
+    .container-stage {
+      position: relative; border-radius: 16px; overflow: hidden;
+      border: 2px solid var(--border-gold); min-height: 300px;
+      background: #140B1A url("container-open.png") center / cover no-repeat;
+      display: flex; align-items: flex-end; padding: 22px;
     }
-    .grain-visual img {
-      width: 100%; height: 280px; object-fit: cover; display: block;
-      transition: filter 0.35s ease, transform 0.35s ease;
+    .container-stage::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(14,8,20,0.18) 0%, rgba(14,8,20,0.72) 100%);
     }
-    .gravy-overlay {
-      position: absolute; inset: auto 16px 16px 16px;
-      background: rgba(22, 12, 28, 0.88); color: #F4DEAE;
-      border: 1px solid var(--border-gold); border-radius: 12px;
-      padding: 10px 14px; font-size: 0.78rem; font-weight: 700;
+    .cargo-bay {
+      position: relative; z-index: 2; width: 100%; min-height: 170px;
+      border: 2px dashed rgba(244,222,174,0.55); border-radius: 12px;
+      background: rgba(14,8,20,0.42); padding: 12px;
+      display: flex; flex-wrap: wrap-reverse; align-content: flex-start; gap: 8px;
     }
+    .cargo-box {
+      border-radius: 6px; border: 1px solid rgba(255,255,255,0.35);
+      color: #FFF; font-size: 0.66rem; font-weight: 800;
+      display: grid; place-items: center; text-align: center; padding: 4px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    }
+    .fill-bar-bg { height: 16px; border-radius: 999px; background: var(--border-subtle); overflow: hidden; margin: 12px 0 6px; }
+    .fill-bar-inner { height: 100%; background: linear-gradient(90deg, var(--accent-purple), var(--accent-gold-bright)); transition: width 0.25s ease; }
 
-    /* Animated loop canvas */
-    .loop-canvas {
-      width: 100%; height: 150px; border-radius: 12px;
-      border: 1px solid var(--border-gold); background: #140B1A; display: block;
-    }
-
-    /* Receipt & container */
+    /* Receipt & sample kit */
     .receipt {
       background: #FFFDF8; color: #261230; border: 2px dashed var(--accent-gold);
       border-radius: 14px; padding: 22px; font-family: 'Courier New', monospace; font-size: 0.86rem;
     }
     .receipt-line { display: flex; justify-content: space-between; border-bottom: 1px dotted #C5A059; padding: 6px 0; }
-    .container-box {
-      border: 2px solid var(--border-gold); border-radius: 14px; background: var(--bg-subtle);
-      padding: 16px; min-height: 150px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start;
-    }
-    .carton-tile { padding: 6px 10px; border-radius: 6px; font-size: 0.66rem; font-weight: 800; color: #FFF; }
-    .fill-bar-bg { height: 16px; border-radius: 999px; background: var(--border-subtle); overflow: hidden; margin: 12px 0 6px; }
-    .fill-bar-inner { height: 100%; background: linear-gradient(90deg, var(--accent-purple), var(--accent-gold-bright)); transition: width 0.25s ease; }
-
-    /* Sample kit cards with thumbnails */
     .kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .kit-item {
       padding: 10px; border-radius: 12px; border: 1px solid var(--border-gold);
@@ -174,10 +155,7 @@
     .kit-item img { width: 100%; height: 88px; object-fit: cover; border-radius: 8px; }
     .kit-item.selected { background: var(--accent-purple); color: var(--accent-purple-contrast); border-color: var(--accent-purple); }
 
-    @media (max-width: 860px) {
-      .hero-banner, .grid-2 { grid-template-columns: 1fr; }
-      .card-sec { padding: 24px 18px; }
-    }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } .card-sec { padding: 24px 18px; } }
   </style>
 </head>
 <body>
@@ -191,9 +169,8 @@
     </a>
     <nav class="nav-links">
       <a href="#table-sandbox">Table Builder</a>
-      <a href="#grain-lab">Grain Test</a>
-      <a href="#offset-calc">Impact Loop</a>
-      <a href="#container-tetris">Container Packer</a>
+      <a href="#container-loader">Container Loader</a>
+      <a href="#offset-calc">Impact Receipt</a>
       <a href="#sample-kit">Sample Kit</a>
     </nav>
     <div style="display:flex;gap:8px;align-items:center;">
@@ -203,108 +180,78 @@
   </header>
 
   <main class="wrap">
-    <div class="hero-banner">
-      <div>
-        <span class="eyebrow">Interactive B2B Export Playground</span>
-        <h1>See your actual SKUs on the table before you order.</h1>
-        <p>Layer plates, bowls, Sal leaf dishes, coconut shells, and birchwood cutlery onto a live dining spread, inspect natural palm finishes, pack cartons, and send a 1-tap sample request.</p>
-      </div>
-      <div class="hero-media">
-        <img src="table-spread.png" alt="Biodegradable tableware spread" onerror="this.src='areca-sizes.png'" />
-      </div>
-    </div>
-
     <section class="card-sec" id="table-sandbox">
-      <h2>1. Build Your Table Setup</h2>
-      <p class="sec-desc">Tap your GitHub SKU assets to layer them onto the walnut spread, or load a banquet preset.</p>
-      <div class="chip-row">
-        <button class="chip" onclick="loadPreset('gala')">Preset: 3-Course Gala</button>
-        <button class="chip" onclick="loadPreset('thali')">Preset: Thali / Platter</button>
-        <button class="chip" onclick="loadPreset('cafe')">Preset: Cafe &amp; Bio Cups</button>
-        <button class="chip" onclick="clearTable()">Clear Table</button>
-      </div>
+      <h2>1. Proportional Dining Table Setup</h2>
+      <p class="sec-desc">Each selected SKU renders at its relative table footprint (12" compartment, 10" plate, 6" bowl, 4" bowl). Tap any placed item to remove it.</p>
+      <div class="chip-row" id="skuButtons"></div>
       <div class="grid-2">
-        <div>
-          <div class="chip-row" id="skuButtons"></div>
-          <div class="table-stage">
-            <div class="placed-grid" id="placedGrid"></div>
-          </div>
-        </div>
+        <div class="dining-table" id="diningTable"></div>
         <div class="summary-box">
-          <strong>Table Setup Summary</strong>
-          <div id="tableSummary" style="font-size:0.84rem;color:var(--text-muted);">Click SKUs on the left to add them to your table.</div>
-          <button class="btn btn-gold" onclick="sendTableWhatsApp()">Request This Table Setup on WhatsApp →</button>
+          <strong>Selected Table Pieces</strong>
+          <div id="tableSummary" style="font-size:0.84rem;color:var(--text-muted);">No pieces placed yet.</div>
+          <button class="btn btn-soft" onclick="clearTable()">Clear Table</button>
+          <button class="btn btn-gold" onclick="sendTableWhatsApp()">Request Setup on WhatsApp →</button>
         </div>
       </div>
     </section>
 
-    <section class="card-sec" id="grain-lab">
-      <h2>2. Natural Grain &amp; Hot Gravy Test</h2>
-      <p class="sec-desc">Switch between your real product shots and simulate warm tone grading + hot liquid service.</p>
+    <section class="card-sec" id="container-loader">
+      <h2>2. Container Carton Loader (Size + Volume)</h2>
+      <p class="sec-desc">Choose container size, carton dimension class, and volume to stack proportional boxes inside the container bay.</p>
+      <div class="chip-row">
+        <button class="chip active" id="c20" onclick="setContainer(28, '20ft FCL', this)">20ft FCL (28 CBM)</button>
+        <button class="chip" id="c40" onclick="setContainer(67, '40ft HC', this)">40ft HC (67 CBM)</button>
+        <button class="chip" onclick="resetCargo()">Clear Container</button>
+      </div>
       <div class="grid-2">
-        <div class="grain-visual">
-          <img id="grainImg" src="areca-sizes.png" alt="Areca size showcase" onerror="this.src='arecaplate.png'" />
-          <div class="gravy-overlay" id="grainCaption">Areca Multi-Size Set • Steam-pressed, zero chemical wax</div>
-        </div>
-        <div class="summary-box">
-          <strong>Photo &amp; Finish Lens</strong>
-          <div class="chip-row">
-            <button class="chip active" onclick="setGrain('areca-sizes.png', 'none', 'Areca Multi-Size Set • Steam-pressed, zero chemical wax', this)">Areca Sizes</button>
-            <button class="chip" onclick="setGrain('salleaf.png', 'sepia(0.25) contrast(1.06)', 'Sal Leaf • Hand-stitched traditional warmth', this)">Sal Leaf</button>
-            <button class="chip" onclick="setGrain('coconutshell.png', 'contrast(1.12) saturate(1.15)', 'Coconut Shell • Reusable polished & matt', this)">Coconut Bowl</button>
-            <button class="chip" onclick="setGrain('bagasseplate.png', 'brightness(1.03)', 'Bagasse • Crisp sugarcane pulp', this)">Bagasse</button>
+        <div>
+          <div class="chip-row" style="align-items:center;">
+            <select id="cartonType" class="ctrl">
+              <option value="small" data-cbm="0.03" data-w="52" data-h="42" data-color="#2E6B4F" data-label="Small Bowl Ctn (0.03 CBM)">Small Bowl Ctn (0.03 CBM)</option>
+              <option value="medium" data-cbm="0.05" data-w="74" data-h="54" data-color="#9E7934" data-label="10&quot; Plate Ctn (0.05 CBM)">10" Plate Ctn (0.05 CBM)</option>
+              <option value="large" data-cbm="0.08" data-w="98" data-h="68" data-color="#3B1E48" data-label="12&quot; 4-Comp Ctn (0.08 CBM)">12" 4-Comp Ctn (0.08 CBM)</option>
+            </select>
+            <select id="cartonQty" class="ctrl">
+              <option value="10">10 Cartons</option>
+              <option value="25">25 Cartons</option>
+              <option value="50">50 Cartons</option>
+              <option value="100">100 Cartons</option>
+            </select>
+            <button class="btn btn-gold" onclick="loadSelectedCargo()">Load Into Container</button>
           </div>
-          <button class="btn btn-purple" id="gravyBtn" onclick="toggleGravy()">Simulate Hot Curry Service</button>
+          <div class="fill-bar-bg"><div class="fill-bar-inner" id="fillBar" style="width:0%;"></div></div>
+          <div id="cargoStats" style="font-size:0.8rem;font-weight:700;margin-bottom:10px;">0.00 / 28.00 CBM (0%)</div>
+          <div class="container-stage">
+            <div class="cargo-bay" id="cargoBay"></div>
+          </div>
+        </div>
+        <div class="summary-box" id="cargoBreakdown">
+          <strong>Loaded Manifest</strong>
+          <div style="font-size:0.82rem;color:var(--text-muted);">No cartons loaded yet.</div>
         </div>
       </div>
     </section>
 
     <section class="card-sec" id="offset-calc">
-      <h2>3. Plastic Offset Receipt &amp; Animated Compost Loop</h2>
-      <p class="sec-desc">Drag your order volume and watch the live canvas loop illustrate 60-day return to soil.</p>
+      <h2>3. Plastic Offset Receipt</h2>
       <div class="grid-2">
         <div>
-          <label for="plateRange" style="font-size:0.78rem;font-weight:800;color:var(--text-primary);">Order Volume: <span id="plateCountLabel">25,000</span> plates</label>
-          <input id="plateRange" type="range" min="5000" max="250000" step="5000" value="25000" style="width:100%;accent-color:var(--accent-gold-bright);margin:8px 0 14px;" />
-          <canvas id="compostLoop" class="loop-canvas" width="720" height="150"></canvas>
+          <label for="plateRange" style="font-size:0.78rem;font-weight:800;">Order Volume: <span id="plateCountLabel">25,000</span> plates</label>
+          <input id="plateRange" type="range" min="5000" max="250000" step="5000" value="25000" style="width:100%;accent-color:var(--accent-gold-bright);margin:10px 0;" />
         </div>
         <div class="receipt">
           <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;">IMPACT RECEIPT</div>
           <div class="receipt-line"><span>Plates Switched</span><strong id="rcPlates">25,000</strong></div>
-          <div class="receipt-line"><span>Trees Felled</span><strong>0</strong></div>
           <div class="receipt-line"><span>Plastic Avoided (est.)</span><strong id="rcPlastic">300 kg</strong></div>
           <div class="receipt-line"><span>End of Life</span><strong>Compost (~60d)</strong></div>
         </div>
       </div>
     </section>
 
-    <section class="card-sec" id="container-tetris">
-      <h2>4. 20ft / 40ft Container Carton Packer</h2>
-      <p class="sec-desc">Stack cartons visually to check container fill for London (UK) and New York (US) lanes.</p>
-      <div class="chip-row">
-        <button class="chip active" id="fcl20" onclick="setContainer(28, this)">20ft FCL (~28 CBM)</button>
-        <button class="chip" id="fcl40" onclick="setContainer(67, this)">40ft HC (~67 CBM)</button>
-        <button class="chip" onclick="resetContainer()">Reset Container</button>
-      </div>
-      <div class="chip-row">
-        <button class="btn btn-soft" onclick="addCartons('AN-RP-10', 10, 0.48, '#3B1E48')">+10 ctn 10" Round</button>
-        <button class="btn btn-soft" onclick="addCartons('AN-SP-10', 10, 0.50, '#9E7934')">+10 ctn 10" Square</button>
-        <button class="btn btn-soft" onclick="addCartons('AN-CP-12-4', 10, 0.62, '#5D356E')">+10 ctn 12" 4-Comp</button>
-        <button class="btn btn-soft" onclick="addCartons('AN-BW-04', 10, 0.25, '#2E6B4F')">+10 ctn 4" Bowl</button>
-      </div>
-      <div class="fill-bar-bg"><div class="fill-bar-inner" id="fillBar" style="width:0%;"></div></div>
-      <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;margin-bottom:10px;">
-        <span id="containerStats">0.00 / 28 CBM used (0%)</span>
-        <span id="containerHint" style="color:var(--accent-gold);">Add cartons to start packing</span>
-      </div>
-      <div class="container-box" id="containerBox"></div>
-    </section>
-
     <section class="card-sec" id="sample-kit">
-      <h2>5. Build Your 5-Piece Courier Sample Kit</h2>
-      <p class="sec-desc">Pick up to 5 pieces using your uploaded thumbnails and send a pre-filled WhatsApp inquiry.</p>
+      <h2>4. 5-Piece Courier Sample Kit</h2>
       <div class="kit-grid" id="kitGrid"></div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
         <input id="kitCity" type="text" placeholder="Destination city / port (e.g., London, New York)" style="flex:1;min-width:240px;padding:11px 14px;border-radius:999px;border:1px solid var(--border-gold);background:var(--bg-subtle);color:var(--text-primary);font-family:inherit;" />
         <button class="btn btn-gold" onclick="sendKitWhatsApp()">Request Sample Kit via WhatsApp →</button>
       </div>
@@ -324,72 +271,97 @@
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
     themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
-    const SKU_ASSETS = [
-      { id: "AN-CP-12-4", label: '12" 4-Comp', img: "arecaplate.png" },
-      { id: "AN-RP-10", label: '10" Round', img: "arecaplate.png" },
-      { id: "BG-RP-10", label: "Bagasse", img: "bagasseplate.png" },
-      { id: "BW-SPN-16", label: "Birchwood", img: "birchwood.png" },
-      { id: "CS-350", label: "Coconut Bowl", img: "coconutshell.png" },
-      { id: "CP-12OZ", label: "Bio Cups", img: "cups.png" },
-      { id: "SL-RP-10", label: "Sal Leaf", img: "salleaf.png" },
-      { id: "BT-ADULT", label: "Toothbrush", img: "toothbrush.png" }
+    const TABLE_SKUS = [
+      { id: "AN-CP-12-4", label: '12" 4-Comp', img: "arecaplate.png", sizePx: 170, shape: "shape-square" },
+      { id: "AN-RP-10", label: '10" Round', img: "arecaplate.png", sizePx: 145, shape: "shape-round" },
+      { id: "BG-RP-10", label: '10" Bagasse', img: "bagasseplate.png", sizePx: 145, shape: "shape-round" },
+      { id: "CS-350", label: '6" Bowl', img: "coconutshell.png", sizePx: 108, shape: "shape-round" },
+      { id: "AN-BW-04", label: '4" Bowl', img: "salleaf.png", sizePx: 82, shape: "shape-round" },
+      { id: "BW-SPN-16", label: "Cutlery", img: "birchwood.png", sizePx: 92, shape: "shape-cutlery" }
     ];
 
-    const skuButtons = document.getElementById("skuButtons");
-    skuButtons.innerHTML = SKU_ASSETS.map((s) =>
-      `<button class="btn btn-soft" onclick="addPiece('${s.id}')">+ ${s.label}</button>`
+    document.getElementById("skuButtons").innerHTML = TABLE_SKUS.map((s) =>
+      `<button class="btn btn-soft" onclick="addTableSku('${s.id}')">+ ${s.label}</button>`
     ).join("");
 
-    let tableItems = [];
+    let placedSkus = ["AN-CP-12-4", "CS-350", "AN-BW-04"];
     function renderTable() {
-      const grid = document.getElementById("placedGrid");
-      const sum = document.getElementById("tableSummary");
-      if (!tableItems.length) {
-        grid.innerHTML = "";
-        sum.textContent = "Click SKUs on the left to add them to your table.";
+      const table = document.getElementById("diningTable");
+      const summary = document.getElementById("tableSummary");
+      table.innerHTML = placedSkus.map((id, idx) => {
+        const s = TABLE_SKUS.find((x) => x.id === id) || TABLE_SKUS[0];
+        const h = s.shape === "shape-cutlery" ? 56 : s.sizePx;
+        return `<button type="button" class="table-piece ${s.shape}" onclick="removeTableSku(${idx})" title="Click to remove">
+          <img src="${s.img}" alt="${s.label}" style="width:${s.sizePx}px;height:${h}px;" onerror="this.src='eco-hero.png'" />
+          <span>${s.label} ×</span>
+        </button>`;
+      }).join("");
+      if (!placedSkus.length) {
+        summary.textContent = "No pieces placed yet.";
         return;
       }
-      grid.innerHTML = tableItems.map((id, i) => {
-        const meta = SKU_ASSETS.find((x) => x.id === id) || SKU_ASSETS[0];
-        return `<div class="placed-card"><img src="${meta.img}" alt="${meta.label}" onerror="this.src='eco-hero.png'" /><span>${meta.label}</span><button onclick="removePiece(${i})">Remove</button></div>`;
-      }).join("");
       const counts = {};
-      tableItems.forEach((id) => counts[id] = (counts[id] || 0) + 1);
-      sum.innerHTML = Object.entries(counts).map(([k, v]) => `<div>• ${v} × ${k}</div>`).join("");
+      placedSkus.forEach((id) => counts[id] = (counts[id] || 0) + 1);
+      summary.innerHTML = Object.entries(counts).map(([k, v]) => `<div>• ${v} × ${k}</div>`).join("");
     }
-    function addPiece(id) { tableItems.push(id); renderTable(); }
-    function removePiece(i) { tableItems.splice(i, 1); renderTable(); }
-    function clearTable() { tableItems = []; renderTable(); }
-    function loadPreset(type) {
-      if (type === "gala") tableItems = ["AN-CP-12-4", "AN-RP-10", "CS-350", "BW-SPN-16"];
-      if (type === "thali") tableItems = ["AN-CP-12-4", "SL-RP-10", "CS-350"];
-      if (type === "cafe") tableItems = ["CP-12OZ", "BG-RP-10", "BW-SPN-16"];
-      renderTable();
-    }
+    function addTableSku(id) { placedSkus.push(id); renderTable(); }
+    function removeTableSku(i) { placedSkus.splice(i, 1); renderTable(); }
+    function clearTable() { placedSkus = []; renderTable(); }
     function sendTableWhatsApp() {
-      const msg = tableItems.length
-        ? `Hi AyushNexus, I built this table setup and would like a quote:\n- ${tableItems.join("\n- ")}`
-        : "Hi AyushNexus, I'd like a quote for your biodegradable tableware.";
+      const msg = placedSkus.length
+        ? `Hi AyushNexus, table setup quote:\n- ${placedSkus.join("\n- ")}`
+        : "Hi AyushNexus, I'd like a quote.";
       window.open(`https://wa.me/919035619018?text=${encodeURIComponent(msg)}`, "_blank");
     }
+    renderTable();
 
-    let gravySim = false;
-    function setGrain(src, filter, text, btn) {
-      document.querySelectorAll("#grain-lab .chip").forEach((b) => b.classList.remove("active"));
+    let maxCbm = 28, containerName = "20ft FCL", cargoItems = [];
+    function setContainer(cbm, name, btn) {
+      maxCbm = cbm; containerName = name;
+      document.querySelectorAll("#c20, #c40").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      const img = document.getElementById("grainImg");
-      img.src = src;
-      img.style.filter = gravySim ? `${filter} saturate(1.25)` : filter;
-      document.getElementById("grainCaption").textContent = text + (gravySim ? " • Hot gravy test active (0% leak)" : "");
+      renderCargo();
     }
-    function toggleGravy() {
-      gravySim = !gravySim;
-      document.getElementById("gravyBtn").textContent = gravySim ? "Reset Service Test" : "Simulate Hot Curry Service";
-      const img = document.getElementById("grainImg");
-      img.style.transform = gravySim ? "scale(1.03)" : "scale(1)";
-      const base = document.getElementById("grainCaption").textContent.split(" • Hot gravy")[0];
-      document.getElementById("grainCaption").textContent = gravySim ? `${base} • Hot gravy test active (0% leak)` : base;
+    function loadSelectedCargo() {
+      const sel = document.getElementById("cartonType");
+      const opt = sel.options[sel.selectedIndex];
+      const unitCbm = Number(opt.dataset.cbm);
+      const qty = Number(document.getElementById("cartonQty").value);
+      const totalAdd = unitCbm * qty;
+      const current = cargoItems.reduce((a, b) => a + b.totalCbm, 0);
+      if (current + totalAdd > maxCbm) {
+        alert(`Exceeds ${containerName} capacity (${maxCbm} CBM). Switch to 40ft HC or clear.`);
+        return;
+      }
+      cargoItems.push({
+        label: opt.dataset.label, qty, totalCbm: totalAdd,
+        w: Number(opt.dataset.w), h: Number(opt.dataset.h), color: opt.dataset.color
+      });
+      renderCargo();
     }
+    function resetCargo() { cargoItems = []; renderCargo(); }
+    function renderCargo() {
+      const bay = document.getElementById("cargoBay");
+      const breakdown = document.getElementById("cargoBreakdown");
+      const used = cargoItems.reduce((a, b) => a + b.totalCbm, 0);
+      const pct = Math.min(100, (used / maxCbm) * 100);
+      document.getElementById("fillBar").style.width = `${pct}%`;
+      document.getElementById("cargoStats").textContent = `${used.toFixed(2)} / ${maxCbm.toFixed(2)} CBM (${pct.toFixed(0)}%)`;
+
+      const blocks = [];
+      cargoItems.forEach((item) => {
+        const visualBlocks = Math.max(1, Math.min(18, Math.ceil(item.qty / 10)));
+        for (let i = 0; i < visualBlocks; i++) {
+          blocks.push(`<div class="cargo-box" style="width:${item.w}px;height:${item.h}px;background:${item.color};">${item.label.split(" ")[0]}<br>${item.qty}</div>`);
+        }
+      });
+      bay.innerHTML = blocks.join("");
+
+      breakdown.innerHTML = `<strong>Loaded Manifest (${containerName})</strong>` + (cargoItems.length
+        ? cargoItems.map((c) => `<div style="font-size:0.8rem;">• ${c.qty} × ${c.label.split(" (")[0]} — <b>${c.totalCbm.toFixed(2)} CBM</b></div>`).join("")
+        : `<div style="font-size:0.82rem;color:var(--text-muted);">No cartons loaded yet.</div>`);
+    }
+    renderCargo();
 
     const plateRange = document.getElementById("plateRange");
     plateRange.addEventListener("input", () => {
@@ -399,66 +371,10 @@
       document.getElementById("rcPlastic").textContent = `${Math.round(n * 0.012).toLocaleString()} kg`;
     });
 
-    const loopCanvas = document.getElementById("compostLoop");
-    const lctx = loopCanvas.getContext("2d");
-    let t = 0;
-    function drawLoop() {
-      t += 0.012;
-      const p = (Math.sin(t) + 1) / 2;
-      lctx.clearRect(0, 0, loopCanvas.width, loopCanvas.height);
-      lctx.fillStyle = "#190D22";
-      lctx.fillRect(0, 0, loopCanvas.width, loopCanvas.height);
-      lctx.fillStyle = "#F4DEAE";
-      lctx.font = "700 16px Montserrat, sans-serif";
-      lctx.fillText(`Compost Cycle Preview: Day ${Math.max(1, Math.round(p * 60))} / 60`, 24, 34);
-      const r = 42 * (1 - p * 0.72);
-      lctx.beginPath();
-      lctx.arc(140, 96, Math.max(8, r), 0, Math.PI * 2);
-      lctx.fillStyle = p > 0.65 ? "#69A372" : "#C5A059";
-      lctx.fill();
-      lctx.fillStyle = "#E8DFEE";
-      lctx.font = "500 14px Montserrat, sans-serif";
-      lctx.fillText(p > 0.65 ? "Returning as soil nutrients" : "Natural palm sheath breaking down", 215, 100);
-      requestAnimationFrame(drawLoop);
-    }
-    drawLoop();
-
-    let maxCbm = 28, usedCbm = 0;
-    function setContainer(cbm, btn) {
-      maxCbm = cbm;
-      document.querySelectorAll("#fcl20, #fcl40").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      updateContainerUi();
-    }
-    function addCartons(sku, qty, cbm, color) {
-      if (usedCbm + cbm > maxCbm) {
-        document.getElementById("containerHint").textContent = "Container full! Switch to 40ft HC or reset.";
-        return;
-      }
-      usedCbm += cbm;
-      const tile = document.createElement("div");
-      tile.className = "carton-tile";
-      tile.style.background = color;
-      tile.textContent = `${qty}× ${sku}`;
-      document.getElementById("containerBox").appendChild(tile);
-      updateContainerUi();
-    }
-    function resetContainer() {
-      usedCbm = 0;
-      document.getElementById("containerBox").innerHTML = "";
-      updateContainerUi();
-    }
-    function updateContainerUi() {
-      const pct = Math.min(100, Math.round((usedCbm / maxCbm) * 100));
-      document.getElementById("fillBar").style.width = `${pct}%`;
-      document.getElementById("containerStats").textContent = `${usedCbm.toFixed(2)} / ${maxCbm} CBM used (${pct}%)`;
-      document.getElementById("containerHint").textContent = pct >= 95 ? "Optimally packed!" : `Room for ~${Math.max(0, maxCbm - usedCbm).toFixed(2)} CBM more`;
-    }
-
     let selectedKit = [];
     const kitGrid = document.getElementById("kitGrid");
     function renderKit() {
-      kitGrid.innerHTML = SKU_ASSETS.slice(0, 6).map((k) => `
+      kitGrid.innerHTML = TABLE_SKUS.map((k) => `
         <button type="button" class="kit-item ${selectedKit.includes(k.id) ? "selected" : ""}" onclick="toggleKit('${k.id}')">
           <img src="${k.img}" alt="${k.label}" onerror="this.src='eco-hero.png'" />
           <strong>${k.label}</strong>
