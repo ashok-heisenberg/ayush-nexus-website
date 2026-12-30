@@ -79,10 +79,10 @@
       backdrop-filter: blur(12px);
     }
 
-    .brand-cluster { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-cluster { display: flex; align-items: center; gap: 14px; text-decoration: none; text-transform: none; letter-spacing: normal; }
     .header-logo { height: 60px; width: auto; object-fit: contain; border-radius: 6px; cursor: pointer; }
-    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.95rem; font-weight: 700; color: var(--text-primary); line-height: 1; }
-    .brand-sub { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-gold); font-weight: 700; }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.95rem; font-weight: 700; color: var(--text-primary); line-height: 1; text-transform: none; letter-spacing: normal; }
+    .brand-sub { font-family: 'Montserrat', sans-serif; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-gold); font-weight: 700; }
 
     .nav-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
     .nav-links a {
@@ -139,12 +139,18 @@
       border: 1px solid var(--border-gold);
       box-shadow: var(--shadow-surface);
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
+      grid-template-columns: 1.25fr 0.95fr;
       gap: 32px;
-      align-items: center;
+      align-items: stretch;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .purpose-eyebrow {
       display: inline-block;
+      align-self: flex-start;
       padding: 6px 14px;
       border-radius: 999px;
       background: rgba(212, 178, 110, 0.2);
@@ -206,7 +212,9 @@
     /* Interactive Before/After Swap Slider Card */
     .swap-stage {
       position: relative;
-      height: 290px;
+      width: 100%;
+      height: 100%;
+      min-height: 330px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(212, 178, 110, 0.45);
@@ -221,6 +229,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
     }
     .swap-plastic {
@@ -296,6 +305,76 @@
     h2.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.1rem, 3.2vw, 2.95rem); color: var(--text-primary); margin: 0 0 10px; text-align: center; font-weight: 700; }
     .section-subtitle { text-align: center; max-width: 720px; margin: 0 auto 28px; font-size: 0.92rem; color: var(--text-muted); }
 
+    /* Catalog card grid */
+    .sku-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+    .sku-card {
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      background: var(--bg-surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      color: var(--text-body);
+      box-shadow: 0 10px 28px rgba(38, 18, 48, 0.06);
+    }
+    .sku-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      box-shadow: 0 16px 36px rgba(38, 18, 48, 0.12);
+    }
+    .sku-thumb-wrap { padding: 14px 14px 0; }
+    .sku-thumb {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+    .sku-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+    .sku-card h3 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+    .spec-rows { display: grid; gap: 10px; font-size: 0.78rem; color: var(--text-muted); }
+    .spec-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .spec-label { font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+    .spec-value-price { font-weight: 800; color: var(--accent-purple); font-variant-numeric: tabular-nums; text-align: right; }
+    .spec-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+    .spec-chip {
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .sku-shipping {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    /* Supply-Chain Reel */
     .film-stage {
       border-radius: 16px;
       overflow: hidden;
@@ -342,101 +421,6 @@
     .stage-caption strong { color: var(--text-primary); font-size: 0.95rem; display: block; }
     .stage-caption p { margin: 4px 0 0; font-size: 0.88rem; color: var(--text-muted); }
 
-    /* Catalog card grid modeled on reference layout */
-    .sku-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
-    .sku-card {
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      background: var(--bg-surface);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-      color: var(--text-body);
-      box-shadow: 0 10px 28px rgba(38, 18, 48, 0.06);
-    }
-    .sku-card:hover {
-      transform: translateY(-4px);
-      background: var(--bg-card-hover);
-      box-shadow: 0 16px 36px rgba(38, 18, 48, 0.12);
-    }
-    .sku-thumb-wrap {
-      padding: 14px 14px 0;
-    }
-    .sku-thumb {
-      width: 100%;
-      height: 215px;
-      object-fit: cover;
-      display: block;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-    }
-    .sku-body {
-      padding: 18px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 12px;
-    }
-    .sku-card h3 {
-      margin: 0;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.15;
-    }
-    .spec-rows {
-      display: grid;
-      gap: 10px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-    .spec-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .spec-label {
-      font-weight: 700;
-      color: var(--text-primary);
-      white-space: nowrap;
-    }
-    .spec-value-price {
-      font-weight: 800;
-      color: var(--accent-purple);
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-    }
-    .spec-chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 5px;
-    }
-    .spec-chip {
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      font-size: 0.68rem;
-      font-weight: 600;
-      line-height: 1.35;
-    }
-    .sku-shipping {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--accent-purple);
-      text-align: center;
-      letter-spacing: 0.2px;
-    }
-
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .form-field { margin-bottom: 18px; }
     .form-field label { display: block; font-size: 0.7rem; letter-spacing: 1.6px; font-weight: 800; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 6px; }
@@ -474,10 +458,10 @@
     </a>
 
     <nav class="nav-links">
-      <a href="#lifecycle">Lifecycle Reel</a>
       <a href="#products">Categories</a>
       <a href="interactive.html">Interactive Setup</a>
       <a href="#contact">RFQ</a>
+      <a href="#lifecycle">Lifecycle Reel</a>
     </nav>
 
     <div class="header-controls">
@@ -511,21 +495,21 @@
 
   <div class="purpose-hero">
     <div class="purpose-card">
-      <div>
+      <div class="hero-copy">
         <span class="purpose-eyebrow">Why Are You Here? To Leave Plastic Behind.</span>
         <h1>Choose tableware that returns to the earth instead of landfills.</h1>
         <p>Every plate you switch from plastic to fallen Areca palm sheaths protects forest canopies, elevates dining tables, and finishes its life as natural compost.</p>
         <div class="hero-actions">
-          <a href="#lifecycle" class="btn-gold">Watch Supply-Chain Reel</a>
-          <a href="#products" class="btn-outline">Explore Categories</a>
+          <a href="#products" class="btn-gold">Explore Categories</a>
+          <a href="#lifecycle" class="btn-outline">Watch Supply-Chain Reel</a>
           <a href="interactive.html" class="btn-interactive">✨ Try Interactive Setup — It's Fun</a>
         </div>
       </div>
 
       <div class="swap-stage" id="swapStage">
         <div class="swap-layer swap-areca">
-          <img src="arecaplate.png" alt="AyushNexus Areca Plate" />
-          <span class="swap-badge swap-badge-right">Areca • Composts in ~60 Days</span>
+          <img src="eco-hero.png" alt="Eco-friendly seedling sprouting in rich soil" />
+          <span class="swap-badge swap-badge-right">Earth-First • Compostable</span>
         </div>
         <div class="swap-layer swap-plastic" id="swapPlastic">
           <div class="plastic-mock">
@@ -536,51 +520,11 @@
           </div>
           <span class="swap-badge swap-badge-left">Plastic</span>
         </div>
-        <input type="range" id="swapSlider" class="swap-range" min="0" max="100" value="48" aria-label="Compare plastic vs Areca plate" />
+        <input type="range" id="swapSlider" class="swap-range" min="0" max="100" value="48" aria-label="Compare plastic vs eco-friendly return to earth" />
         <div class="swap-handle" id="swapHandle">↔</div>
       </div>
     </div>
   </div>
-
-  <section id="lifecycle">
-    <h2 class="section-title">From Palm Grove to Your Doorstep</h2>
-    <p class="section-subtitle">
-      Areca tree &amp; fallen leaf → worker collection → press machine → carton packing → container truck → ocean ship → doorstep truck.
-    </p>
-
-    <div class="film-stage">
-      <canvas id="reelCanvas" class="reel-canvas" width="1280" height="720" aria-label="Animated 7-stage Areca palm lifecycle reel"></canvas>
-      <video id="customVideo" class="reel-video" controls playsinline></video>
-
-      <div class="reel-bar">
-        <div class="reel-transport">
-          <button type="button" id="reelPlayBtn" class="btn-gold">Pause</button>
-          <button type="button" id="reelRestartBtn" class="btn-outline">Restart</button>
-          <label class="btn-outline" style="cursor:pointer;">
-            Load MP4
-            <input type="file" id="mp4Input" accept="video/mp4,video/webm" hidden />
-          </label>
-          <button type="button" id="useCanvasBtn" class="stage-tab" style="display:none;">Back to Animation</button>
-        </div>
-        <input type="range" id="reelScrubber" class="scrubber" min="0" max="2800" value="0" aria-label="Timeline scrubber" />
-      </div>
-
-      <div class="stage-tabs" id="clipCues">
-        <button type="button" class="stage-tab active" data-stage="0">1. Tree &amp; Leaf</button>
-        <button type="button" class="stage-tab" data-stage="1">2. Gathering</button>
-        <button type="button" class="stage-tab" data-stage="2">3. Press Machine</button>
-        <button type="button" class="stage-tab" data-stage="3">4. Cartons</button>
-        <button type="button" class="stage-tab" data-stage="4">5. Port Truck</button>
-        <button type="button" class="stage-tab" data-stage="5">6. Ocean Ship</button>
-        <button type="button" class="stage-tab" data-stage="6">7. Doorstep</button>
-      </div>
-
-      <div class="stage-caption" id="reelCaption">
-        <strong>1. Areca Tree &amp; Fallen Leaf</strong>
-        <p>Naturally shed sheaths drop onto South Indian groves without felling a single tree.</p>
-      </div>
-    </div>
-  </section>
 
   <section id="products">
     <h2 class="section-title">Biodegradable Export Categories</h2>
@@ -631,6 +575,47 @@
     </form>
   </section>
 
+  <!-- Supply-Chain Reel moved to the end -->
+  <section id="lifecycle">
+    <h2 class="section-title">From Palm Grove to Your Doorstep</h2>
+    <p class="section-subtitle">
+      Areca tree &amp; fallen leaf → worker collection → press machine → carton packing → container truck → ocean ship → doorstep truck.
+    </p>
+
+    <div class="film-stage">
+      <canvas id="reelCanvas" class="reel-canvas" width="1280" height="720" aria-label="Animated 7-stage Areca palm lifecycle reel"></canvas>
+      <video id="customVideo" class="reel-video" controls playsinline></video>
+
+      <div class="reel-bar">
+        <div class="reel-transport">
+          <button type="button" id="reelPlayBtn" class="btn-gold">Pause</button>
+          <button type="button" id="reelRestartBtn" class="btn-outline">Restart</button>
+          <label class="btn-outline" style="cursor:pointer;">
+            Load MP4
+            <input type="file" id="mp4Input" accept="video/mp4,video/webm" hidden />
+          </label>
+          <button type="button" id="useCanvasBtn" class="stage-tab" style="display:none;">Back to Animation</button>
+        </div>
+        <input type="range" id="reelScrubber" class="scrubber" min="0" max="2800" value="0" aria-label="Timeline scrubber" />
+      </div>
+
+      <div class="stage-tabs" id="clipCues">
+        <button type="button" class="stage-tab active" data-stage="0">1. Tree &amp; Leaf</button>
+        <button type="button" class="stage-tab" data-stage="1">2. Gathering</button>
+        <button type="button" class="stage-tab" data-stage="2">3. Press Machine</button>
+        <button type="button" class="stage-tab" data-stage="3">4. Cartons</button>
+        <button type="button" class="stage-tab" data-stage="4">5. Port Truck</button>
+        <button type="button" class="stage-tab" data-stage="5">6. Ocean Ship</button>
+        <button type="button" class="stage-tab" data-stage="6">7. Doorstep</button>
+      </div>
+
+      <div class="stage-caption" id="reelCaption">
+        <strong>1. Areca Tree &amp; Fallen Leaf</strong>
+        <p>Naturally shed sheaths drop onto South Indian groves without felling a single tree.</p>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <p>AYUSHNEXUS PRIVATE LIMITED</p>
     <p style="font-size: 0.9rem; opacity: 0.75; margin-top: 6px;">&copy; 2026 | Purely Indian. Truly Global.</p>
@@ -652,7 +637,7 @@
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
     themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
-    /* --- HERO PLASTIC VS ARECA SLIDER --- */
+    /* --- HERO PLASTIC VS ECO SLIDER --- */
     const swapSlider = document.getElementById("swapSlider");
     const swapPlastic = document.getElementById("swapPlastic");
     const swapHandle = document.getElementById("swapHandle");
