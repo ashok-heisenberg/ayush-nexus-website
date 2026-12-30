@@ -51,7 +51,7 @@
       border-bottom: 1px solid var(--border-gold);
       position: sticky; top: 0; z-index: 1000; gap: 14px; flex-wrap: wrap;
     }
-    .brand-cluster { display: flex; align-items: center; gap: 12px; text-decoration: none; text-transform: none; letter-spacing: normal; }
+    .brand-cluster { display: flex; align-items: center; gap: 12px; text-decoration: none; }
     .header-logo { height: 50px; width: auto; object-fit: contain; border-radius: 6px; }
     .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; font-weight: 700; color: var(--text-primary); line-height: 1; }
     .brand-sub { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent-gold); font-weight: 700; }
@@ -59,16 +59,16 @@
     .nav-links a { color: var(--text-primary); text-decoration: none; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
     .ctrl {
       padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border-gold);
-      background: var(--bg-subtle); color: var(--text-primary); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+      background: var(--bg-subtle); color: var(--text-primary); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-decoration: none;
     }
     .wrap { max-width: 1180px; margin: 28px auto; padding: 0 20px 60px; display: grid; gap: 28px; }
     .card-sec {
       background: var(--bg-surface); border: 1px solid var(--border-subtle);
       border-radius: 18px; padding: 34px; box-shadow: var(--shadow-surface);
     }
-    .card-sec h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.7rem, 2.6vw, 2.3rem); color: var(--text-primary); margin: 0 0 6px; }
+    .card-sec h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.75rem, 2.7vw, 2.35rem); color: var(--text-primary); margin: 0 0 6px; }
     .sec-desc { color: var(--text-muted); font-size: 0.88rem; margin: 0 0 20px; }
-    .grid-2 { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 24px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: start; }
     .btn {
       padding: 10px 16px; border-radius: 999px; border: none; font-family: inherit;
       font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px;
@@ -76,71 +76,20 @@
     }
     .btn-gold { background: var(--accent-gold-bright); color: #160C1C; }
     .btn-soft { background: var(--bg-subtle); color: var(--text-primary); border: 1px solid var(--border-gold); }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
     .chip {
       padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-gold);
       background: var(--bg-subtle); color: var(--text-primary); font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
     .chip.active { background: var(--accent-purple); color: var(--accent-purple-contrast); border-color: var(--accent-purple); }
-
-    /* Proportional dining table surface */
-    .dining-table {
-      border-radius: 22px; padding: 26px; min-height: 330px;
-      border: 10px solid #4A2B18;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(255,235,196,0.08), transparent 65%),
-        repeating-linear-gradient(90deg, #351E12 0px, #3E2416 14px, #2F1A0F 28px);
-      box-shadow: inset 0 0 40px rgba(0,0,0,0.45);
-      display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center;
-    }
-    .table-piece {
-      position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
-      background: transparent; border: none; cursor: pointer; color: #F7F0FA;
-    }
-    .table-piece img {
-      object-fit: cover; border: 2px solid rgba(244, 222, 174, 0.7);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.45); transition: transform 0.2s ease;
-    }
-    .table-piece:hover img { transform: scale(1.04); }
-    .shape-round img { border-radius: 50%; }
-    .shape-square img { border-radius: 12px; }
-    .shape-cutlery img { border-radius: 10px; }
-    .table-piece span {
-      background: rgba(20,10,24,0.82); color: #F4DEAE; padding: 2px 8px;
-      border-radius: 999px; font-size: 0.66rem; font-weight: 700;
-    }
     .summary-box {
       background: var(--bg-subtle); border: 1px solid var(--border-gold);
       border-radius: 14px; padding: 20px; display: grid; gap: 12px;
     }
-
-    /* Container visual loader */
-    .container-stage {
-      position: relative; border-radius: 16px; overflow: hidden;
-      border: 2px solid var(--border-gold); min-height: 300px;
-      background: #140B1A url("container-open.png") center / cover no-repeat;
-      display: flex; align-items: flex-end; padding: 22px;
+    .stage-canvas {
+      width: 100%; border-radius: 16px; border: 2px solid var(--border-gold);
+      background: #140B1A; display: block;
     }
-    .container-stage::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(14,8,20,0.18) 0%, rgba(14,8,20,0.72) 100%);
-    }
-    .cargo-bay {
-      position: relative; z-index: 2; width: 100%; min-height: 170px;
-      border: 2px dashed rgba(244,222,174,0.55); border-radius: 12px;
-      background: rgba(14,8,20,0.42); padding: 12px;
-      display: flex; flex-wrap: wrap-reverse; align-content: flex-start; gap: 8px;
-    }
-    .cargo-box {
-      border-radius: 6px; border: 1px solid rgba(255,255,255,0.35);
-      color: #FFF; font-size: 0.66rem; font-weight: 800;
-      display: grid; place-items: center; text-align: center; padding: 4px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
-    }
-    .fill-bar-bg { height: 16px; border-radius: 999px; background: var(--border-subtle); overflow: hidden; margin: 12px 0 6px; }
-    .fill-bar-inner { height: 100%; background: linear-gradient(90deg, var(--accent-purple), var(--accent-gold-bright)); transition: width 0.25s ease; }
-
-    /* Receipt & sample kit */
     .receipt {
       background: #FFFDF8; color: #261230; border: 2px dashed var(--accent-gold);
       border-radius: 14px; padding: 22px; font-family: 'Courier New', monospace; font-size: 0.86rem;
@@ -154,8 +103,7 @@
     }
     .kit-item img { width: 100%; height: 88px; object-fit: cover; border-radius: 8px; }
     .kit-item.selected { background: var(--accent-purple); color: var(--accent-purple-contrast); border-color: var(--accent-purple); }
-
-    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } .card-sec { padding: 24px 18px; } }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } .card-sec { padding: 24px 18px; } }
   </style>
 </head>
 <body>
@@ -168,66 +116,56 @@
       </div>
     </a>
     <nav class="nav-links">
-      <a href="#table-sandbox">Table Builder</a>
-      <a href="#container-loader">Container Loader</a>
+      <a href="#table-stage">Table Render</a>
+      <a href="#carton-stage">Carton Fill Reel</a>
       <a href="#offset-calc">Impact Receipt</a>
       <a href="#sample-kit">Sample Kit</a>
     </nav>
     <div style="display:flex;gap:8px;align-items:center;">
-      <a href="index.html" class="ctrl" style="text-decoration:none;">← Back Home</a>
+      <a href="index.html" class="ctrl">← Back Home</a>
       <button id="themeToggle" type="button" class="ctrl">Dark Mode</button>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="card-sec" id="table-sandbox">
-      <h2>1. Proportional Dining Table Setup</h2>
-      <p class="sec-desc">Each selected SKU renders at its relative table footprint (12" compartment, 10" plate, 6" bowl, 4" bowl). Tap any placed item to remove it.</p>
-      <div class="chip-row" id="skuButtons"></div>
+    <section class="card-sec" id="table-stage">
+      <h2>1. Live Table Render (Click SKUs to Place)</h2>
+      <p class="sec-desc">Tap a SKU to render it onto the table at its relative size with a set-down animation. Click any placed piece on the canvas to remove it.</p>
+      <div class="chip-row" id="skuPickers"></div>
       <div class="grid-2">
-        <div class="dining-table" id="diningTable"></div>
+        <canvas id="tableCanvas" class="stage-canvas" width="760" height="380"></canvas>
         <div class="summary-box">
-          <strong>Selected Table Pieces</strong>
-          <div id="tableSummary" style="font-size:0.84rem;color:var(--text-muted);">No pieces placed yet.</div>
-          <button class="btn btn-soft" onclick="clearTable()">Clear Table</button>
-          <button class="btn btn-gold" onclick="sendTableWhatsApp()">Request Setup on WhatsApp →</button>
+          <strong>Current Table Manifest</strong>
+          <div id="tableSummary" style="font-size:0.84rem;color:var(--text-muted);">Click a SKU to populate the table.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-soft" id="clearTableBtn">Clear Table</button>
+            <button type="button" class="btn btn-gold" id="tableWaBtn">Quote Table on WhatsApp →</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="card-sec" id="container-loader">
-      <h2>2. Container Carton Loader (Size + Volume)</h2>
-      <p class="sec-desc">Choose container size, carton dimension class, and volume to stack proportional boxes inside the container bay.</p>
-      <div class="chip-row">
-        <button class="chip active" id="c20" onclick="setContainer(28, '20ft FCL', this)">20ft FCL (28 CBM)</button>
-        <button class="chip" id="c40" onclick="setContainer(67, '40ft HC', this)">40ft HC (67 CBM)</button>
-        <button class="chip" onclick="resetCargo()">Clear Container</button>
-      </div>
+    <section class="card-sec" id="carton-stage">
+      <h2>2. Carton Box Volume Loader &amp; Clip Export</h2>
+      <p class="sec-desc">Pick the SKU type and volume—the animated cutaway drops plates in, scales the active carton fill and stacked box count up or down, and lets you export a short <code>.webm</code> clip.</p>
       <div class="grid-2">
-        <div>
-          <div class="chip-row" style="align-items:center;">
-            <select id="cartonType" class="ctrl">
-              <option value="small" data-cbm="0.03" data-w="52" data-h="42" data-color="#2E6B4F" data-label="Small Bowl Ctn (0.03 CBM)">Small Bowl Ctn (0.03 CBM)</option>
-              <option value="medium" data-cbm="0.05" data-w="74" data-h="54" data-color="#9E7934" data-label="10&quot; Plate Ctn (0.05 CBM)">10" Plate Ctn (0.05 CBM)</option>
-              <option value="large" data-cbm="0.08" data-w="98" data-h="68" data-color="#3B1E48" data-label="12&quot; 4-Comp Ctn (0.08 CBM)">12" 4-Comp Ctn (0.08 CBM)</option>
-            </select>
-            <select id="cartonQty" class="ctrl">
-              <option value="10">10 Cartons</option>
-              <option value="25">25 Cartons</option>
-              <option value="50">50 Cartons</option>
-              <option value="100">100 Cartons</option>
-            </select>
-            <button class="btn btn-gold" onclick="loadSelectedCargo()">Load Into Container</button>
+        <canvas id="cartonCanvas" class="stage-canvas" width="760" height="320"></canvas>
+        <div class="summary-box">
+          <label for="cartonSkuSelect" style="font-size:0.72rem;font-weight:800;color:var(--accent-gold);">Tableware Type</label>
+          <select id="cartonSkuSelect" class="ctrl" style="width:100%;border-radius:10px;padding:10px 12px;"></select>
+
+          <label for="volRange" style="font-size:0.72rem;font-weight:800;color:var(--accent-gold);">
+            Volume: <span id="volLabel">500</span> pieces
+          </label>
+          <input id="volRange" type="range" min="50" max="10000" step="50" value="500" style="width:100%;accent-color:var(--accent-gold-bright);" />
+          <input id="volInput" type="number" min="1" max="250000" step="50" value="500" class="ctrl" style="width:100%;border-radius:10px;padding:10px 12px;" />
+
+          <div id="cartonMeta" style="font-size:0.84rem;color:var(--text-body);"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-gold" id="replayLoadBtn">Replay Load Anim</button>
+            <button type="button" class="btn btn-soft" id="recordWebmBtn">Save Short Clip (.webm)</button>
           </div>
-          <div class="fill-bar-bg"><div class="fill-bar-inner" id="fillBar" style="width:0%;"></div></div>
-          <div id="cargoStats" style="font-size:0.8rem;font-weight:700;margin-bottom:10px;">0.00 / 28.00 CBM (0%)</div>
-          <div class="container-stage">
-            <div class="cargo-bay" id="cargoBay"></div>
-          </div>
-        </div>
-        <div class="summary-box" id="cargoBreakdown">
-          <strong>Loaded Manifest</strong>
-          <div style="font-size:0.82rem;color:var(--text-muted);">No cartons loaded yet.</div>
         </div>
       </div>
     </section>
@@ -253,7 +191,7 @@
       <div class="kit-grid" id="kitGrid"></div>
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
         <input id="kitCity" type="text" placeholder="Destination city / port (e.g., London, New York)" style="flex:1;min-width:240px;padding:11px 14px;border-radius:999px;border:1px solid var(--border-gold);background:var(--bg-subtle);color:var(--text-primary);font-family:inherit;" />
-        <button class="btn btn-gold" onclick="sendKitWhatsApp()">Request Sample Kit via WhatsApp →</button>
+        <button type="button" class="btn btn-gold" onclick="sendKitWhatsApp()">Request Sample Kit via WhatsApp →</button>
       </div>
       <div id="kitNote" style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">Selected: 0 / 5 pieces</div>
     </section>
@@ -271,97 +209,211 @@
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
     themeToggle.addEventListener("click", () => applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark"));
 
-    const TABLE_SKUS = [
-      { id: "AN-CP-12-4", label: '12" 4-Comp', img: "arecaplate.png", sizePx: 170, shape: "shape-square" },
-      { id: "AN-RP-10", label: '10" Round', img: "arecaplate.png", sizePx: 145, shape: "shape-round" },
-      { id: "BG-RP-10", label: '10" Bagasse', img: "bagasseplate.png", sizePx: 145, shape: "shape-round" },
-      { id: "CS-350", label: '6" Bowl', img: "coconutshell.png", sizePx: 108, shape: "shape-round" },
-      { id: "AN-BW-04", label: '4" Bowl', img: "salleaf.png", sizePx: 82, shape: "shape-round" },
-      { id: "BW-SPN-16", label: "Cutlery", img: "birchwood.png", sizePx: 92, shape: "shape-cutlery" }
+    const SKU_DEFS = [
+      { id: "areca-12", label: '12" 4-Comp', src: "areca-comp-12in.png", fallback: "areca-sizes.png", radius: 76, perCtn: 50, cbm: 0.062, color: "#C5A059" },
+      { id: "areca-10", label: '10" Areca', src: "areca-round-10in.png", fallback: "arecaplate.png", radius: 64, perCtn: 100, cbm: 0.052, color: "#9E7934" },
+      { id: "bagasse-10", label: '10" Bagasse', src: "bagasse-round-10in.png", fallback: "bagasseplate.png", radius: 62, perCtn: 100, cbm: 0.048, color: "#6E8B74" },
+      { id: "coconut-6", label: "Coconut Bowl", src: "coconut-350ml.png", fallback: "coconutshell.png", radius: 50, perCtn: 50, cbm: 0.045, color: "#7C4D34" },
+      { id: "salleaf-10", label: "Sal Leaf", src: "salleaf-plate.png", fallback: "salleaf.png", radius: 58, perCtn: 200, cbm: 0.040, color: "#5F7E52" },
+      { id: "cups-12", label: "Bio Cups", src: "cup-12oz.png", fallback: "cups.png", radius: 42, perCtn: 500, cbm: 0.060, color: "#8C6838" }
     ];
 
-    document.getElementById("skuButtons").innerHTML = TABLE_SKUS.map((s) =>
-      `<button class="btn btn-soft" onclick="addTableSku('${s.id}')">+ ${s.label}</button>`
+    const imgs = {};
+    const tableBg = new Image();
+    tableBg.src = "table-spread.png";
+    SKU_DEFS.forEach((d) => {
+      const im = new Image();
+      im.onerror = () => { im.onerror = null; im.src = d.fallback; };
+      im.src = d.src;
+      imgs[d.id] = im;
+    });
+
+    let activeSku = SKU_DEFS[1];
+    let placed = [
+      { def: SKU_DEFS[0], x: 185, y: 190, born: performance.now() },
+      { def: SKU_DEFS[3], x: 435, y: 155, born: performance.now() }
+    ];
+
+    const pickerEl = document.getElementById("skuPickers");
+    const cartonSelect = document.getElementById("cartonSkuSelect");
+    pickerEl.innerHTML = SKU_DEFS.map((d) =>
+      `<button type="button" class="chip ${d.id === activeSku.id ? "active" : ""}" data-id="${d.id}">${d.label}</button>`
+    ).join("");
+    cartonSelect.innerHTML = SKU_DEFS.map((d) =>
+      `<option value="${d.id}" ${d.id === activeSku.id ? "selected" : ""}>${d.label} (${d.perCtn}/ctn, ${d.cbm} CBM)</option>`
     ).join("");
 
-    let placedSkus = ["AN-CP-12-4", "CS-350", "AN-BW-04"];
-    function renderTable() {
-      const table = document.getElementById("diningTable");
-      const summary = document.getElementById("tableSummary");
-      table.innerHTML = placedSkus.map((id, idx) => {
-        const s = TABLE_SKUS.find((x) => x.id === id) || TABLE_SKUS[0];
-        const h = s.shape === "shape-cutlery" ? 56 : s.sizePx;
-        return `<button type="button" class="table-piece ${s.shape}" onclick="removeTableSku(${idx})" title="Click to remove">
-          <img src="${s.img}" alt="${s.label}" style="width:${s.sizePx}px;height:${h}px;" onerror="this.src='eco-hero.png'" />
-          <span>${s.label} ×</span>
-        </button>`;
-      }).join("");
-      if (!placedSkus.length) {
-        summary.textContent = "No pieces placed yet.";
-        return;
-      }
+    function renderTableSummary() {
+      const el = document.getElementById("tableSummary");
+      if (!placed.length) { el.textContent = "Click a SKU to populate the table."; return; }
       const counts = {};
-      placedSkus.forEach((id) => counts[id] = (counts[id] || 0) + 1);
-      summary.innerHTML = Object.entries(counts).map(([k, v]) => `<div>• ${v} × ${k}</div>`).join("");
+      placed.forEach((p) => counts[p.def.label] = (counts[p.def.label] || 0) + 1);
+      el.innerHTML = Object.entries(counts).map(([k, v]) => `<div>• ${v} × ${k}</div>`).join("");
     }
-    function addTableSku(id) { placedSkus.push(id); renderTable(); }
-    function removeTableSku(i) { placedSkus.splice(i, 1); renderTable(); }
-    function clearTable() { placedSkus = []; renderTable(); }
-    function sendTableWhatsApp() {
-      const msg = placedSkus.length
-        ? `Hi AyushNexus, table setup quote:\n- ${placedSkus.join("\n- ")}`
-        : "Hi AyushNexus, I'd like a quote.";
+    renderTableSummary();
+
+    let animProgress = 0;
+    let displayedFill = 0;
+
+    function syncCartonSku(id) {
+      activeSku = SKU_DEFS.find((x) => x.id === id) || SKU_DEFS[0];
+      pickerEl.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.id === activeSku.id));
+      cartonSelect.value = activeSku.id;
+      animProgress = 0;
+      updateCartonMeta();
+    }
+
+    pickerEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-id]");
+      if (!btn) return;
+      syncCartonSku(btn.dataset.id);
+      const slot = placed.length % 6;
+      const x = 155 + (slot % 3) * 225;
+      const y = 120 + Math.floor(slot / 3) * 145;
+      placed.push({ def: activeSku, x, y, born: performance.now() });
+      if (placed.length > 6) placed.shift();
+      renderTableSummary();
+    });
+
+    cartonSelect.addEventListener("change", (e) => syncCartonSku(e.target.value));
+
+    const volRange = document.getElementById("volRange");
+    const volInput = document.getElementById("volInput");
+    function setVolume(v) {
+      const clean = Math.max(1, Number(v) || 1);
+      volInput.value = clean;
+      volRange.value = Math.min(10000, clean);
+      document.getElementById("volLabel").textContent = clean.toLocaleString();
+      animProgress = 0.25;
+      updateCartonMeta();
+    }
+    volRange.addEventListener("input", () => setVolume(volRange.value));
+    volInput.addEventListener("input", () => setVolume(volInput.value));
+
+    function updateCartonMeta() {
+      const vol = Math.max(1, Number(volInput.value) || 1);
+      const cartons = Math.ceil(vol / activeSku.perCtn);
+      const cbm = (cartons * activeSku.cbm).toFixed(2);
+      const fillPct = Math.round((((vol - 1) % activeSku.perCtn) + 1) / activeSku.perCtn * 100);
+      document.getElementById("cartonMeta").innerHTML =
+        `<b>${activeSku.label}</b><br>Total cartons: <b>${cartons}</b> (${cbm} CBM)<br>Active carton fill: <b>${fillPct}%</b>`;
+    }
+    updateCartonMeta();
+
+    const tCanvas = document.getElementById("tableCanvas");
+    const tCtx = tCanvas.getContext("2d");
+    tCanvas.addEventListener("click", (e) => {
+      const rect = tCanvas.getBoundingClientRect();
+      const px = (e.clientX - rect.left) * (tCanvas.width / rect.width);
+      const py = (e.clientY - rect.top) * (tCanvas.height / rect.height);
+      const idx = placed.findIndex((p) => Math.hypot(p.x - px, p.y - py) <= p.def.radius);
+      if (idx !== -1) { placed.splice(idx, 1); renderTableSummary(); }
+    });
+
+    document.getElementById("clearTableBtn").addEventListener("click", () => { placed = []; renderTableSummary(); });
+    document.getElementById("tableWaBtn").addEventListener("click", () => {
+      const items = placed.map((p) => p.def.label);
+      const msg = items.length ? `Hi AyushNexus, table setup quote:\n- ${items.join("\n- ")}` : "Hi AyushNexus, I'd like a quote.";
       window.open(`https://wa.me/919035619018?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-    renderTable();
+    });
 
-    let maxCbm = 28, containerName = "20ft FCL", cargoItems = [];
-    function setContainer(cbm, name, btn) {
-      maxCbm = cbm; containerName = name;
-      document.querySelectorAll("#c20, #c40").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderCargo();
-    }
-    function loadSelectedCargo() {
-      const sel = document.getElementById("cartonType");
-      const opt = sel.options[sel.selectedIndex];
-      const unitCbm = Number(opt.dataset.cbm);
-      const qty = Number(document.getElementById("cartonQty").value);
-      const totalAdd = unitCbm * qty;
-      const current = cargoItems.reduce((a, b) => a + b.totalCbm, 0);
-      if (current + totalAdd > maxCbm) {
-        alert(`Exceeds ${containerName} capacity (${maxCbm} CBM). Switch to 40ft HC or clear.`);
-        return;
+    const cCanvas = document.getElementById("cartonCanvas");
+    const cCtx = cCanvas.getContext("2d");
+    document.getElementById("replayLoadBtn").addEventListener("click", () => { animProgress = 0; });
+
+    function drawFrame(now) {
+      tCtx.clearRect(0, 0, tCanvas.width, tCanvas.height);
+      if (tableBg.complete && tableBg.naturalWidth) tCtx.drawImage(tableBg, 0, 0, tCanvas.width, tCanvas.height);
+      else { tCtx.fillStyle = "#2E190E"; tCtx.fillRect(0, 0, tCanvas.width, tCanvas.height); }
+      tCtx.fillStyle = "rgba(18, 9, 22, 0.34)";
+      tCtx.fillRect(0, 0, tCanvas.width, tCanvas.height);
+
+      placed.forEach((p) => {
+        const age = Math.min(1, (now - p.born) / 260);
+        const r = p.def.radius * (1.16 - 0.16 * age);
+        tCtx.save();
+        tCtx.translate(p.x, p.y);
+        tCtx.shadowColor = "rgba(0,0,0,0.55)";
+        tCtx.shadowBlur = 18;
+        tCtx.shadowOffsetY = 8;
+        tCtx.beginPath();
+        tCtx.arc(0, 0, r, 0, Math.PI * 2);
+        tCtx.closePath();
+        tCtx.clip();
+        const im = imgs[p.def.id];
+        if (im && im.complete && im.naturalWidth) tCtx.drawImage(im, -r, -r, r * 2, r * 2);
+        else { tCtx.fillStyle = p.def.color; tCtx.fillRect(-r, -r, r * 2, r * 2); }
+        tCtx.restore();
+      });
+
+      const vol = Math.max(1, Number(volInput.value) || 1);
+      const fullCartons = Math.floor(vol / activeSku.perCtn);
+      const rem = vol % activeSku.perCtn;
+      const targetFill = rem === 0 ? 1 : rem / activeSku.perCtn;
+      displayedFill += (targetFill - displayedFill) * 0.14;
+      animProgress = Math.min(1, animProgress + 0.035);
+
+      cCtx.fillStyle = "#140B1A";
+      cCtx.fillRect(0, 0, cCanvas.width, cCanvas.height);
+
+      // Stacked background cartons showing total volume
+      const stackShown = Math.min(8, fullCartons);
+      for (let s = 0; s < stackShown; s++) {
+        const sx = 64 + s * 22;
+        const sy = 246 - s * 14;
+        cCtx.fillStyle = "rgba(197,160,89,0.22)";
+        cCtx.strokeStyle = "rgba(244,222,174,0.45)";
+        cCtx.fillRect(sx, sy - 42, 76, 42);
+        cCtx.strokeRect(sx, sy - 42, 76, 42);
       }
-      cargoItems.push({
-        label: opt.dataset.label, qty, totalCbm: totalAdd,
-        w: Number(opt.dataset.w), h: Number(opt.dataset.h), color: opt.dataset.color
-      });
-      renderCargo();
-    }
-    function resetCargo() { cargoItems = []; renderCargo(); }
-    function renderCargo() {
-      const bay = document.getElementById("cargoBay");
-      const breakdown = document.getElementById("cargoBreakdown");
-      const used = cargoItems.reduce((a, b) => a + b.totalCbm, 0);
-      const pct = Math.min(100, (used / maxCbm) * 100);
-      document.getElementById("fillBar").style.width = `${pct}%`;
-      document.getElementById("cargoStats").textContent = `${used.toFixed(2)} / ${maxCbm.toFixed(2)} CBM (${pct.toFixed(0)}%)`;
 
-      const blocks = [];
-      cargoItems.forEach((item) => {
-        const visualBlocks = Math.max(1, Math.min(18, Math.ceil(item.qty / 10)));
-        for (let i = 0; i < visualBlocks; i++) {
-          blocks.push(`<div class="cargo-box" style="width:${item.w}px;height:${item.h}px;background:${item.color};">${item.label.split(" ")[0]}<br>${item.qty}</div>`);
-        }
-      });
-      bay.innerHTML = blocks.join("");
+      // Active cutaway carton
+      const bx = 330, by = 82, bw = 340, bh = 192;
+      cCtx.strokeStyle = "#C5A059";
+      cCtx.lineWidth = 3;
+      cCtx.strokeRect(bx, by, bw, bh);
 
-      breakdown.innerHTML = `<strong>Loaded Manifest (${containerName})</strong>` + (cargoItems.length
-        ? cargoItems.map((c) => `<div style="font-size:0.8rem;">• ${c.qty} × ${c.label.split(" (")[0]} — <b>${c.totalCbm.toFixed(2)} CBM</b></div>`).join("")
-        : `<div style="font-size:0.82rem;color:var(--text-muted);">No cartons loaded yet.</div>`);
+      const layers = Math.max(1, Math.round(displayedFill * 10));
+      for (let i = 0; i < layers; i++) {
+        const ly = by + bh - (i + 1) * 16;
+        cCtx.fillStyle = i === layers - 1 ? "#F4DEAE" : activeSku.color;
+        cCtx.fillRect(bx + 14, ly, bw - 28, 12);
+      }
+
+      if (animProgress < 1) {
+        const fy = 22 + animProgress * (by + bh - layers * 16 - 26);
+        cCtx.beginPath();
+        cCtx.ellipse(bx + bw / 2, fy, 68, 13, 0, 0, Math.PI * 2);
+        cCtx.fillStyle = "#E2C587";
+        cCtx.fill();
+      }
+
+      cCtx.fillStyle = "#F7F0FA";
+      cCtx.font = "700 18px Montserrat, sans-serif";
+      cCtx.fillText(`${activeSku.label}  |  Full Cartons: ${fullCartons}  |  Active Fill: ${Math.round(displayedFill * 100)}%`, 36, 46);
+      requestAnimationFrame(drawFrame);
     }
-    renderCargo();
+    requestAnimationFrame(drawFrame);
+
+    document.getElementById("recordWebmBtn").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      if (!cCanvas.captureStream || typeof MediaRecorder === "undefined") return;
+      const stream = cCanvas.captureStream(30);
+      const rec = new MediaRecorder(stream, { mimeType: "video/webm" });
+      const chunks = [];
+      rec.ondataavailable = (ev) => chunks.push(ev.data);
+      rec.onstop = () => {
+        const url = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+        const a = Object.assign(document.createElement("a"), { href: url, download: `${activeSku.id}-carton-fill.webm` });
+        a.click();
+        URL.revokeObjectURL(url);
+        btn.textContent = "Save Short Clip (.webm)";
+      };
+      animProgress = 0;
+      btn.textContent = "Recording 3s...";
+      rec.start();
+      setTimeout(() => rec.stop(), 3000);
+    });
 
     const plateRange = document.getElementById("plateRange");
     plateRange.addEventListener("input", () => {
@@ -374,9 +426,9 @@
     let selectedKit = [];
     const kitGrid = document.getElementById("kitGrid");
     function renderKit() {
-      kitGrid.innerHTML = TABLE_SKUS.map((k) => `
+      kitGrid.innerHTML = SKU_DEFS.map((k) => `
         <button type="button" class="kit-item ${selectedKit.includes(k.id) ? "selected" : ""}" onclick="toggleKit('${k.id}')">
-          <img src="${k.img}" alt="${k.label}" onerror="this.src='eco-hero.png'" />
+          <img src="${k.src}" alt="${k.label}" onerror="this.onerror=null;this.src='${k.fallback}';" />
           <strong>${k.label}</strong>
           <span>${k.id}</span>
         </button>
